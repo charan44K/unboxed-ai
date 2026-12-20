@@ -37,4 +37,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 
 ## Used
 - 2026-12-20 [foundations] How ChatGPT picks the next word (Post 01)
-- 2026-12-20 [how-it-works] How Face ID knows it's you (even in the dark)
+- 2026-12-21 [how-it-works] How Face ID knows it's you (even in the dark)
