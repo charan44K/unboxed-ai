@@ -1,35 +1,184 @@
 {
   "id": "2026-12-20",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How Face ID knows it's you (even in the dark)",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
   "experiment": "pillar=how-it-works",
   "post_time_ist": "19:30",
   "slides": [
-    {"type": "cover", "kicker": "HOW FACE ID WORKS", "title": "Face ID doesn't look at a photo of you.", "subtitle": "It measures the shape of your face.", "visual": {"kind": "flow", "items": ["Dots", "Depth map", "Numbers", "Match?"]}},
-    {"type": "step", "kicker": "STEP 1 — DOTS", "title": "Your phone shines thousands of invisible dots on your face.", "visual": {"kind": "chips", "items": ["Infrared", "dots", "on", "your", "face"], "highlight_last": true}, "body": "A small projector sends out **infrared** dots. Infrared is light our eyes can't see. Because it is invisible, it works in a dark room too."},
-    {"type": "step", "kicker": "STEP 2 — DEPTH", "title": "A camera sees where each dot lands.", "visual": {"kind": "flow", "items": ["Dots hit nose", "Dots hit cheek", "Dots hit eye socket"]}, "body": "Dots land slightly shifted on a nose versus a cheek. From those shifts, the phone builds a **depth map**: how near or far each part of your face is."},
-    {"type": "step", "kicker": "STEP 3 — NUMBERS", "title": "The depth map becomes a list of numbers.", "visual": {"kind": "chips_numbered", "items": [{"text": "nose", "num": "0.82"}, {"text": "cheek", "num": "0.31"}, {"text": "chin", "num": "0.57"}]}, "body": "A neural network (a program that learned from many examples) turns your face's shape into a **mathematical representation**: a long list of numbers. Not a picture.", "footnote": "Numbers illustrative"},
-    {"type": "step", "kicker": "STEP 4 — COMPARE", "title": "It checks: is this close enough to the saved you?", "visual": {"kind": "bars", "caption": "Similarity to your saved face", "items": [{"label": "You, today", "value": 96, "highlight": true}, {"label": "You, with a beard", "value": 88}, {"label": "A stranger", "value": 12}]}, "body": "Your face is never exactly the same twice. So the phone doesn't ask for a perfect match. It asks whether the new numbers are close enough.", "footnote": "Numbers illustrative"},
-    {"type": "step", "kicker": "STEP 5 — SAFETY", "title": "Why a flat photo of you doesn't unlock it.", "visual": {"kind": "flow", "items": ["Flat photo", "No depth", "Rejected"]}, "body": "A flat photo has no depth, so the depth map looks wrong. The phone also checks that your eyes are open and looking at it."},
-    {"type": "compare", "kicker": "SO WHAT?", "title": "Your face stays on your phone.", "left": {"label": "WHAT IT STORES", "headline": "Numbers, not a photo.", "sub": "A mathematical representation."}, "right": {"label": "WHERE IT STAYS", "headline": "Inside a locked chip.", "sub": "On the device, not in iCloud."}, "body": "Apple says Face ID data is encrypted, kept on the device and never backed up. The chance a random person unlocks it is under 1 in 1,000,000."},
-    {"type": "recap", "title": "Now you know.", "flow": ["Dots", "Depth map", "Numbers", "Close enough?", "Unlock"], "body": "Face ID turns the shape of your face into numbers, then checks for a close match.", "cta": "One black box, opened every day."}
+    {
+      "type": "cover",
+      "kicker": "HOW FACE ID WORKS",
+      "title": "Face ID doesn't look at a photo of you.",
+      "subtitle": "It measures the shape of your face.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Dots",
+          "Depth map",
+          "Numbers",
+          "Match?"
+        ]
+      }
+    },
+    {
+      "type": "step",
+      "kicker": "STEP 1 — DOTS",
+      "title": "Your phone shines thousands of invisible dots on your face.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Infrared",
+          "dots",
+          "on",
+          "your",
+          "face"
+        ],
+        "highlight_last": true
+      },
+      "body": "A small projector sends out **infrared** dots. Infrared is light our eyes can't see. Because it is invisible, it works in a dark room too."
+    },
+    {
+      "type": "step",
+      "kicker": "STEP 2 — DEPTH",
+      "title": "A camera sees where each dot lands.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Dots hit nose",
+          "Dots hit cheek",
+          "Dots hit eye socket"
+        ]
+      },
+      "body": "Dots land slightly shifted on a nose versus a cheek. From those shifts, the phone builds a **depth map**: how near or far each part of your face is."
+    },
+    {
+      "type": "step",
+      "kicker": "STEP 3 — NUMBERS",
+      "title": "The depth map becomes a list of numbers.",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "nose",
+            "num": "0.82"
+          },
+          {
+            "text": "cheek",
+            "num": "0.31"
+          },
+          {
+            "text": "chin",
+            "num": "0.57"
+          }
+        ]
+      },
+      "body": "A neural network (a program that learned from many examples) turns your face's shape into a **mathematical representation**: a long list of numbers. Not a picture.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "STEP 4 — COMPARE",
+      "title": "It checks: is this close enough to the saved you?",
+      "visual": {
+        "kind": "bars",
+        "caption": "Similarity to your saved face",
+        "items": [
+          {
+            "label": "You, today",
+            "value": 96,
+            "highlight": true
+          },
+          {
+            "label": "You, with a beard",
+            "value": 88
+          },
+          {
+            "label": "A stranger",
+            "value": 12
+          }
+        ]
+      },
+      "body": "Your face is never exactly the same twice. So the phone doesn't ask for a perfect match. It asks whether the new numbers are close enough.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "STEP 5 — SAFETY",
+      "title": "Why a flat photo of you doesn't unlock it.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Flat photo",
+          "No depth",
+          "Rejected"
+        ]
+      },
+      "body": "A flat photo has no depth, so the depth map looks wrong. The phone also checks that your eyes are open and looking at it."
+    },
+    {
+      "type": "compare",
+      "kicker": "SO WHAT?",
+      "title": "Your face stays on your phone.",
+      "left": {
+        "label": "WHAT IT STORES",
+        "headline": "Numbers, not a photo.",
+        "sub": "A mathematical representation."
+      },
+      "right": {
+        "label": "WHERE IT STAYS",
+        "headline": "Inside a locked chip.",
+        "sub": "On the device, not in iCloud."
+      },
+      "body": "Apple says Face ID data is encrypted, kept on the device and never backed up. The chance a random person unlocks it is under 1 in 1,000,000."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Dots",
+        "Depth map",
+        "Numbers",
+        "Close enough?",
+        "Unlock"
+      ],
+      "body": "Face ID turns the shape of your face into numbers, then checks for a close match.",
+      "cta": "One black box, opened every day."
+    }
   ],
   "caption": "Face ID doesn't look at a photo of you. 🔓\nIt shines thousands of invisible infrared dots on your face.\nA camera reads how they land and builds a depth map.\nA neural network turns that map into a list of numbers.\nYour phone checks if those numbers are close enough to the saved ones.\nA flat photo has no depth, so it fails.\nSave this for the next time someone asks how it works. Send it to a friend who unlocks their phone 100 times a day.\nSource: Apple Support (About Face ID advanced technology).\nFollow @unboxedai_ — one black box, opened every day.",
-  "hashtags": ["#faceid", "#howtechworks", "#learnai", "#techexplained"],
+  "hashtags": [
+    "#faceid",
+    "#howtechworks",
+    "#learnai",
+    "#techexplained"
+  ],
   "alt_text": "A carousel explaining how Face ID uses invisible dots, a depth map and numbers to match your face.",
   "sources": [
-    {"claim": "TrueDepth camera analyzes thousands of invisible dots to build a depth map and captures an infrared image; converted to a mathematical representation in the Secure Enclave; works in darkness; adapts to changes", "source": "Apple Support, About Face ID advanced technology, https://support.apple.com/en-us/102381"},
-    {"claim": "Anti-spoofing neural networks and attention detection; flat photos not enough", "source": "Apple Support, About Face ID advanced technology, https://support.apple.com/en-us/102381"},
-    {"claim": "Chance of a random person unlocking is less than 1 in 1,000,000 with a single enrolled appearance; data encrypted, on device, not backed up to iCloud", "source": "Apple Support, About Face ID advanced technology, https://support.apple.com/en-us/102381"}
+    {
+      "claim": "TrueDepth camera analyzes thousands of invisible dots to build a depth map and captures an infrared image; converted to a mathematical representation in the Secure Enclave; works in darkness; adapts to changes",
+      "source": "Apple Support, About Face ID advanced technology, https://support.apple.com/en-us/102381"
+    },
+    {
+      "claim": "Anti-spoofing neural networks and attention detection; flat photos not enough",
+      "source": "Apple Support, About Face ID advanced technology, https://support.apple.com/en-us/102381"
+    },
+    {
+      "claim": "Chance of a random person unlocking is less than 1 in 1,000,000 with a single enrolled appearance; data encrypted, on device, not backed up to iCloud",
+      "source": "Apple Support, About Face ID advanced technology, https://support.apple.com/en-us/102381"
+    }
   ],
-  "fact_check": {"passed": true, "notes": [
-    "Verified against Apple Support page: thousands of invisible dots, depth map plus infrared image, mathematical representation, works in darkness, anti-spoofing, attention detection, under 1 in 1,000,000 false match, data on device and not in iCloud backups.",
-    "Used 'thousands' instead of a specific dot count since the fetched Apple page says thousands.",
-    "'Dots land shifted' is a simplification of structured-light depth sensing; kept as 'from those shifts'.",
-    "Similarity percentages and face numbers are made up and labelled illustrative; Face ID's real matching score is not public.",
-    "Slide 6 claims only that a flat photo does not unlock it, which Apple states ('flat photos are not enough'), not an absolute spoof-proof guarantee.",
-    "1 in 1,000,000 is for a random person with one enrolled appearance; Apple notes twins, siblings and children under 13 have higher odds. Slide wording says 'a random person'."
-  ]}
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Verified against Apple Support page: thousands of invisible dots, depth map plus infrared image, mathematical representation, works in darkness, anti-spoofing, attention detection, under 1 in 1,000,000 false match, data on device and not in iCloud backups.",
+      "Used 'thousands' instead of a specific dot count since the fetched Apple page says thousands.",
+      "'Dots land shifted' is a simplification of structured-light depth sensing; kept as 'from those shifts'.",
+      "Similarity percentages and face numbers are made up and labelled illustrative; Face ID's real matching score is not public.",
+      "Slide 6 claims only that a flat photo does not unlock it, which Apple states ('flat photos are not enough'), not an absolute spoof-proof guarantee.",
+      "1 in 1,000,000 is for a random person with one enrolled appearance; Apple notes twins, siblings and children under 13 have higher odds. Slide wording says 'a random person'."
+    ]
+  },
+  "issue": 1
 }
