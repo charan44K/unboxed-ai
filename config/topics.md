@@ -6,7 +6,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 
 ## Backlog
 - [foundations] What a neural network really is — a stack of tiny "how much?" dials
-- [how-it-works] How Face ID knows it's you (even in the dark)
 - [foundations] What "training" an AI actually means — learning from mistakes, billions of times
 - [myth-vs-reality] Does ChatGPT remember you? Context windows vs memory
 - [how-it-works] How Spotify / YouTube decide what you'll like next
@@ -38,3 +37,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 
 ## Used
 - 2026-12-19 [foundations] How ChatGPT picks the next word (Post 01, posted manually)
+- 2026-12-20 [how-it-works] How Face ID knows it's you (even in the dark)
