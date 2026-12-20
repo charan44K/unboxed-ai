@@ -1,0 +1,12 @@
+{
+  "handle": "unboxedai_",
+  "brand_name": "unboxed ai",
+  "timezone": "Asia/Kolkata",
+  "default_post_time_ist": "19:30",
+  "graph_api_host": "https://graph.facebook.com",
+  "graph_api_version": "v23.0",
+  "ai_label": false,
+  "max_posts_per_day": 1,
+  "token_reminder_days": 50,
+  "auth_setup": "facebook_login_page_token"
+}

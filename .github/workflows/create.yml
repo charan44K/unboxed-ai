@@ -1,0 +1,104 @@
+# Daily: learn from yesterday's numbers -> write a new carousel -> check -> render -> open an approval issue.
+# Also re-runs for one draft when you comment `change: ...` on its issue (post_id input).
+name: Create post
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 08:00 IST every day
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Draft ID to revise (YYYY-MM-DD). Leave empty for today's new post."
+        required: false
+        default: ""
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q jinja2 playwright && python -m playwright install --with-deps chromium
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install -g @anthropic-ai/claude-code
+
+      - name: Pick post ID
+        run: |
+          if [ "$HAS_CLAUDE" != "true" ]; then
+            echo "Secrets not set yet — skipping."; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
+          if [ -n "${{ inputs.post_id }}" ]; then ID="${{ inputs.post_id }}"; MODE=revise
+          else ID="$(TZ=Asia/Kolkata date +%F)"; MODE=new; fi
+          echo "ID=$ID" >> "$GITHUB_ENV"; echo "MODE=$MODE" >> "$GITHUB_ENV"
+          if [ "$MODE" = new ] && [ -f "drafts/$ID/post.json" ]; then echo "SKIP=1" >> "$GITHUB_ENV"; fi
+
+      - name: Learn — pull Instagram insights
+        if: env.SKIP != '1' && env.MODE == 'new'
+        continue-on-error: true
+        working-directory: scripts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python insights.py
+
+      - name: Write the post (Claude, on your subscription)
+        if: env.SKIP != '1'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          PROMPT="$(sed "s/{{POST_ID}}/$ID/g" prompts/daily.md)"
+          claude -p "$PROMPT" \
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch" \
+            --max-turns 40
+
+      - name: Guardrail check
+        if: env.SKIP != '1'
+        working-directory: scripts
+        env:
+          BLOCKED_TERMS: ${{ secrets.BLOCKED_TERMS }}
+        run: python validate.py "$ID"
+
+      - name: Render slides
+        if: env.SKIP != '1'
+        working-directory: scripts
+        run: python render.py "$ID"
+
+      - name: Save to repo (makes slide images reachable for Instagram)
+        if: env.SKIP != '1'
+        run: 'scripts/commit.sh "bot: ${MODE} draft $ID"'
+
+      - name: Open approval issue
+        if: env.SKIP != '1'
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python send_for_approval.py "$ID"
+
+      - name: Save status
+        if: env.SKIP != '1'
+        run: 'scripts/commit.sh "bot: $ID sent for approval"'
+
+      - name: Tell owner if anything failed
+        if: failure()
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python alert.py "⚠️ Today's draft ($ID) failed at a check or step. Nothing was posted. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -1,0 +1,73 @@
+# Every Sunday: review the week, update the strategy, send you a short report.
+name: Weekly review
+
+on:
+  schedule:
+    - cron: "30 4 * * 0"   # Sunday 10:00 IST
+  workflow_dispatch:
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: ${{ vars.UNBOXED_ENABLED != 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install -g @anthropic-ai/claude-code
+
+      - name: Fresh insights
+        continue-on-error: true
+        working-directory: scripts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python insights.py
+
+      - name: Review and update strategy (Claude)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          WEEK="$(TZ=Asia/Kolkata date +%G-W%V)"; echo "WEEK=$WEEK" >> "$GITHUB_ENV"
+          PROMPT="$(sed "s/{{WEEK}}/$WEEK/g" prompts/weekly.md)"
+          claude -p "$PROMPT" --allowedTools "Read,Write,Edit,Glob,Grep" --max-turns 30
+
+      - name: Guardrails file must be untouched
+        run: git diff --exit-code -- config/guardrails.md
+
+      - run: 'scripts/commit.sh "bot: weekly review $WEEK"'
+
+      - name: Post report as an issue
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os
+          from pathlib import Path
+          from common import open_issue
+          week = os.environ["WEEK"]
+          report = Path(f"../reports/{week}.md")
+          open_issue(f"📊 Weekly report {week}", report.read_text() if report.exists() else "No report written.", ["report"])
+          EOF
+
+      - name: Tell owner if anything failed
+        if: failure()
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python alert.py "⚠️ Weekly review failed. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

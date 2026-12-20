@@ -1,0 +1,40 @@
+# Topic backlog
+
+The daily agent picks from here (respecting strategy weights), moves the topic to
+"Used" with the date, and may add new ideas at the bottom of "Backlog" — especially
+questions from comments. Keep every topic inside config/guardrails.md.
+
+## Backlog
+- [foundations] What a neural network really is — a stack of tiny "how much?" dials
+- [how-it-works] How Face ID knows it's you (even in the dark)
+- [foundations] What "training" an AI actually means — learning from mistakes, billions of times
+- [myth-vs-reality] Does ChatGPT remember you? Context windows vs memory
+- [how-it-works] How Spotify / YouTube decide what you'll like next
+- [foundations] Why AI needs GPUs — thousands of tiny calculators at once
+- [how-it-works] How UPI apps flag a suspicious payment in milliseconds
+- [foundations] Embeddings: how AI turns meaning into coordinates
+- [myth-vs-reality] Is ChatGPT searching the internet when it answers?
+- [how-it-works] How Google Maps predicts your arrival time
+- [use-it-better] Why "act as an expert" prompts work — and when they don't
+- [foundations] What a "parameter" is, and why models brag about billions
+- [how-it-works] How image generators turn noise into a picture
+- [how-it-works] How voice assistants turn your voice into text
+- [myth-vs-reality] Why AI is great at essays but bad at counting letters (tokens again)
+- [foundations] Supervised vs unsupervised learning, with one simple example each
+- [how-it-works] How spam filters decide what's junk
+- [use-it-better] Why giving examples in your prompt helps so much
+- [foundations] What "fine-tuning" means — teaching a generalist a specialty
+- [how-it-works] How your phone keyboard predicts your next word
+- [myth-vs-reality] Why AI sounds confident even when it's wrong (hallucinations, part 2)
+- [foundations] RAG: giving an AI an open-book exam
+- [how-it-works] How self-driving cars "see" the road
+- [foundations] What an AI "agent" is — a model that can use tools
+- [how-it-works] How QR codes still work when part is torn
+- [how-it-works] How Instagram's feed chooses what you see first
+- [use-it-better] Temperature: why the same question gets different answers
+- [foundations] Why bigger models aren't always better
+- [how-it-works] How OTP and two-factor login keep accounts safe
+- [myth-vs-reality] Can AI detect AI-written text? Why it's so hard
+
+## Used
+- 2026-12-19 [foundations] How ChatGPT picks the next word (Post 01, posted manually)

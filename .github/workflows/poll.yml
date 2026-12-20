@@ -1,0 +1,39 @@
+# Reacts instantly to your comments on draft issues; every 30 min publishes approved posts when due.
+name: Approvals and posting
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write   # lets "✏️ Change" start a revision run
+
+jobs:
+  poll:
+    if: github.event_name != 'issue_comment' || github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Handle approvals and publish
+        working-directory: scripts
+        run: python poll.py
+      - name: Save state
+        if: always()
+        run: 'scripts/commit.sh "bot: approvals/posting"'
