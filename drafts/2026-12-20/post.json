@@ -1,6 +1,6 @@
 {
   "id": "2026-12-20",
-  "status": "awaiting_approval",
+  "status": "published",
   "topic": "How Face ID knows it's you (even in the dark)",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -180,5 +180,8 @@
       "1 in 1,000,000 is for a random person with one enrolled appearance; Apple notes twins, siblings and children under 13 have higher odds. Slide wording says 'a random person'."
     ]
   },
-  "issue": 4
+  "issue": 4,
+  "media_id": "18186240190440290",
+  "permalink": "https://www.instagram.com/p/DhLB6PKjnzE/",
+  "published_at": "2026-12-20T19:09:12.899656+05:30"
 }
