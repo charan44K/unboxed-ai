@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: repo-writes
+  group: weekly
   cancel-in-progress: false
 
 permissions:

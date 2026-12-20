@@ -12,7 +12,7 @@ on:
         required: true
 
 concurrency:
-  group: repo-writes
+  group: manual
   cancel-in-progress: false
 
 permissions:
