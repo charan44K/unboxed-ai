@@ -36,7 +36,12 @@ C. Teach visually. Build a 6–8 slide carousel: cover → the mechanism step by
    - Pick 2–3 `accents` that suit the topic; give the key-insight slide its own
      accent or `"style": "color"` so it stands out.
    - Short: slide body ≤ 30 words, titles ≤ 10 words. One idea per slide.
-   - One everyday, real-world example throughout (Indian context welcome).
+   - Anchor the WHOLE post in one everyday scene the reader lives through — e.g.
+     ordering food on Swiggy, Maps on the evening commute, unlocking a phone, a
+     cricket score alert, autocorrect on WhatsApp. Open with it on the cover, use it
+     in every step (names, places, numbers from that scene), and close on it in the
+     recap, so the reader thinks "oh, that's what's happening when I do this".
+     Indian, relatable settings are preferred.
    - Define every technical term in plain words. Label made-up numbers
      "Numbers illustrative" in that slide's footnote.
 

@@ -1,0 +1,192 @@
+{
+  "id": "2026-12-20-b",
+  "status": "draft",
+  "topic": "How Google Maps predicts your arrival time",
+  "pillar": "how-it-works",
+  "hook_style": "everyday-mystery",
+  "experiment": "none (first post in the new visual style)",
+  "post_time_ist": "19:00",
+  "accents": [
+    "blue",
+    "green",
+    "amber"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Google Maps can ==see your traffic jam== before you do.",
+      "subtitle": "So how does it know it'll take 52 minutes?",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "HSR Layout",
+          "Silk Board",
+          "Whitefield",
+          "52 min"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how",
+      "footnote": "Example trip"
+    },
+    {
+      "type": "step",
+      "kicker": "THE BIG IDEA",
+      "title": "Your ETA is a ==forecast==, not a stopwatch.",
+      "visual": {
+        "kind": "analogy",
+        "left": "Google Maps arrival time",
+        "right": "A weather forecast — but for roads",
+        "left_label": "In Maps",
+        "right_label": "In real life"
+      },
+      "body": "Maps doesn't just measure today's traffic. It predicts what the roads will look like while you're driving."
+    },
+    {
+      "type": "step",
+      "kicker": "INGREDIENT 1 — LIVE",
+      "title": "Phones on the road report ==live speeds==.",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Outer Ring Rd",
+            "num": "12 km/h",
+            "highlight": true
+          },
+          {
+            "text": "Sarjapur Rd",
+            "num": "25 km/h"
+          },
+          {
+            "text": "Old Airport Rd",
+            "num": "38 km/h"
+          }
+        ]
+      },
+      "body": "People using Maps share **anonymous** speed data. Lots of slow phones on one road means a jam right now.",
+      "footnote": "Speeds illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "INGREDIENT 2 — HISTORY",
+      "title": "It remembers how each road ==usually== behaves.",
+      "visual": {
+        "kind": "bars",
+        "caption": "Typical jam at Silk Board on a weekday",
+        "unit": "",
+        "items": [
+          {
+            "label": "8 AM",
+            "value": 70
+          },
+          {
+            "label": "1 PM",
+            "value": 30
+          },
+          {
+            "label": "6 PM",
+            "value": 95,
+            "highlight": true
+          },
+          {
+            "label": "11 PM",
+            "value": 10
+          }
+        ]
+      },
+      "body": "Years of past trips teach it patterns — like Silk Board crawling at 6 PM on a Monday.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE AI PART",
+      "title": "Roads become one ==connected network==.",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Koramangala",
+          "Silk Board",
+          "HSR Layout",
+          "Bellandur"
+        ]
+      },
+      "body": "A jam at one junction spills into its neighbours. A **graph neural network** learns how traffic flows between connected roads."
+    },
+    {
+      "type": "step",
+      "kicker": "LOOKING AHEAD",
+      "title": "It predicts the road ==when you get there==.",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Now",
+            "text": "Bellandur is clear"
+          },
+          {
+            "title": "In 20 minutes",
+            "text": "Office traffic reaches it"
+          },
+          {
+            "title": "When you arrive",
+            "text": "Maps has already added those minutes"
+          }
+        ]
+      },
+      "body": "That's why your ETA includes a jam you haven't reached yet."
+    },
+    {
+      "type": "step",
+      "style": "color",
+      "accent": "purple",
+      "kicker": "DOES IT WORK?",
+      "title": "The AI upgrade made ETAs ==much sharper==.",
+      "visual": {
+        "kind": "big_number",
+        "value": "≈50%",
+        "label": "fewer ETA errors in some cities, like Sydney and Taichung"
+      },
+      "footnote": "Source: DeepMind, 2020 — up to 51%"
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Live speeds",
+        "Past patterns",
+        "Connected roads",
+        "Forecast",
+        "Your ETA"
+      ],
+      "body": "Next time Maps says 52 minutes, you'll know it's a forecast built from millions of trips.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "caption": "Google Maps can see your traffic jam before you do. 🚗\n\nYour arrival time isn't a stopwatch — it's a forecast:\n1. Phones on the road share anonymous live speeds\n2. Years of past trips show how each road usually behaves\n3. An AI treats roads as one connected network, so it knows how a jam spreads\n4. It predicts the traffic you'll meet 10, 20, 50 minutes from now\n\nGoogle's DeepMind reported its graph-neural-network upgrade cut ETA errors by up to about half in some cities (Source: DeepMind, 2020).\n\nSave this for your next Silk Board crawl. Send it to the friend who always trusts the ETA.\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#ai",
+    "#googlemaps",
+    "#machinelearning",
+    "#bengaluru",
+    "#learnai"
+  ],
+  "alt_text": "8-slide explainer on how Google Maps predicts arrival times using live speeds, historical traffic patterns and a graph neural network, with a Bengaluru commute example.",
+  "sources": [
+    {
+      "claim": "Maps combines live traffic with historical patterns; GNN over 'supersegments'; predicts traffic 10-50 min ahead; ETA accuracy improved up to 51% (Taichung), 43% (Sydney)",
+      "source": "DeepMind, 'Traffic prediction with advanced Graph Neural Networks', 2020, https://deepmind.google/discover/blog/traffic-prediction-with-advanced-graph-neural-networks/"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Live + historical combination, anonymised travel data, GNN over connected road segments, look-ahead of 10-50 min: all stated by DeepMind (2020).",
+      "'≈50%' framed as 'up to, in some cities' with the 51% maximum in the footnote — DeepMind's own figure, not a global average.",
+      "Speeds, jam levels and the 52-minute trip are illustrative and labelled.",
+      "Did not claim exactly how Maps collects data beyond 'anonymous speed data from people using Maps'."
+    ]
+  }
+}

@@ -33,7 +33,8 @@ Never:
 - Slide body text: max 35 words. Titles: max 12 words.
 - No unexplained jargon: every technical term is defined in plain words the first time.
 - Each post explains the mechanism underneath ("how it works"), not just what it does,
-  and ties it to at least one everyday, real-world example (Indian context welcome).
+  and is built around one everyday, real-world scene the reader recognises from their
+  own day (Indian context welcome) — introduced on the cover and carried through every slide.
 - Reading level: a smart 16-year-old should follow it.
 
 ## 4. Brand
