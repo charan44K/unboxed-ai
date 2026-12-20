@@ -14,7 +14,8 @@ Valid JSON, UTF-8, no comments.
   "post_time_ist": "19:30",
   "accents": ["purple", "green", "amber"],
   "slides": [ ...6 to 8 slide objects, see below... ],
-  "reel": {"lines": ["One spoken line per slide, same order as slides", "..."]},
+  "reel": {"lines": ["One spoken line per slide", "..."],
+           "on_screen": ["52 minutes. ==How?==", "A ==forecast== for roads", "..."]},
   "caption": "Full caption text WITHOUT hashtags, lines separated by \n",
   "hashtags": ["#ai", "#machinelearning", "#learnai"],
   "alt_text": "One sentence describing the carousel for screen readers.",
@@ -81,10 +82,20 @@ Use at least 3 different kinds per carousel, and never the same kind on two slid
 | `big_number` | one striking number (sourced or labelled illustrative) | `{"kind":"big_number","value":"30,000","label":"invisible dots on your face"}` |
 | `callout` | the one sentence to remember | `{"kind":"callout","text":"It doesn't understand music. It understands people like you."}` |
 
-## Reel voiceover (`reel.lines`)
-Every post also becomes a vertical Reel: each slide is shown while its line is spoken
-(AI voice), with the line as an on-screen caption.
-- Exactly one line per slide, in the same order.
+## Reel (`reel.lines` + `reel.on_screen`)
+Every post also becomes a vertical Reel. **Less text, more visuals: the voice explains,
+the screen shows.** Each Reel frame is a reel-only version of the slide — just the
+on-screen phrase and the slide's visual, made bigger. No paragraphs, no captions.
+
+`reel.on_screen` — one phrase per slide (same order):
+- 2–5 words. A label for what the eye sees, never a sentence.
+- Mark the one key word with ==...== for colour.
+- Every slide in a reel should have a strong visual; if a step has none, the
+  on-screen phrase must be striking on its own (e.g. a number).
+
+`reel.lines` — the voiceover:
+- Exactly one line per slide, in the same order. It explains what the visual shows
+  ("See the bars? Six PM is the worst") rather than repeating on-screen words.
 - Spoken English, warm and conversational — how a friend would explain it, not how it's written.
   Contractions are good. No markdown, no ==marks==, no emoji, no hashtags.
 - 8–22 words per line (about 3–7 seconds). Whole reel ≈ 30–50 seconds.

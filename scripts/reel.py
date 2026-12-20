@@ -22,6 +22,7 @@ from jinja2 import Environment, FileSystemLoader
 from playwright.sync_api import sync_playwright
 
 from common import MEDIA, ROOT, SETTINGS, load_post, save_post
+from render import render
 
 FPS = 30
 FADE = 0.45          # crossfade length (s)
@@ -67,7 +68,8 @@ def render_frames(post, lines, workdir):
     accents = [a for a in (post.get("accents") or SETTINGS["default_accents"]) if a in palette] or ["clay"]
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
     tpl = env.get_template("reel_frame.html.j2")
-    slides = sorted((MEDIA / post["id"]).glob("slide-*.jpg"))
+    # Reel-only versions of the slides: big visual + a few words, no paragraphs.
+    slides = render(post["id"], out_dir=workdir / "slides", reel=True)
     frames = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=os.environ.get("PW_CHANNEL") or None)
@@ -75,10 +77,10 @@ def render_frames(post, lines, workdir):
         for i, (s, img, line) in enumerate(zip(post["slides"], slides, lines), 1):
             accent = s.get("accent") if s.get("accent") in palette else accents[(i - 1) % len(accents)]
             dark = (s.get("style") or ("dark" if s.get("type") == "cover" else "light")) == "dark"
-            colors = dict(bg="#141413", fg="#FAF9F5", track="#3A3A37", capbg="rgba(255,255,255,0.06)") if dark else \
-                dict(bg="#FAF9F5", fg="#141413", track="#E3E0D6", capbg=palette[accent]["soft"])
+            colors = dict(bg="#141413", fg="#FAF9F5", track="#3A3A37") if dark else \
+                dict(bg=palette[accent]["soft"] if s.get("style") == "color" else "#FAF9F5", fg="#141413", track="#E3E0D6")
             data = "data:image/jpeg;base64," + base64.b64encode(img.read_bytes()).decode()
-            page.set_content(tpl.render(img=data, line=line, idx=i, total=len(slides), brand=SETTINGS["brand_name"],
+            page.set_content(tpl.render(img=data, idx=i, total=len(slides), brand=SETTINGS["brand_name"],
                                         accent=palette[accent]["main"], **colors), wait_until="networkidle")
             page.evaluate("document.fonts.ready")
             out = workdir / f"frame-{i:02d}.png"
@@ -143,7 +145,7 @@ def build(post_id):
         subprocess.run(cmd, check=True)
     post.setdefault("reel", {})
     post["reel"].update(lines=lines, file=f"media/{post_id}/reel.mp4", duration=round(duration(out), 1),
-                        status=post["reel"].get("status") or "draft")
+                        status="draft" if post["reel"].get("status") in (None, "", "rebuild") else post["reel"]["status"])
     save_post(post)
     print(f"Reel: {out} ({post['reel']['duration']}s)")
 

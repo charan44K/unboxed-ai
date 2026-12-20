@@ -62,7 +62,8 @@ def send(post_id):
     else:
         issue = open_issue(f"Draft {post_id}: {post['topic']}", body, ["draft"])
         post["issue"] = issue["number"]
-    post["status"] = "awaiting_approval"
+    if post.get("status") in (None, "draft", "revising", "awaiting_approval"):
+        post["status"] = "awaiting_approval"
     save_post(post)
     print(f"Sent for approval in issue #{post['issue']}")
 

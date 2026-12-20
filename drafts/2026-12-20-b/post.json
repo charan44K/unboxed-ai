@@ -201,9 +201,19 @@
       "DeepMind says this upgrade cut arrival-time errors by up to about half in some cities.",
       "So next time Maps says fifty-two minutes — that's a forecast. Follow unboxed AI for one black box a day."
     ],
-    "status": "draft",
+    "status": "rebuild",
     "file": "media/2026-12-20-b/reel.mp4",
-    "duration": 67.6
+    "duration": 59.1,
+    "on_screen": [
+      "52 minutes. ==How?==",
+      "A ==forecast== for roads",
+      "==Live== speeds",
+      "Past ==patterns==",
+      "A ==connected== network",
+      "Traffic ==ahead==",
+      "Up to ==50%== better",
+      "Now you know."
+    ]
   },
   "permalink": "https://www.instagram.com/p/DhLDBqBjQLi/",
   "published_at": "2026-12-20T19:19:11+05:30"

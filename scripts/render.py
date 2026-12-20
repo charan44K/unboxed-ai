@@ -21,14 +21,15 @@ def md(text):
     return re.sub(r"__(.+?)__", r'<span class="mark">\1</span>', safe)
 
 
-def render(post_id):
+def render(post_id, out_dir=None, reel=False):
     post = load_post(post_id)
     if not post:
         raise SystemExit(f"No post found for {post_id}")
+    on_screen = ((post.get("reel") or {}).get("on_screen") or []) if reel else []
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
     env.filters["md"] = lambda t: __import__("markupsafe").Markup(md(t))
     tpl = env.get_template("carousel.html.j2")
-    out_dir = MEDIA / post_id
+    out_dir = out_dir or (MEDIA / post_id)
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("slide-*.jpg"):
         old.unlink()
@@ -47,6 +48,7 @@ def render(post_id):
             page.set_content(tpl.render(s=s, idx=i, total=len(slides), accent=accent, palette=palette,
                                         group_colors=[accent] + others,
                                         step_no=step_no if s.get("type") == "step" else None,
+                                        reel=reel, rtext=on_screen[i - 1] if i <= len(on_screen) else None,
                                         brand=SETTINGS["brand_name"], handle=SETTINGS["handle"]),
                              wait_until="networkidle")
             page.evaluate("document.fonts.ready")
@@ -55,7 +57,7 @@ def render(post_id):
                             clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
             # Overflow check: content taller than the slide means text got cut.
             overflow = page.evaluate("document.querySelector('.slide').scrollHeight > 1350")
-            if overflow:
+            if overflow and not reel:
                 print(f"WARNING: slide {i} content overflows the frame")
             paths.append(path)
         browser.close()

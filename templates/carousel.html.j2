@@ -106,6 +106,11 @@
   .cta { display:flex; flex-direction:column; gap:14px; padding:44px; border-radius:24px; background:var(--slate); color:var(--ivory); border-left:14px solid var(--accent); }
   .cta .t { font-family:'Source Serif 4', Georgia, serif; font-size:48px; line-height:1.15; }
   .cta .s { font-size:32px; color:#D9D5C9; }
+  /* reel mode: visual-first, minimal text */
+  .reel .main { gap:56px; }
+  .reel h1.rt { font-size:96px; line-height:1.05; }
+  .reel .vis { zoom:1.22; }
+  .reel .vis .bars, .reel .vis .lines { padding:30px; }
 </style>
 </head>
 <body>
@@ -135,10 +140,23 @@
   {% endif %}
 {% endmacro %}
 {% set mode = (s.style or ('dark' if s.type == 'cover' else 'light')) %}
-<div class="slide {{ mode }}">
-  {% if mode != 'dark' %}<div class="band"></div>{% endif %}
-  <div class="kicker">{% if s.type == 'step' and step_no %}<span class="num">{{ step_no }}</span>{% endif %}{% if s.type == 'recap' %}Recap{% else %}{{ s.kicker }}{% endif %}</div>
+<div class="slide {{ mode }}{{ " reel" if reel else "" }}">
+  {% if mode != 'dark' and not reel %}<div class="band"></div>{% endif %}
+  <div class="kicker">{% if s.type == 'step' and step_no %}<span class="num">{{ step_no }}</span>{% endif %}{% if not reel %}{% if s.type == 'recap' %}Recap{% else %}{{ s.kicker }}{% endif %}{% endif %}</div>
 
+  {% if reel %}
+  <div class="main">
+    <h1 class="rt">{{ (rtext or s.title) | md }}</h1>
+    {% if s.type == 'compare' %}
+      <div class="vis"><div class="compare">
+        <div class="card"><div class="cl">{{ s.left.label }}</div><div class="ch">{{ s.left.headline }}</div></div>
+        <div class="card dark"><div class="cl">{{ s.right.label }}</div><div class="ch">{{ s.right.headline }}</div></div>
+      </div></div>
+    {% elif s.type == 'recap' %}
+      {% if s.flow %}<div class="vis">{{ visual({'kind': 'flow', 'items': s.flow}) }}</div>{% endif %}
+    {% elif s.visual %}<div class="vis">{{ visual(s.visual) }}</div>{% endif %}
+  </div>
+  {% else %}
   <div class="main">
   {% if s.type == 'cover' %}
     <h1 class="big">{{ s.title | md }}</h1>
@@ -162,14 +180,15 @@
     <div class="cta"><div class="t">{{ s.cta or 'One black box, opened every day.' }}</div><div class="s">Follow @{{ handle }} · Save this for later</div></div>
   {% endif %}
   </div>
+  {% endif %}
 
-  <div>
+  {% if reel %}<div></div>{% else %}<div>
     {% if s.type == 'cover' %}<div class="swipe">{{ s.swipe or 'Swipe to unbox it' }} →</div>{% endif %}
     <div class="footer">
       <div class="brand"><i></i>{{ brand }}</div>
       <div class="meta">{% if s.footnote %}{{ s.footnote }} · {% endif %}{{ idx }} / {{ total }}</div>
     </div>
-  </div>
+  </div>{% endif %}
 </div>
 </body>
 </html>

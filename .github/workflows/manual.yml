@@ -41,10 +41,11 @@ jobs:
           else IDS=$(git diff --name-only HEAD~1 HEAD -- 'drafts/*/post.json' | cut -d/ -f2 | sort -u | tr '\n' ' '); fi
           KEEP=""
           for ID in $IDS; do
-            S=$(python -c "import json;print(json.load(open('drafts/$ID/post.json')).get('status',''))")
-            [ "$S" = "draft" ] && KEEP="$KEEP $ID"
+            S=$(python -c "import json;p=json.load(open('drafts/$ID/post.json'));print(p.get('status',''), (p.get('reel') or {}).get('status',''))")
+            case "$S" in "draft "*) KEEP="$KEEP $ID";; *" rebuild") REELS="$REELS $ID";; esac
           done
-          echo "IDS=$KEEP" >> "$GITHUB_ENV"; echo "Drafts to prepare:$KEEP"
+          echo "IDS=$KEEP" >> "$GITHUB_ENV"; echo "REELS=$REELS" >> "$GITHUB_ENV"
+          echo "Drafts to prepare:$KEEP / reels to rebuild:$REELS"
 
       - name: Check, render, open approval issue
         if: env.IDS != ''
@@ -57,15 +58,21 @@ jobs:
             python reel.py "$ID" || echo "Reel build failed for $ID — carousel continues"
           done
 
-      - if: env.IDS != ''
+      - name: Rebuild reels only
+        if: env.REELS != ''
+        working-directory: scripts
+        run: |
+          for ID in $REELS; do python reel.py "$ID"; done
+
+      - if: env.IDS != '' || env.REELS != ''
         run: 'scripts/commit.sh "bot: rendered ready-made drafts"'
 
-      - if: env.IDS != ''
+      - if: env.IDS != '' || env.REELS != ''
         working-directory: scripts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for ID in $IDS; do python send_for_approval.py "$ID"; done
+          for ID in $IDS $REELS; do python send_for_approval.py "$ID"; done
 
-      - if: env.IDS != ''
+      - if: env.IDS != '' || env.REELS != ''
         run: 'scripts/commit.sh "bot: ready-made drafts sent for approval"'
