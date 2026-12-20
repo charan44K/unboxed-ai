@@ -1,6 +1,6 @@
 {
   "id": "2026-12-20",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How ChatGPT picks the next word",
   "pillar": "foundations",
   "hook_style": "contrarian",
@@ -227,5 +227,6 @@
       "All numbers labelled illustrative",
       "Simplified but accurate description of autoregressive decoding"
     ]
-  }
+  },
+  "issue": 1
 }
