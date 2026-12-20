@@ -1,6 +1,6 @@
 {
   "id": "2026-12-21",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How Face ID knows it's you (even in the dark)",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -179,5 +179,6 @@
       "Slide 6 claims only that a flat photo does not unlock it, which Apple states ('flat photos are not enough'), not an absolute spoof-proof guarantee.",
       "1 in 1,000,000 is for a random person with one enrolled appearance; Apple notes twins, siblings and children under 13 have higher odds. Slide wording says 'a random person'."
     ]
-  }
+  },
+  "issue": 4
 }
