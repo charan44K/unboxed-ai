@@ -2,64 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+{% set A = palette[accent] %}
 <style>
-  :root { --ivory:#FAF9F5; --slate:#141413; --muted:#5E5D59; --body:#3D3D3A; --clay:#D97757; --clay-text:#B4532A; --clay-soft:#E8C3B3; --panel:#F0EEE6; --line:#E3E0D6; }
+  :root { --ivory:#FAF9F5; --slate:#141413; --muted:#5E5D59; --body:#3D3D3A; --panel:#F0EEE6; --line:#E3E0D6;
+          --accent:{{ A.main }}; --accent-text:{{ A.text }}; --accent-soft:{{ A.soft }}; --accent-light:{{ A.light }}; }
   * { box-sizing: border-box; }
   body { margin:0; }
-  .slide { width:1080px; height:1350px; padding:96px; background:var(--ivory); color:var(--slate); font-family:Inter, system-ui, sans-serif; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
-  .kicker { font-size:26px; letter-spacing:.12em; font-weight:600; color:var(--clay-text); text-transform:uppercase; }
-  .main { display:flex; flex-direction:column; gap:48px; }
-  .serif { font-family:'Source Serif 4', Georgia, serif; }
-  h1 { margin:0; font-family:'Source Serif 4', Georgia, serif; font-weight:500; letter-spacing:-.02em; font-size:80px; line-height:1.08; }
-  h1.big { font-size:104px; line-height:1.04; }
-  .subtitle { margin:0; font-family:'Source Serif 4', Georgia, serif; font-size:60px; line-height:1.15; color:var(--clay-text); }
+  .slide { width:1080px; height:1350px; padding:96px; background:var(--ivory); color:var(--slate); font-family:Inter, system-ui, sans-serif; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative; }
+  .slide.dark { background:var(--slate); color:var(--ivory); }
+  .slide.color { background:var(--accent-soft); }
+  .band { position:absolute; left:0; top:0; width:100%; height:14px; background:var(--accent); }
+  .kicker { font-size:26px; letter-spacing:.12em; font-weight:700; color:var(--accent-text); text-transform:uppercase; display:flex; align-items:center; gap:16px; }
+  .kicker .num { width:52px; height:52px; border-radius:50%; background:var(--accent); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:26px; letter-spacing:0; }
+  .dark .kicker { color:var(--accent-light); }
+  .main { display:flex; flex-direction:column; gap:44px; }
+  h1 { margin:0; font-family:'Source Serif 4', Georgia, serif; font-weight:500; letter-spacing:-.02em; font-size:76px; line-height:1.08; }
+  h1.big { font-size:112px; line-height:1.02; }
+  h1 .hl { color:var(--accent-text); }
+  .dark h1 .hl { color:var(--accent-light); }
+  h1 .mark { background:linear-gradient(transparent 58%, var(--accent-soft) 58%); }
+  .subtitle { margin:0; font-family:'Source Serif 4', Georgia, serif; font-size:54px; line-height:1.18; color:var(--accent-text); }
+  .dark .subtitle { color:var(--accent-light); }
   .body { margin:0; font-size:36px; line-height:1.4; color:var(--body); }
-  .body b { color:var(--slate); }
+  .dark .body { color:#D9D5C9; }
+  .body b { color:var(--slate); } .dark .body b { color:var(--ivory); }
+  .body .hl { color:var(--accent-text); font-weight:600; }
   .footer { display:flex; justify-content:space-between; align-items:center; border-top:2px solid var(--line); padding-top:28px; }
+  .dark .footer { border-color:#2E2E2C; }
   .brand { display:flex; align-items:center; gap:14px; font-family:'Source Serif 4', Georgia, serif; font-size:32px; font-weight:600; }
-  .brand i { width:18px; height:18px; background:var(--clay); border-radius:4px; display:inline-block; }
-  .meta { font-size:26px; color:var(--muted); }
-  .swipe { font-size:32px; color:var(--muted); margin-bottom:40px; }
-  /* visuals */
+  .brand i { width:18px; height:18px; background:var(--accent); border-radius:4px; display:inline-block; }
+  .meta { font-size:26px; color:var(--muted); } .dark .meta { color:#A8A59C; }
+  .swipe { display:inline-flex; align-items:center; gap:14px; font-size:30px; font-weight:600; color:var(--ivory); background:var(--accent); padding:16px 28px; border-radius:999px; margin-bottom:36px; }
+  .light .swipe, .color .swipe { color:#fff; }
+  /* chips */
   .chips { display:flex; flex-wrap:wrap; gap:16px; }
   .chip { padding:18px 30px; border-radius:16px; background:var(--panel); font-size:42px; font-weight:500; }
-  .chip.hl { background:transparent; border:3px dashed var(--clay); color:var(--clay-text); font-weight:600; padding:15px 40px; }
+  .dark .chip { background:#262624; color:var(--ivory); }
+  .chip.hl { background:var(--accent); color:#fff; font-weight:700; }
   .chipn { display:flex; flex-direction:column; align-items:center; gap:12px; }
-  .chipn .num { font-size:26px; font-family:ui-monospace, Menlo, monospace; color:var(--clay-text); }
+  .chipn .num { font-size:26px; font-family:ui-monospace, Menlo, monospace; color:var(--accent-text); font-weight:600; }
+  /* bars */
   .bars { display:flex; flex-direction:column; gap:22px; padding:40px; border-radius:24px; background:var(--panel); }
+  .dark .bars { background:#1F1F1D; }
   .bars .cap { font-size:28px; color:var(--muted); }
   .bar { display:flex; align-items:center; gap:24px; }
-  .bar .lab { width:200px; font-size:36px; font-weight:500; overflow-wrap:anywhere; }
-  .bar .track { flex:1; height:44px; border-radius:10px; background:var(--ivory); }
-  .bar .fill { height:44px; border-radius:10px; background:var(--clay-soft); }
-  .bar.hl .fill { background:var(--clay); }
-  .bar.hl .lab, .bar.hl .val { font-weight:600; color:var(--slate); }
-  .bar .val { width:90px; text-align:right; font-size:30px; color:var(--muted); }
+  .bar .lab { width:220px; font-size:34px; font-weight:500; overflow-wrap:anywhere; }
+  .bar .track { flex:1; height:46px; border-radius:12px; background:var(--ivory); }
+  .dark .bar .track { background:#2E2E2C; }
+  .bar .fill { height:46px; border-radius:12px; background:var(--accent-soft); }
+  .bar.hl .fill { background:var(--accent); }
+  .bar.hl .lab, .bar.hl .val { font-weight:700; }
+  .bar .val { width:100px; text-align:right; font-size:30px; color:var(--muted); }
+  /* lines */
   .lines { display:flex; flex-direction:column; gap:18px; padding:40px; border-radius:24px; background:var(--panel); font-family:'Source Serif 4', Georgia, serif; font-size:42px; line-height:1.25; }
   .lines .row { display:flex; gap:20px; align-items:baseline; }
   .lines .n { font-family:Inter, sans-serif; font-size:24px; color:var(--muted); width:90px; flex:none; }
-  .lines b { color:var(--clay-text); }
-  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:16px 14px; font-size:38px; font-weight:500; }
-  .flow .step { padding:16px 26px; border-radius:14px; background:var(--panel); }
-  .flow .step.last { background:transparent; border:3px solid var(--clay); color:var(--clay-text); font-weight:600; padding:13px 26px; }
-  .flow .arr { color:var(--clay); }
-  .points { display:flex; flex-wrap:wrap; gap:28px; padding:40px; border-radius:24px; background:var(--panel); }
-  .group { flex:1 1 240px; display:flex; flex-direction:column; gap:18px; padding:28px; border:2px dashed #D9D5C9; border-radius:28px; }
+  .lines b { color:#fff; background:var(--accent); padding:0 10px; border-radius:8px; font-weight:600; }
+  /* flow */
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:16px 14px; font-size:38px; font-weight:600; }
+  .flow .step { padding:18px 28px; border-radius:16px; background:var(--accent-soft); color:var(--slate); }
+  .flow .step.last { background:var(--accent); color:#fff; }
+  .flow .arr { color:var(--accent); font-size:44px; }
+  /* points */
+  .points { display:flex; flex-wrap:wrap; gap:24px; }
+  .group { flex:1 1 240px; display:flex; flex-direction:column; gap:18px; padding:28px; border-radius:28px; background:var(--gbg); }
+  .group .gl { font-size:22px; letter-spacing:.1em; font-weight:700; text-transform:uppercase; color:var(--gtx); }
   .group span { display:flex; align-items:center; gap:12px; font-size:34px; font-weight:500; }
-  .group span::before { content:""; width:18px; height:18px; border-radius:50%; background:var(--dot); }
-  .bignum { display:flex; flex-direction:column; gap:12px; }
-  .bignum .v { font-family:'Source Serif 4', Georgia, serif; font-size:180px; line-height:1; color:var(--clay-text); font-weight:500; }
-  .bignum .l { font-size:36px; color:var(--body); }
+  .group span::before { content:""; width:18px; height:18px; border-radius:50%; background:var(--gdot); }
+  /* big number */
+  .bignum { display:flex; flex-direction:column; gap:12px; padding:48px; border-radius:28px; background:var(--accent-soft); }
+  .bignum .v { font-family:'Source Serif 4', Georgia, serif; font-size:200px; line-height:1; color:var(--accent-text); font-weight:600; }
+  .bignum .l { font-size:38px; color:var(--body); }
+  .dark .bignum { background:#1F1F1D; } .dark .bignum .v { color:var(--accent-light); } .dark .bignum .l { color:#D9D5C9; }
+  /* timeline */
+  .timeline { display:flex; flex-direction:column; gap:0; }
+  .tl { display:flex; gap:28px; }
+  .tl .dotcol { display:flex; flex-direction:column; align-items:center; }
+  .tl .dot { width:60px; height:60px; border-radius:50%; background:var(--accent); color:#fff; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .tl .stem { width:4px; flex:1; background:var(--accent-soft); min-height:26px; }
+  .tl .txt { padding:6px 0 30px; }
+  .tl .t { font-size:36px; font-weight:700; }
+  .tl .d { font-size:30px; color:var(--body); margin-top:6px; line-height:1.35; }
+  /* analogy */
+  .analogy { display:grid; grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr); align-items:stretch; gap:0; }
+  .analogy .side { padding:36px; border-radius:24px; display:flex; flex-direction:column; gap:14px; }
+  .analogy .side.a { background:var(--panel); } .analogy .side.b { background:var(--accent); color:#fff; }
+  .analogy .lab { font-size:22px; letter-spacing:.1em; font-weight:700; text-transform:uppercase; opacity:.75; }
+  .analogy .what { font-family:'Source Serif 4', Georgia, serif; font-size:44px; line-height:1.12; }
+  .analogy .eq { display:flex; align-items:center; justify-content:center; font-family:'Source Serif 4', Georgia, serif; font-size:84px; color:var(--accent); }
+  /* callout */
+  .callout { padding:48px; border-radius:28px; background:var(--accent); color:#fff; font-family:'Source Serif 4', Georgia, serif; font-size:56px; line-height:1.15; position:relative; }
+  .callout .q { font-size:130px; line-height:.5; display:block; height:56px; opacity:.5; }
+  /* compare */
   .compare { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
   .card { display:flex; flex-direction:column; gap:20px; padding:40px; border-radius:24px; background:var(--panel); }
-  .card.dark { background:var(--slate); color:var(--ivory); }
-  .card .cl { font-size:26px; letter-spacing:.1em; font-weight:600; color:var(--muted); text-transform:uppercase; }
-  .card.dark .cl { color:#E8A88C; }
+  .card.dark { background:var(--accent); color:#fff; }
+  .card .cl { font-size:24px; letter-spacing:.1em; font-weight:700; color:var(--muted); text-transform:uppercase; }
+  .card.dark .cl { color:rgba(255,255,255,.85); }
   .card .ch { font-family:'Source Serif 4', Georgia, serif; font-size:44px; line-height:1.15; }
   .card .cs { font-size:30px; line-height:1.4; color:var(--body); }
-  .card.dark .cs { color:#D9D5C9; }
-  .cta { display:flex; flex-direction:column; gap:14px; padding:44px; border-radius:24px; background:var(--slate); color:var(--ivory); }
+  .card.dark .cs { color:rgba(255,255,255,.9); }
+  .cta { display:flex; flex-direction:column; gap:14px; padding:44px; border-radius:24px; background:var(--slate); color:var(--ivory); border-left:14px solid var(--accent); }
   .cta .t { font-family:'Source Serif 4', Georgia, serif; font-size:48px; line-height:1.15; }
   .cta .s { font-size:32px; color:#D9D5C9; }
 </style>
@@ -67,45 +111,52 @@
 <body>
 {% macro visual(v) %}
   {% if v.kind == 'chips' %}
-    <div class="chips">{% for it in v["items"] %}<div class="chip{% if v.highlight_last and loop.last %} hl{% endif %}">{{ it }}</div>{% endfor %}</div>
+    <div class="chips">{% for it in v["items"] %}<div class="chip{% if (v.highlight_last and loop.last) or (v.highlight is defined and loop.index0 in v.highlight) %} hl{% endif %}">{{ it }}</div>{% endfor %}</div>
   {% elif v.kind == 'chips_numbered' %}
-    <div class="chips">{% for it in v["items"] %}<div class="chipn"><div class="chip">{{ it.text }}</div><div class="num">{{ it.num }}</div></div>{% endfor %}</div>
+    <div class="chips">{% for it in v["items"] %}<div class="chipn"><div class="chip{% if it.highlight %} hl{% endif %}">{{ it.text }}</div><div class="num">{{ it.num }}</div></div>{% endfor %}</div>
   {% elif v.kind == 'bars' %}
     {% set mx = (v["items"] | map(attribute='value') | max) or 1 %}
     <div class="bars">{% if v.caption %}<div class="cap">{{ v.caption }}</div>{% endif %}
-    {% for it in v["items"] %}<div class="bar{% if it.highlight %} hl{% endif %}"><div class="lab">{{ it.label }}</div><div class="track"><div class="fill" style="width: {{ (it.value / mx * 100) | round(1) }}%"></div></div><div class="val">{{ it.value }}%</div></div>{% endfor %}</div>
+    {% for it in v["items"] %}<div class="bar{% if it.highlight %} hl{% endif %}"><div class="lab">{{ it.label }}</div><div class="track"><div class="fill" style="width: {{ (it.value / mx * 100) | round(1) }}%"></div></div><div class="val">{{ it.value }}{{ v.unit if v.unit is defined else '%' }}</div></div>{% endfor %}</div>
   {% elif v.kind == 'lines' %}
-    <div class="lines">{% for it in v["items"] %}<div class="row"><span class="n">pass {{ loop.index }}</span><span>{{ it.before }} <b>{{ it.new }}</b></span></div>{% endfor %}</div>
+    <div class="lines">{% for it in v["items"] %}<div class="row"><span class="n">step {{ loop.index }}</span><span>{{ it.before }} <b>{{ it.new }}</b></span></div>{% endfor %}</div>
   {% elif v.kind == 'flow' %}
     <div class="flow">{% for it in v["items"] %}<div class="step{% if loop.last %} last{% endif %}">{{ it }}</div>{% if not loop.last %}<span class="arr">→</span>{% endif %}{% endfor %}</div>
   {% elif v.kind == 'points' %}
-    {% set dots = ['#D97757', '#141413', '#8A8880', '#B4532A'] %}
-    <div class="points">{% for g in v.groups %}<div class="group" style="--dot: {{ dots[loop.index0 % 4] }}">{% for it in g["items"] %}<span>{{ it }}</span>{% endfor %}</div>{% endfor %}</div>
+    <div class="points">{% for g in v.groups %}{% set P = palette[group_colors[loop.index0 % group_colors|length]] %}<div class="group" style="--gbg: {{ P.soft }}; --gdot: {{ P.main }}; --gtx: {{ P.text }}">{% if g.label %}<div class="gl">{{ g.label }}</div>{% endif %}{% for it in g["items"] %}<span>{{ it }}</span>{% endfor %}</div>{% endfor %}</div>
   {% elif v.kind == 'big_number' %}
     <div class="bignum"><div class="v">{{ v.value }}</div><div class="l">{{ v.label }}</div></div>
+  {% elif v.kind == 'timeline' %}
+    <div class="timeline">{% for it in v["items"] %}<div class="tl"><div class="dotcol"><div class="dot">{{ loop.index }}</div>{% if not loop.last %}<div class="stem"></div>{% endif %}</div><div class="txt"><div class="t">{{ it.title }}</div>{% if it.text %}<div class="d">{{ it.text }}</div>{% endif %}</div></div>{% endfor %}</div>
+  {% elif v.kind == 'analogy' %}
+    <div class="analogy"><div class="side a"><div class="lab">{{ v.left_label or 'In AI' }}</div><div class="what">{{ v.left }}</div></div><div class="eq">≈</div><div class="side b"><div class="lab">{{ v.right_label or 'In real life' }}</div><div class="what">{{ v.right }}</div></div></div>
+  {% elif v.kind == 'callout' %}
+    <div class="callout"><span class="q">“</span>{{ v.text }}</div>
   {% endif %}
 {% endmacro %}
-<div class="slide">
-  {% if s.type == 'recap' %}<div class="kicker">Recap</div>{% else %}<div class="kicker">{{ s.kicker }}</div>{% endif %}
+{% set mode = (s.style or ('dark' if s.type == 'cover' else 'light')) %}
+<div class="slide {{ mode }}">
+  {% if mode != 'dark' %}<div class="band"></div>{% endif %}
+  <div class="kicker">{% if s.type == 'step' and step_no %}<span class="num">{{ step_no }}</span>{% endif %}{% if s.type == 'recap' %}Recap{% else %}{{ s.kicker }}{% endif %}</div>
 
   <div class="main">
   {% if s.type == 'cover' %}
-    <h1 class="big">{{ s.title }}</h1>
+    <h1 class="big">{{ s.title | md }}</h1>
     {% if s.subtitle %}<p class="subtitle">{{ s.subtitle }}</p>{% endif %}
     {% if s.visual %}{{ visual(s.visual) }}{% endif %}
   {% elif s.type == 'step' %}
-    <h1>{{ s.title }}</h1>
+    <h1>{{ s.title | md }}</h1>
     {% if s.visual %}{{ visual(s.visual) }}{% endif %}
     {% if s.body %}<p class="body">{{ s.body | md }}</p>{% endif %}
   {% elif s.type == 'compare' %}
-    <h1>{{ s.title }}</h1>
+    <h1>{{ s.title | md }}</h1>
     <div class="compare">
       <div class="card"><div class="cl">{{ s.left.label }}</div><div class="ch">{{ s.left.headline }}</div><div class="cs">{{ s.left.sub }}</div></div>
       <div class="card dark"><div class="cl">{{ s.right.label }}</div><div class="ch">{{ s.right.headline }}</div><div class="cs">{{ s.right.sub }}</div></div>
     </div>
     {% if s.body %}<p class="body">{{ s.body | md }}</p>{% endif %}
   {% elif s.type == 'recap' %}
-    <h1 class="big">{{ s.title }}</h1>
+    <h1 class="big">{{ s.title | md }}</h1>
     {% if s.flow %}{{ visual({'kind': 'flow', 'items': s.flow}) }}{% endif %}
     {% if s.body %}<p class="body">{{ s.body | md }}</p>{% endif %}
     <div class="cta"><div class="t">{{ s.cta or 'One black box, opened every day.' }}</div><div class="s">Follow @{{ handle }} · Save this for later</div></div>
@@ -113,7 +164,7 @@
   </div>
 
   <div>
-    {% if s.type == 'cover' %}<div class="swipe">Swipe to see how it works →</div>{% endif %}
+    {% if s.type == 'cover' %}<div class="swipe">{{ s.swipe or 'Swipe to unbox it' }} →</div>{% endif %}
     <div class="footer">
       <div class="brand"><i></i>{{ brand }}</div>
       <div class="meta">{% if s.footnote %}{{ s.footnote }} · {% endif %}{{ idx }} / {{ total }}</div>

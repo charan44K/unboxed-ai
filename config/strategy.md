@@ -24,6 +24,12 @@ non-engineers in tech companies. Mostly India, English-speaking.
 - everyday-mystery: "Why does Spotify know your taste better than your friends?"
 - number: "Your message becomes 12 numbers before AI reads it."
 
+## Visual levers to test (one at a time)
+- cover style: dark vs color
+- accent colours: warm (clay/amber/pink) vs cool (blue/green/purple)
+- visual-heavy (6+ visuals) vs balanced
+- analogy on slide 2 vs later
+
 ## Explore vs exploit
 - 80% of posts use the best-scoring pillar + hook style so far.
 - 20% are experiments. Change ONE variable per experiment (pillar, hook style,
@@ -34,5 +40,8 @@ non-engineers in tech companies. Mostly India, English-speaking.
 - Slides: 7–8
 
 ## LEARNED (updated weekly — newest first)
+- 2026-12-20: Owner asked for more visual, colourful slides and a stronger scroll-stopping
+  cover. Template now supports 6 accent colours, dark/colour covers, analogy, timeline and
+  callout visuals. Post 02 (Face ID, first automated post) used the older plain style.
 - 2026-12-20: No data yet. Post 01 ("How ChatGPT picks the next word", foundations,
   contrarian hook, 8 slides) is the baseline.

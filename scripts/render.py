@@ -14,9 +14,11 @@ from common import MEDIA, ROOT, SETTINGS, load_post
 
 
 def md(text):
-    """Escape text, then allow **bold** only."""
+    """Escape text, then allow **bold**, ==accent colour== and __highlighter__."""
     safe = html.escape(text or "")
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", safe)
+    safe = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", safe)
+    safe = re.sub(r"==(.+?)==", r'<span class="hl">\1</span>', safe)
+    return re.sub(r"__(.+?)__", r'<span class="mark">\1</span>', safe)
 
 
 def render(post_id):
@@ -31,12 +33,20 @@ def render(post_id):
     for old in out_dir.glob("slide-*.jpg"):
         old.unlink()
     slides = post["slides"]
+    palette = SETTINGS["palette"]
+    accents = [a for a in (post.get("accents") or SETTINGS["default_accents"]) if a in palette] or ["clay"]
     paths = []
+    step_no = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=os.environ.get("PW_CHANNEL") or None)
         page = browser.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
         for i, s in enumerate(slides, 1):
-            page.set_content(tpl.render(s=s, idx=i, total=len(slides),
+            step_no = step_no + 1 if s.get("type") == "step" else step_no
+            accent = s.get("accent") if s.get("accent") in palette else accents[(i - 1) % len(accents)]
+            others = [a for a in accents if a != accent] + [a for a in palette if a not in accents and a != accent]
+            page.set_content(tpl.render(s=s, idx=i, total=len(slides), accent=accent, palette=palette,
+                                        group_colors=[accent] + others,
+                                        step_no=step_no if s.get("type") == "step" else None,
                                         brand=SETTINGS["brand_name"], handle=SETTINGS["handle"]),
                              wait_until="networkidle")
             page.evaluate("document.fonts.ready")

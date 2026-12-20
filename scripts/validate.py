@@ -20,7 +20,8 @@ BANNED = [
 # so they never appear in this public repo or its logs.
 PRIVATE = [r"\b" + re.escape(w.strip().lower()) + r"\b"
            for w in os.environ.get("BLOCKED_TERMS", "").split(",") if w.strip()]
-VISUALS = {"chips", "chips_numbered", "bars", "lines", "flow", "points", "big_number"}
+VISUALS = {"chips", "chips_numbered", "bars", "lines", "flow", "points", "big_number", "timeline", "analogy", "callout"}
+ACCENTS = {"clay", "blue", "green", "purple", "amber", "pink"}
 
 
 def words(t):
@@ -46,6 +47,20 @@ def check(post):
         v = s.get("visual")
         if v and v.get("kind") not in VISUALS:
             errs.append(f"Slide {i}: unknown visual kind {v.get('kind')}")
+        if s.get("accent") and s["accent"] not in ACCENTS:
+            errs.append(f"Slide {i}: accent must be one of {sorted(ACCENTS)}")
+        if s.get("style") and s["style"] not in {"dark", "light", "color"}:
+            errs.append(f"Slide {i}: style must be dark, light or color")
+    if slides and not slides[0].get("visual"):
+        errs.append("Cover slide needs a visual to stop the scroll")
+    steps = [s for s in slides if s.get("type") == "step"]
+    if steps and sum(1 for s in steps if s.get("visual")) < len(steps) - 1:
+        errs.append("Almost every step slide needs a visual (at most one text-only step)")
+    kinds = [s.get("visual", {}).get("kind") for s in slides if s.get("visual")]
+    if len(kinds) >= 4 and len(set(kinds)) < 3:
+        errs.append("Use at least 3 different visual kinds across the carousel")
+    if any(a not in ACCENTS for a in post.get("accents", [])):
+        errs.append(f"accents must come from {sorted(ACCENTS)}")
     tags = post.get("hashtags") or []
     if not 3 <= len(tags) <= 5:
         errs.append(f"Need 3-5 hashtags, got {len(tags)}")

@@ -8,5 +8,48 @@
   "ai_label": false,
   "max_posts_per_day": 1,
   "token_reminder_days": 50,
-  "auth_setup": "facebook_login_page_token"
+  "auth_setup": "facebook_login_page_token",
+  "palette": {
+    "clay": {
+      "main": "#C4572F",
+      "text": "#A8461F",
+      "soft": "#F6DDD2",
+      "light": "#F2A383"
+    },
+    "blue": {
+      "main": "#2B63D9",
+      "text": "#2457C5",
+      "soft": "#DCE7FB",
+      "light": "#8FB4FF"
+    },
+    "green": {
+      "main": "#1B7F53",
+      "text": "#17704A",
+      "soft": "#D3EFE1",
+      "light": "#7FD8AE"
+    },
+    "purple": {
+      "main": "#6E4FD0",
+      "text": "#5A3BBE",
+      "soft": "#E5DEFA",
+      "light": "#B9A6FF"
+    },
+    "amber": {
+      "main": "#A86E00",
+      "text": "#8A5A00",
+      "soft": "#FBEBC5",
+      "light": "#F5C55A"
+    },
+    "pink": {
+      "main": "#BE3A74",
+      "text": "#A3305F",
+      "soft": "#F8DCE8",
+      "light": "#F59BC0"
+    }
+  },
+  "default_accents": [
+    "blue",
+    "clay",
+    "green"
+  ]
 }

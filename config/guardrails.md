@@ -37,7 +37,9 @@ Never:
 - Reading level: a smart 16-year-old should follow it.
 
 ## 4. Brand
-- Use only the fixed slide template (templates/carousel.html.j2). No new colours or fonts.
+- Use only the fixed slide template (templates/carousel.html.j2) and the six-colour palette in
+  config/settings.json (clay, blue, green, purple, amber, pink). No other colours or fonts.
+- Visual first: every post teaches mainly through diagrams; text supports the picture.
 - Voice: calm, clear, curious, friendly. No shouting, no ALL CAPS sentences, max 3 emoji
   in a caption, none on slides.
 - Captions: hook line, 3–6 short lines of value, a save/share prompt, follow line,
