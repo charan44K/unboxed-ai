@@ -29,8 +29,21 @@ def score(row):
                  + 5 * per_k(row.get("follows")) + 0.5 * per_k(row.get("comments")), 1)
 
 
+def resolve_missing_ids(posts):
+    """Fill media_id for posts recorded without one (e.g. logged by hand) by matching permalinks."""
+    if all(p.get("media_id") for p in posts):
+        return posts
+    from common import ig_user_id
+    recent = ig("GET", f"{ig_user_id()}/media", {"fields": "id,permalink", "limit": 50}).get("data", [])
+    by_link = {m.get("permalink", "").rstrip("/"): m["id"] for m in recent}
+    for p in posts:
+        if not p.get("media_id"):
+            p["media_id"] = by_link.get((p.get("permalink") or "").rstrip("/"))
+    return [p for p in posts if p.get("media_id")]
+
+
 def run():
-    posts = read_jsonl(DATA / "posts.jsonl")
+    posts = resolve_missing_ids(read_jsonl(DATA / "posts.jsonl"))
     now = now_ist()
     today = now.strftime("%Y-%m-%d")
     done_today = {(r["id"], r["date"]) for r in read_jsonl(DATA / "insights.jsonl")}

@@ -25,7 +25,7 @@ from common import MEDIA, ROOT, SETTINGS, load_post, save_post
 
 FPS = 30
 FADE = 0.45          # crossfade length (s)
-PAD = 0.55           # silence after each spoken line (s)
+PAD = 0.35           # silence after each spoken line (s)
 TAIL = 1.2           # hold on the last slide (s)
 VOICE = SETTINGS.get("reel_voice", "en-IN-PrabhatNeural")
 RATE = SETTINGS.get("reel_voice_rate", "+6%")
