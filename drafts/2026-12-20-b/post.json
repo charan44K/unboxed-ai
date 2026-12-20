@@ -1,6 +1,6 @@
 {
   "id": "2026-12-20-b",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How Google Maps predicts your arrival time",
   "pillar": "how-it-works",
   "hook_style": "everyday-mystery",
@@ -188,5 +188,6 @@
       "Speeds, jam levels and the 52-minute trip are illustrative and labelled.",
       "Did not claim exactly how Maps collects data beyond 'anonymous speed data from people using Maps'."
     ]
-  }
+  },
+  "issue": 5
 }
