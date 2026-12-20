@@ -51,5 +51,9 @@
     "blue",
     "clay",
     "green"
-  ]
+  ],
+  "reel_voice": "en-IN-PrabhatNeural",
+  "reel_voice_rate": "+6%",
+  "reel_time_ist": "13:00",
+  "reel_ai_label": true
 }

@@ -1,6 +1,6 @@
 {
   "id": "2026-12-20-b",
-  "status": "awaiting_approval",
+  "status": "draft",
   "topic": "How Google Maps predicts your arrival time",
   "pillar": "how-it-works",
   "hook_style": "everyday-mystery",
@@ -189,5 +189,20 @@
       "Did not claim exactly how Maps collects data beyond 'anonymous speed data from people using Maps'."
     ]
   },
-  "issue": 5
+  "issue": 5,
+  "reel": {
+    "lines": [
+      "Google Maps says fifty-two minutes. But how does it know traffic you haven't even reached yet?",
+      "Here's the trick: your arrival time is a forecast — like a weather forecast, but for roads.",
+      "First, live speeds. Phones of people using Maps share anonymous speed data, so slow phones mean a jam right now.",
+      "Second, history. Years of trips teach it that Silk Board crawls at six PM on a weekday.",
+      "Then the AI part. It treats roads as one connected network, and learns how a jam spills into nearby roads.",
+      "So it predicts the road when you get there — not just how it looks right now.",
+      "DeepMind says this upgrade cut arrival-time errors by up to about half in some cities.",
+      "So next time Maps says fifty-two minutes — that's a forecast. Follow unboxed AI for one black box a day."
+    ],
+    "status": "draft",
+    "file": "media/2026-12-20-b/reel.mp4",
+    "duration": 60.7
+  }
 }

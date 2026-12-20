@@ -33,7 +33,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q jinja2 playwright && python -m playwright install --with-deps chromium
+      - run: |
+          pip install -q jinja2 playwright edge-tts && python -m playwright install --with-deps chromium
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - uses: actions/setup-node@v4
         with:
@@ -79,6 +81,12 @@ jobs:
         if: env.SKIP != '1'
         working-directory: scripts
         run: python render.py "$ID"
+
+      - name: Build reel (voiceover + animation)
+        if: env.SKIP != '1'
+        continue-on-error: true   # a reel problem never blocks the carousel
+        working-directory: scripts
+        run: python reel.py "$ID"
 
       - name: Save to repo (makes slide images reachable for Instagram)
         if: env.SKIP != '1'

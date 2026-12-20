@@ -48,7 +48,8 @@ Actions tab → **Create post** → *Run workflow*. Within ~10 minutes a new iss
 ## Daily use — comment on the draft issue
 | Comment | What happens |
 |---|---|
-| `approve` | Posted at the scheduled time (19:30 IST), link added to the issue |
+| `approve` | Reel at 13:00 and carousel at 19:30 IST (or right away if that time has passed) |
+| `approve carousel` / `approve reel` | Post only one of them |
 | `change: <notes>` | Claude revises and posts the new version in the same issue |
 | `skip` | Nothing posted; issue closed |
 | `pause` / `resume` | Stop / restart all publishing |
@@ -70,5 +71,9 @@ Actions tab → **Create post** → *Run workflow*. Within ~10 minutes a new iss
 ₹0 extra: Claude runs on your subscription (counts toward its usage limits),
 GitHub Actions is free on public repos, and the Instagram API is free.
 
-## Not yet included
-Reels (animated videos with music) — planned next, once carousels run smoothly.
+## Reels
+Every draft also becomes a 1080×1920 Reel: the slides with a slow zoom and crossfades,
+an AI voiceover (Microsoft Edge neural voice, Indian English) and captions at the top.
+Add royalty-free `.mp3` tracks to `assets/music/` and one is mixed in quietly.
+`approve` posts the reel at 1 PM and the carousel at 7:30 PM; `approve carousel` or
+`approve reel` posts only one.

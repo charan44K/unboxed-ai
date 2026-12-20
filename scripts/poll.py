@@ -1,14 +1,15 @@
 """Reads the owner's comments on draft issues, then publishes approved posts when due.
 
 Owner commands (comment on a draft issue):
-  approve | skip | change: <notes> | pause | resume
+  approve (carousel + reel) | approve carousel | approve reel | skip | change: <notes> | pause | resume
 """
 import json
 import os
 
 from common import (DATA, DRAFTS, comment, env, gh, http, load_json, load_post, now_ist,
                     owner_login, repo, save_json, save_post)
-from instagram import publish
+from instagram import publish, publish_reel
+from common import SETTINGS
 
 STATE = DATA / "state.json"
 
@@ -40,10 +41,18 @@ def handle_comments(state):
             if not post:
                 continue
             if cmd.startswith("approve") or cmd.startswith("✅"):
-                post["status"] = "approved"
+                want_reel = "carousel" not in cmd and bool((post.get("reel") or {}).get("file"))
+                want_carousel = "reel" not in cmd or "carousel" in cmd
+                msg = []
+                if want_carousel and post.get("status") != "published":
+                    post["status"] = "approved"
+                    msg.append(f"carousel at {post.get('post_time_ist', '19:30')} IST")
+                if want_reel and post["reel"].get("status") != "published":
+                    post["reel"]["status"] = "approved"
+                    msg.append(f"reel at {SETTINGS.get('reel_time_ist', '13:00')} IST (or right away if that time has passed)")
                 save_post(post)
-                comment(num, f"✅ Approved. Will post at {post.get('post_time_ist', '19:30')} IST"
-                             + (" — but publishing is **paused** (comment `resume`)." if state.get("paused") else "."))
+                comment(num, "✅ Approved: " + (" and ".join(msg) or "nothing left to post") + "."
+                             + (" Publishing is **paused** (comment `resume`)." if state.get("paused") else ""))
             elif cmd.startswith("skip"):
                 post["status"] = "skipped"
                 save_post(post)
@@ -64,21 +73,36 @@ def handle_comments(state):
     state["seen_comments"] = sorted(seen)[-500:]
 
 
+def due(post_id, hhmm, now):
+    hh, mm = map(int, hhmm.split(":"))
+    return post_id[:10] < now.strftime("%Y-%m-%d") or now >= now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+
+
 def publish_due(state):
     if state.get("paused"):
         return
     now = now_ist()
     for path in sorted(DRAFTS.glob("*/post.json")):
         post = load_json(path, {})
+        reel = post.get("reel") or {}
+        if reel.get("status") == "approved" and due(post["id"], SETTINGS.get("reel_time_ist", "13:00"), now):
+            try:
+                done = publish_reel(post["id"])
+                if post.get("issue"):
+                    comment(post["issue"], f"🎬 Reel posted: {done['reel'].get('permalink', '')}",
+                            close=done.get("status") in ("published", "skipped"))
+            except Exception as e:
+                if post.get("issue"):
+                    comment(post["issue"], f"⚠️ Reel posting failed — will retry.\n```\n{str(e)[:1500]}\n```")
+            post = load_json(path, {})
         if post.get("status") != "approved":
             continue
-        hh, mm = map(int, post.get("post_time_ist", "19:30").split(":"))
-        due = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-        if post["id"] < now.strftime("%Y-%m-%d") or now >= due:
+        if due(post["id"], post.get("post_time_ist", "19:30"), now):
             try:
                 done = publish(post["id"])
+                reel_pending = (done.get("reel") or {}).get("status") == "approved"
                 if post.get("issue"):
-                    comment(post["issue"], f"🚀 Posted: {done.get('permalink', '')}", close=True)
+                    comment(post["issue"], f"🚀 Carousel posted: {done.get('permalink', '')}", close=not reel_pending)
             except Exception as e:  # stays approved, so it retries on the next run
                 if post.get("issue"):
                     comment(post["issue"], f"⚠️ Posting failed — will retry automatically.\n```\n{str(e)[:1500]}\n```")

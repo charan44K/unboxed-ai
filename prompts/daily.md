@@ -52,11 +52,15 @@ D. Fact-check as a separate, sceptical reviewer. Re-read every claim. Fix or sof
    Record what you checked in fact_check.notes. Set fact_check.passed = true only if
    you would stake the page's reputation on every sentence.
 
-E. Caption. Hook line, 3–6 short lines summarising the mechanism, a save/share prompt,
+E. Reel voiceover. Write "reel": {"lines": [...]} — one spoken line per slide, following
+   the "Reel voiceover" rules in config/post_schema.md. It's the same story told out loud:
+   hook first, the everyday scene throughout, takeaway last. Fact-check it like the slides.
+
+F. Caption. Hook line, 3–6 short lines summarising the mechanism, a save/share prompt,
    "Follow @unboxedai_ — one black box, opened every day.", max 3 emoji. 3–5 hashtags
    in "hashtags" (not in the caption text).
 
-F. Save. Write drafts/{{POST_ID}}/post.json exactly per config/post_schema.md with
+G. Save. Write drafts/{{POST_ID}}/post.json exactly per config/post_schema.md with
    "status": "draft". If not revising, move the chosen topic from Backlog to Used in
    config/topics.md with today's date, and you may append up to 2 new topic ideas
    (e.g. from comments) to the Backlog — all inside the guardrails.

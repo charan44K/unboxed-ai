@@ -15,6 +15,13 @@ def send(post_id):
     imgs = "\n".join(
         f"![slide {i}](https://github.com/{repo()}/blob/{branch()}/media/{post_id}/{p.name}?raw=true)"
         for i, p in enumerate(slides, 1))
+    reel = post.get("reel") or {}
+    reel_block = ""
+    if reel.get("file"):
+        script = "\n".join(f"{i}. {l}" for i, l in enumerate(reel.get("lines", []), 1))
+        reel_block = (f"### 🎬 Reel ({reel.get('duration', '?')}s, AI voiceover)\n"
+                      f"▶️ [Watch the reel](https://github.com/{repo()}/blob/{branch()}/{reel['file']})\n\n"
+                      f"<details><summary>Voiceover script</summary>\n\n{script}\n</details>\n")
     notes = "\n".join(f"- {n}" for n in post.get("fact_check", {}).get("notes", [])[:6]) or "- none"
     sources = "\n".join(f"- {s.get('claim','')}: {s.get('source','')}" for s in post.get("sources", [])) or "- none"
     body = f"""**Topic:** {post['topic']}
@@ -24,6 +31,7 @@ def send(post_id):
 ### Slides
 {imgs}
 
+{reel_block}
 ### Caption
 ```
 {post['caption']}
@@ -39,7 +47,8 @@ def send(post_id):
 
 ---
 **Reply with a comment:**
-- `approve` — post it at the scheduled time
+- `approve` — post the carousel (7:30 PM) and the reel (1 PM, or right away if past)
+- `approve carousel` / `approve reel` — post only one of them
 - `change: <what to change>` — e.g. `change: simpler slide 3, use a cricket example`
 - `skip` — post nothing today
 - `pause` / `resume` — stop or restart all publishing

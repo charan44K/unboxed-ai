@@ -49,12 +49,39 @@ def publish(post_id):
                 published_at=now_ist().isoformat())
     save_post(post)
     append_jsonl(DATA / "posts.jsonl", {
-        "id": post_id, "media_id": media_id, "permalink": link, "published_at": post["published_at"],
+        "id": post_id, "format": "carousel", "media_id": media_id, "permalink": link, "published_at": post["published_at"],
         "topic": post["topic"], "pillar": post.get("pillar"), "hook_style": post.get("hook_style"),
         "experiment": post.get("experiment"), "slides": len(slides),
         "post_time_ist": post.get("post_time_ist"),
     })
     print(f"Published {post_id}: {link}")
+    return post
+
+
+def publish_reel(post_id):
+    post = load_post(post_id)
+    reel = post.get("reel") or {}
+    if reel.get("status") == "published":
+        return post
+    uid = ig_user_id()
+    caption = post["caption"].rstrip() + "\n\n" + " ".join(post.get("hashtags", []))
+    data = {"media_type": "REELS", "video_url": f"{media_base_url()}/{post_id}/reel.mp4",
+            "caption": caption, "share_to_feed": "true"}
+    if SETTINGS.get("reel_ai_label"):
+        data["is_ai_generated"] = "true"   # AI voiceover
+    container = ig("POST", f"{uid}/media", data=data)["id"]
+    wait_ready(container, tries=60)       # video processing can take a few minutes
+    media_id = ig("POST", f"{uid}/media_publish", data={"creation_id": container})["id"]
+    link = ig("GET", media_id, {"fields": "permalink"}).get("permalink", "")
+    reel.update(status="published", media_id=media_id, permalink=link, published_at=now_ist().isoformat())
+    post["reel"] = reel
+    save_post(post)
+    append_jsonl(DATA / "posts.jsonl", {
+        "id": post_id + "-reel", "format": "reel", "media_id": media_id, "permalink": link,
+        "published_at": reel["published_at"], "topic": post["topic"], "pillar": post.get("pillar"),
+        "hook_style": post.get("hook_style"), "experiment": post.get("experiment"),
+        "post_time_ist": SETTINGS.get("reel_time_ist")})
+    print(f"Published reel {post_id}: {link}")
     return post
 
 

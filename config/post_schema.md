@@ -14,6 +14,7 @@ Valid JSON, UTF-8, no comments.
   "post_time_ist": "19:30",
   "accents": ["purple", "green", "amber"],
   "slides": [ ...6 to 8 slide objects, see below... ],
+  "reel": {"lines": ["One spoken line per slide, same order as slides", "..."]},
   "caption": "Full caption text WITHOUT hashtags, lines separated by \n",
   "hashtags": ["#ai", "#machinelearning", "#learnai"],
   "alt_text": "One sentence describing the carousel for screen readers.",
@@ -79,3 +80,15 @@ Use at least 3 different kinds per carousel, and never the same kind on two slid
 | `analogy` | "X is like Y" — the best tool for beginners | `{"kind":"analogy","left":"Your play history","right":"A shopping list that reveals taste","left_label":"In Spotify","right_label":"In real life"}` |
 | `big_number` | one striking number (sourced or labelled illustrative) | `{"kind":"big_number","value":"30,000","label":"invisible dots on your face"}` |
 | `callout` | the one sentence to remember | `{"kind":"callout","text":"It doesn't understand music. It understands people like you."}` |
+
+## Reel voiceover (`reel.lines`)
+Every post also becomes a vertical Reel: each slide is shown while its line is spoken
+(AI voice), with the line as an on-screen caption.
+- Exactly one line per slide, in the same order.
+- Spoken English, warm and conversational — how a friend would explain it, not how it's written.
+  Contractions are good. No markdown, no ==marks==, no emoji, no hashtags.
+- 8–22 words per line (about 3–7 seconds). Whole reel ≈ 30–50 seconds.
+- Line 1 is the hook: it must make someone stop scrolling within 2 seconds,
+  using the everyday scene ("Google Maps says 52 minutes. But how does it know?").
+- Write numbers the way they're said ("fifty-two minutes", "six PM").
+- Last line: the takeaway in one sentence, then "Follow unboxed AI for one black box a day."
