@@ -1,0 +1,66 @@
+# When a hand-made drafts/<ID>/post.json is pushed: check it, render it, open an approval issue.
+name: Ready-made post
+
+on:
+  push:
+    branches: [master]
+    paths: ["drafts/*/post.json"]
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Draft ID (folder name under drafts/)"
+        required: true
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  prepare:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q jinja2 playwright && python -m playwright install --with-deps chromium
+
+      - name: Find new drafts
+        run: |
+          if [ -n "${{ inputs.post_id }}" ]; then IDS="${{ inputs.post_id }}"
+          else IDS=$(git diff --name-only HEAD~1 HEAD -- 'drafts/*/post.json' | cut -d/ -f2 | sort -u | tr '\n' ' '); fi
+          KEEP=""
+          for ID in $IDS; do
+            S=$(python -c "import json;print(json.load(open('drafts/$ID/post.json')).get('status',''))")
+            [ "$S" = "draft" ] && KEEP="$KEEP $ID"
+          done
+          echo "IDS=$KEEP" >> "$GITHUB_ENV"; echo "Drafts to prepare:$KEEP"
+
+      - name: Check, render, open approval issue
+        if: env.IDS != ''
+        working-directory: scripts
+        env:
+          BLOCKED_TERMS: ${{ secrets.BLOCKED_TERMS }}
+        run: |
+          for ID in $IDS; do python validate.py "$ID" && python render.py "$ID"; done
+
+      - if: env.IDS != ''
+        run: 'scripts/commit.sh "bot: rendered ready-made drafts"'
+
+      - if: env.IDS != ''
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for ID in $IDS; do python send_for_approval.py "$ID"; done
+
+      - if: env.IDS != ''
+        run: 'scripts/commit.sh "bot: ready-made drafts sent for approval"'
