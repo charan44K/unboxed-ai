@@ -1,6 +1,6 @@
 {
   "id": "2026-12-21",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How payment apps flag a suspicious UPI payment in a blink",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -251,5 +251,6 @@
       "Rules plus ML combination is common practice in payment fraud detection, stated as 'many'.",
       "Reel numbers are spoken as in slides; scores shown in reel are illustrative."
     ]
-  }
+  },
+  "issue": 7
 }
