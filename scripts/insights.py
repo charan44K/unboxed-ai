@@ -68,6 +68,14 @@ def run():
         row = {"id": p["id"], "format": fmt, "ts": now.isoformat(timespec="minutes"),
                "date": now.strftime("%Y-%m-%d"), "age_hours": round(age_h, 1),
                **media_metrics(p["media_id"], REEL_METRICS if fmt == "reel" else CAROUSEL_METRICS)}
+        if all(row.get(m) is None for m in (REEL_METRICS if fmt == "reel" else CAROUSEL_METRICS)):
+            # No insights permission on the token: fall back to public counts.
+            row["insights_permission"] = False
+            try:
+                basic = ig("GET", p["media_id"], {"fields": "like_count,comments_count"})
+                row["likes"], row["comments"] = basic.get("like_count"), basic.get("comments_count")
+            except Exception as e:
+                print("basic counts failed:", str(e)[:160])
         if fmt == "reel":
             dur = reel_duration(p["id"])
             avg_ms = row.get("ig_reels_avg_watch_time")
@@ -104,8 +112,11 @@ def signals(latest, meta):
     out = []
     reels = [r for r in latest.values() if r["format"] == "reel" and r.get("age_hours", 0) >= 12]
     cars = [r for r in latest.values() if r["format"] != "reel" and r.get("age_hours", 0) >= 12]
+    if any(r.get("insights_permission") is False for r in latest.values()):
+        out.append("⚠️ The Instagram token can't read Insights (missing instagram_manage_insights permission) — "
+                   "only likes and comments are available. Owner: regenerate the token with that permission.")
     if not reels and not cars:
-        return ["Not enough data yet (posts need ~12 hours). Keep the current plan."]
+        return out + ["Not enough data yet (posts need ~12 hours). Keep the current plan."]
     r_reach, c_reach = avg([r.get("reach") for r in reels]), avg([r.get("reach") for r in cars])
     if r_reach and c_reach:
         better = "Reels" if r_reach > c_reach else "Carousels"
@@ -153,12 +164,13 @@ def write_summary(posts):
         L += [f"Followers: {acct[-1].get('followers_count')} (started at {first}) · posts on account: "
               f"{acct[-1].get('media_count')}", ""]
     L += ["## Signals → actions"] + [f"- {s}" for s in signals(latest, meta)] + [""]
-    L += ["## Carousels", "| post | topic | age h | views | reach | saves | shares | follows | score |",
-          "|---|---|---|---|---|---|---|---|---|"]
+    L += ["## Carousels", "| post | topic | age h | views | reach | likes | comments | saves | shares | follows | score |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for pid, r in sorted(latest.items()):
         if r["format"] != "reel":
             L.append(f"| {pid} | {meta.get(pid, {}).get('topic', '')} | {r.get('age_hours')} | {r.get('views')} | "
-                     f"{r.get('reach')} | {r.get('saved')} | {r.get('shares')} | {r.get('follows')} | {r.get('score')} |")
+                     f"{r.get('reach')} | {r.get('likes')} | {r.get('comments')} | {r.get('saved')} | {r.get('shares')} | "
+                     f"{r.get('follows')} | {r.get('score')} |")
     L += ["", "## Reels", "| reel | topic | age h | views | reach | avg watch s | length s | completion | saves | shares | score |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for pid, r in sorted(latest.items()):
