@@ -1,6 +1,6 @@
 {
   "id": "2026-12-21",
-  "status": "awaiting_approval",
+  "status": "approved",
   "topic": "How payment apps flag a suspicious UPI payment in a blink",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -231,7 +231,10 @@
     ],
     "file": "media/2026-12-21/reel.mp4",
     "duration": 71.4,
-    "status": "draft"
+    "status": "published",
+    "media_id": "18134912581914225",
+    "permalink": "https://www.instagram.com/reel/DhNK5hcvplC/",
+    "published_at": "2026-12-21T15:06:51.327272+05:30"
   },
   "caption": "Your UPI payment is judged while the spinner spins.\nEach payment arrives with clues: amount, time, device, receiver.\nThe app compares them with your normal habits.\nOdd clues add up to a risk score.\nLow goes through, medium may ask you to confirm, high can be held.\nIt reads how unusual you look, not your intent.\nSave this for the next time a payment gets an extra check, and share it with someone who pays for everything by UPI.\nFollow @unboxedai_ — one black box, opened every day.",
   "hashtags": [
