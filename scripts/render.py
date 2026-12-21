@@ -8,6 +8,7 @@ import re
 import sys
 
 from jinja2 import Environment, FileSystemLoader
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from common import MEDIA, ROOT, SETTINGS, load_post
@@ -40,7 +41,7 @@ def render(post_id, out_dir=None, reel=False):
     step_no = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=os.environ.get("PW_CHANNEL") or None)
-        page = browser.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
         for i, s in enumerate(slides, 1):
             step_no = step_no + 1 if s.get("type") == "step" else step_no
             accent = s.get("accent") if s.get("accent") in palette else accents[(i - 1) % len(accents)]
@@ -53,8 +54,14 @@ def render(post_id, out_dir=None, reel=False):
                              wait_until="networkidle")
             page.evaluate("document.fonts.ready")
             path = out_dir / f"slide-{i:02d}.jpg"
-            page.screenshot(path=str(path), type="jpeg", quality=92,
-                            clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
+            # Drawn at 2x (2160x2700) and downsampled: crisper text and edges than a 1x screenshot.
+            png = out_dir / f".tmp-{i:02d}.png"
+            page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
+            img = Image.open(png).convert("RGB")
+            if not reel:
+                img = img.resize((1080, 1350), Image.LANCZOS)
+            img.save(path, "JPEG", quality=95, subsampling=0, optimize=True)
+            png.unlink()
             # Overflow check: content taller than the slide means text got cut.
             overflow = page.evaluate("document.querySelector('.slide').scrollHeight > 1350")
             if overflow and not reel:

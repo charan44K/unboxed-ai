@@ -76,7 +76,7 @@ def render_scene_frames(post, workdir):
     frames = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=os.environ.get("PW_CHANNEL") or None)
-        page = browser.new_page(viewport={"width": 1080, "height": 1920})
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=2)
         for i, sc in enumerate(scenes, 1):
             accent = sc.get("accent") if sc.get("accent") in palette else accents[(i - 1) % len(accents)]
             dark = bool(sc.get("dark", i == 1))
@@ -103,7 +103,7 @@ def render_frames(post, lines, workdir):
     frames = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=os.environ.get("PW_CHANNEL") or None)
-        page = browser.new_page(viewport={"width": 1080, "height": 1920})
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=2)
         for i, (s, img, line) in enumerate(zip(post["slides"], slides, lines), 1):
             accent = s.get("accent") if s.get("accent") in palette else accents[(i - 1) % len(accents)]
             dark = (s.get("style") or ("dark" if s.get("type") == "cover" else "light")) == "dark"
@@ -157,7 +157,8 @@ def build(post_id):
         fc = []
         for i, L in enumerate(seg_len):   # slow push-in on every slide
             frames_n = int(round(L * FPS))
-            fc.append(f"[{i}:v]scale=1188:2112,zoompan=z='min(zoom+0.0007,1.06)':x='iw/2-(iw/zoom/2)':"
+            # frames are 2160x3840; zoompan crops from that and outputs 1080x1920 -> sharp and smooth
+            fc.append(f"[{i}:v]scale=2160:3840:flags=lanczos,zoompan=z='min(zoom+0.0006,1.05)':x='iw/2-(iw/zoom/2)':"
                       f"y='ih/2-(ih/zoom/2)':d={frames_n}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p[v{i}]")
         last, offset = "v0", 0.0
         for i in range(1, n):
@@ -176,8 +177,9 @@ def build(post_id):
             aout = "voice"
         out = MEDIA / post_id / "reel.mp4"
         cmd += ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", f"[{aout}]",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", str(out)]
+                "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-level", "4.2",
+                "-tune", "animation", "-crf", "15", "-maxrate", "14M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(out)]
         subprocess.run(cmd, check=True)
     post.setdefault("reel", {})
     post["reel"].update(lines=lines, file=f"media/{post_id}/reel.mp4", duration=round(duration(out), 1),

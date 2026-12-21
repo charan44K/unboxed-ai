@@ -15,6 +15,11 @@ Read these files first, in this order:
 
 Then do this:
 
+A0. Learn. Read the "Signals → actions" section of data/insights_summary.md and the
+   numbers under it. Decide 1–3 concrete changes for today (format emphasis, hook,
+   reel length/pacing, topic type, takeaway) and record them in "learning_applied".
+   If there is no data yet, say so in one bullet.
+
 A. Choose (skip if revising). Pick one topic using the strategy weights and the
    80/20 explore/exploit rule. Never repeat a used topic. If this is an experiment,
    change exactly ONE variable and name it in "experiment".

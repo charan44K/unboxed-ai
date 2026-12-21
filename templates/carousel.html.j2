@@ -53,6 +53,8 @@
   .bar .fill { height:46px; border-radius:12px; background:var(--accent-soft); }
   .bar.hl .fill { background:var(--accent); }
   .bar.hl .lab, .bar.hl .val { font-weight:700; }
+  .bars.stacked .bar { flex-wrap:wrap; gap:10px 24px; }
+  .bars.stacked .bar .lab { width:100%; }
   .bar .val { width:100px; text-align:right; font-size:30px; color:var(--muted); }
   /* lines */
   .lines { display:flex; flex-direction:column; gap:18px; padding:40px; border-radius:24px; background:var(--panel); font-family:'Source Serif 4', Georgia, serif; font-size:42px; line-height:1.25; }
@@ -121,7 +123,8 @@
     <div class="chips">{% for it in v["items"] %}<div class="chipn"><div class="chip{% if it.highlight %} hl{% endif %}">{{ it.text }}</div><div class="num">{{ it.num }}</div></div>{% endfor %}</div>
   {% elif v.kind == 'bars' %}
     {% set mx = (v["items"] | map(attribute='value') | max) or 1 %}
-    <div class="bars">{% if v.caption %}<div class="cap">{{ v.caption }}</div>{% endif %}
+    {% set longest = v["items"] | map(attribute='label') | map('length') | max %}
+    <div class="bars{% if longest > 12 %} stacked{% endif %}">{% if v.caption %}<div class="cap">{{ v.caption }}</div>{% endif %}
     {% for it in v["items"] %}<div class="bar{% if it.highlight %} hl{% endif %}"><div class="lab">{{ it.label }}</div><div class="track"><div class="fill" style="width: {{ (it.value / mx * 100) | round(1) }}%"></div></div><div class="val">{{ it.value }}{{ v.unit if v.unit is defined else '%' }}</div></div>{% endfor %}</div>
   {% elif v.kind == 'lines' %}
     <div class="lines">{% for it in v["items"] %}<div class="row"><span class="n">step {{ loop.index }}</span><span>{{ it.before }} <b>{{ it.new }}</b></span></div>{% endfor %}</div>

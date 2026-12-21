@@ -4,7 +4,7 @@ Usage: python scripts/send_for_approval.py <ID>
 """
 import sys
 
-from common import MEDIA, branch, comment, gh, load_post, open_issue, repo, save_post
+from common import DATA, MEDIA, branch, comment, gh, load_json, load_post, open_issue, repo, save_post
 
 
 def send(post_id):
@@ -22,6 +22,11 @@ def send(post_id):
         reel_block = (f"### 🎬 Reel ({reel.get('duration', '?')}s, AI voiceover)\n"
                       f"▶️ [Watch the reel](https://github.com/{repo()}/blob/{branch()}/{reel['file']})\n\n"
                       f"<details><summary>Voiceover script</summary>\n\n{script}\n</details>\n")
+    learned = "\n".join(f"- {x}" for x in post.get("learning_applied", [])) or "- (no data yet)"
+    perf = ""
+    latest = load_json(DATA / "insights_latest.json", {})
+    if latest.get("signals"):
+        perf = "\n".join(f"- {s}" for s in latest["signals"][:5])
     notes = "\n".join(f"- {n}" for n in post.get("fact_check", {}).get("notes", [])[:6]) or "- none"
     sources = "\n".join(f"- {s.get('claim','')}: {s.get('source','')}" for s in post.get("sources", [])) or "- none"
     body = f"""**Topic:** {post['topic']}
@@ -38,6 +43,12 @@ def send(post_id):
 
 {' '.join(post.get('hashtags', []))}
 ```
+
+### 📈 How the page is doing
+{perf or "- No performance data yet."}
+
+### 🧠 What this draft changed because of the data
+{learned}
 
 ### Fact-check notes
 {notes}

@@ -20,7 +20,8 @@ Valid JSON, UTF-8, no comments.
   "hashtags": ["#ai", "#machinelearning", "#learnai"],
   "alt_text": "One sentence describing the carousel for screen readers.",
   "sources": [{"claim": "...", "source": "Name, URL"}],
-  "fact_check": {"passed": true, "notes": ["what was checked / softened"]}
+  "fact_check": {"passed": true, "notes": ["what was checked / softened"]},
+  "learning_applied": ["1–3 short bullets: what you did differently because of the performance data"]
 }
 ```
 

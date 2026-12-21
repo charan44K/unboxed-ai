@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          pip install -q jinja2 playwright edge-tts && python -m playwright install --with-deps chromium
+          pip install -q jinja2 playwright edge-tts pillow && python -m playwright install --with-deps chromium
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - uses: actions/setup-node@v4
