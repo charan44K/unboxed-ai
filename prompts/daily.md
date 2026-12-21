@@ -52,9 +52,10 @@ D. Fact-check as a separate, sceptical reviewer. Re-read every claim. Fix or sof
    Record what you checked in fact_check.notes. Set fact_check.passed = true only if
    you would stake the page's reputation on every sentence.
 
-E. Reel. Write "reel": {"lines": [...], "on_screen": [...]} following the "Reel" rules in
-   config/post_schema.md. Reels are visual-first: the screen shows a big visual and 2–5
-   words; the voice does the explaining. It's the same story told out loud — hook first,
+E. Reel. Write "reel": {"lines": [...], "scenes": [...]} following the "Reel" rules in
+   config/post_schema.md. Reels have NO words on screen: each frame is an illustrated
+   scene (map, street, phone, network, crowd…) plus at most one number; the voice does
+   all the explaining. It's the same story told out loud — hook first,
    the everyday scene throughout, takeaway last. Fact-check the voiceover like the slides.
 
 F. Caption. Hook line, 3–6 short lines summarising the mechanism, a save/share prompt,

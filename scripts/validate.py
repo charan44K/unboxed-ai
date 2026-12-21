@@ -61,6 +61,22 @@ def check(post):
         errs.append("Use at least 3 different visual kinds across the carousel")
     if any(a not in ACCENTS for a in post.get("accents", [])):
         errs.append(f"accents must come from {sorted(ACCENTS)}")
+    reel = post.get("reel") or {}
+    scenes, lines = reel.get("scenes") or [], reel.get("lines") or []
+    if lines and len(lines) != len(slides):
+        errs.append("reel.lines must have one line per slide")
+    if scenes:
+        allowed = {"city_map", "street", "phone", "network", "crowd", "chip", "bars", "clock", "icon_number"}
+        if len(scenes) != len(slides):
+            errs.append("reel.scenes must have one scene per slide")
+        for i, sc in enumerate(scenes, 1):
+            if sc.get("scene") not in allowed:
+                errs.append(f"Reel scene {i}: unknown scene {sc.get('scene')}")
+            num = str(sc.get("number") or "")
+            if num and (not re.search(r"\d", num) or len(num.split()) > 2 or len(num) > 12):
+                errs.append(f"Reel scene {i}: 'number' must be a number with at most one short unit (got {num!r})")
+            if i > 1 and sc.get("scene") == scenes[i - 2].get("scene") and sc.get("scene") != "phone":
+                errs.append(f"Reel scene {i}: same scene twice in a row")
     tags = post.get("hashtags") or []
     if not 3 <= len(tags) <= 5:
         errs.append(f"Need 3-5 hashtags, got {len(tags)}")

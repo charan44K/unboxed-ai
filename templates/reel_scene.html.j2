@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+{% set A = palette[accent] %}
+<style>
+  * { box-sizing:border-box; } body { margin:0; }
+  /* 1080x1920. Words-free: only the scene and (optionally) one number.
+     Instagram's UI covers about the bottom 330px, so the scene sits above it. */
+  .frame { width:1080px; height:1920px; background:{{ bg }}; position:relative; overflow:hidden; font-family:Inter, system-ui, sans-serif; }
+  .top { position:absolute; left:96px; right:96px; top:130px; display:flex; justify-content:space-between; align-items:center; }
+  .brand { display:flex; align-items:center; gap:12px; font-family:'Source Serif 4', Georgia, serif; font-size:32px; font-weight:600; color:{{ fg }}; }
+  .brand i { width:16px; height:16px; border-radius:4px; background:{{ A.main }}; display:inline-block; }
+  .progress { display:flex; gap:8px; }
+  .progress span { width:36px; height:8px; border-radius:4px; background:{{ track }}; }
+  .progress span.on { background:{{ A.main }}; }
+  .scene { position:absolute; left:60px; top:300px; width:960px; height:1100px; }
+  .scene svg { width:960px; height:1100px; display:block; }
+  .num { position:absolute; left:0; right:0; top:1430px; text-align:center; }
+  .num span { display:inline-block; font-size:{{ 150 if (number or '')|length <= 6 else 112 }}px; line-height:1; font-weight:800; letter-spacing:-.03em;
+              color:{{ A.main if not dark else A.light }}; }
+</style>
+</head>
+<body>
+{# ---------- small reusable pieces ---------- #}
+{% macro person(x, y, c, s=1) %}<g transform="translate({{x}},{{y}}) scale({{s}})"><circle cx="0" cy="-58" r="20" fill="{{c}}"/><rect x="-22" y="-34" width="44" height="66" rx="18" fill="{{c}}"/><rect x="-16" y="30" width="12" height="40" rx="6" fill="{{c}}"/><rect x="4" y="30" width="12" height="40" rx="6" fill="{{c}}"/></g>{% endmacro %}
+{% macro car(x, y, c, s=1, flip=false) %}<g transform="translate({{x}},{{y}}) scale({{ -s if flip else s }},{{s}})"><rect x="-46" y="-22" width="92" height="34" rx="12" fill="{{c}}"/><rect x="-26" y="-40" width="50" height="24" rx="9" fill="{{c}}"/><rect x="-20" y="-35" width="17" height="14" rx="4" fill="#DCE7FB"/><rect x="2" y="-35" width="17" height="14" rx="4" fill="#DCE7FB"/><circle cx="-26" cy="12" r="10" fill="#141413"/><circle cx="26" cy="12" r="10" fill="#141413"/><rect x="38" y="-16" width="9" height="7" rx="2" fill="#F5C55A"/></g>{% endmacro %}
+{% macro pin(x, y, c) %}<g transform="translate({{x}},{{y}})"><path d="M0 0 C -34 -46 -34 -96 0 -96 C 34 -96 34 -46 0 0 Z" fill="{{c}}"/><circle cx="0" cy="-64" r="13" fill="#fff"/></g>{% endmacro %}
+
+{% macro scene_city_map(v) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1100" rx="48" fill="#ECE8DD"/>
+  <path d="M-20 760 C 220 700 300 880 520 840 C 740 800 820 900 980 860 L 980 960 C 820 1000 740 900 520 940 C 300 980 220 800 -20 860 Z" fill="#CFE0F5"/>
+  <rect x="610" y="120" width="250" height="200" rx="24" fill="#D3EBD5"/>
+  {% for r in range(6) %}{% for c in range(5) %}{% set bx = 40 + c*186 %}{% set by = 40 + r*178 %}
+    {% if not (r >= 4 and c in [0,1]) %}<rect x="{{bx}}" y="{{by}}" width="150" height="140" rx="18" fill="#F8F6F0"/>{% endif %}
+  {% endfor %}{% endfor %}
+  {% for r in range(1,6) %}<rect x="0" y="{{ 20 + r*178 - 4 }}" width="960" height="26" fill="#FFFFFF"/>{% endfor %}
+  {% for c in range(1,5) %}<rect x="{{ 20 + c*186 - 4 }}" y="0" width="26" height="1100" fill="#FFFFFF"/>{% endfor %}
+  {% set route = "M 222 1040 L 222 554 L 408 554 L 408 376 L 780 376 L 780 140" %}
+  <path d="{{ route }}" fill="none" stroke="{{ A.soft }}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  {% if v.get('traffic', True) %}
+  <path d="M 222 1040 L 222 554" stroke="#2F9E5C" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M 222 554 L 408 554 L 408 376" stroke="#E0A526" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M 408 376 L 780 376" stroke="#D64545" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M 780 376 L 780 140" stroke="#2F9E5C" stroke-width="18" stroke-linecap="round" fill="none"/>
+  {% else %}<path d="{{ route }}" fill="none" stroke="{{ A.main }}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>{% endif %}
+  {% for x in [470, 540, 610, 680] %}<rect x="{{x}}" y="366" width="34" height="20" rx="6" fill="#141413"/>{% endfor %}
+  <circle cx="222" cy="1040" r="30" fill="{{ A.main }}" stroke="#fff" stroke-width="10"/>
+  {{ pin(780, 150, '#141413') }}
+</svg>
+{% endmacro %}
+
+{% macro scene_street(v) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ A.soft }}"/><stop offset="1" stop-color="#FAF9F5"/></linearGradient></defs>
+  <rect width="960" height="1100" rx="48" fill="url(#sky)"/>
+  <circle cx="760" cy="200" r="70" fill="{{ A.light }}" opacity=".8"/>
+  {% set bs = [(40,420,150),(200,300,170),(380,470,130),(520,250,180),(710,380,200)] %}
+  {% for x,h,w in bs %}
+    <rect x="{{x}}" y="{{ 760-h }}" width="{{w}}" height="{{h}}" rx="10" fill="{{ '#3D3D3A' if loop.index is odd else '#5E5D59' }}"/>
+    {% for wy in range(760-h+30, 740, 56) %}{% for wx in range(x+22, x+w-30, 44) %}<rect x="{{wx}}" y="{{wy}}" width="22" height="30" rx="4" fill="{{ A.light if (wx+wy) % 3 == 0 else '#8A8880' }}" opacity="{{ 1 if (wx+wy) % 3 == 0 else 0.5 }}"/>{% endfor %}{% endfor %}
+  {% endfor %}
+  <rect x="0" y="760" width="960" height="60" fill="#D9D5C9"/>
+  <rect x="0" y="820" width="960" height="280" fill="#3D3D3A"/>
+  {% for x in range(30, 960, 120) %}<rect x="{{x}}" y="952" width="70" height="12" rx="6" fill="#FAF9F5" opacity=".8"/>{% endfor %}
+  {% if v.get('jam') %}{% for x in [90, 230, 370, 510, 650, 790] %}{{ car(x, 905, ['#C4572F','#2B63D9','#FAF9F5','#1B7F53','#A86E00','#6E4FD0'][loop.index0], 1.15) }}{% endfor %}
+  {% for x in [160, 330, 500, 690, 860] %}{{ car(x, 1040, ['#5E5D59','#BE3A74','#2B63D9','#C4572F','#1B7F53'][loop.index0], 1.15, true) }}{% endfor %}
+  {% else %}{{ car(220, 905, A.main, 1.2) }}{{ car(700, 1040, '#5E5D59', 1.2, true) }}{% endif %}
+  {% for x in [120, 300, 640, 820] %}{{ person(x, 735, '#141413' if loop.index0 != 1 else A.main, 0.9) }}{% endfor %}
+  {% if v.get('phones', True) %}<rect x="318" y="630" width="26" height="40" rx="6" fill="{{ A.light }}"/><circle cx="331" cy="560" r="80" fill="{{ A.main }}" opacity=".12"/>{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro scene_phone(v) %}
+{% set kind = v.get('variant', 'chat') %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="480" cy="560" r="430" fill="{{ A.soft }}"/>
+  <rect x="270" y="80" width="420" height="900" rx="64" fill="#141413"/>
+  <rect x="290" y="100" width="380" height="860" rx="48" fill="#FAF9F5"/>
+  <rect x="420" y="118" width="120" height="26" rx="13" fill="#141413"/>
+  {% if kind == 'chat' %}
+    {% for y, right, w in [(190,false,220),(290,true,250),(390,false,180),(490,true,210),(590,false,240)] %}
+      <rect x="{{ 640-w if right else 320 }}" y="{{y}}" width="{{w}}" height="70" rx="26" fill="{{ A.main if right else '#E3E0D6' }}"/>
+    {% endfor %}
+    {% for r in range(3) %}{% for c in range(8) %}<rect x="{{ 312 + c*43 }}" y="{{ 720 + r*62 }}" width="34" height="48" rx="8" fill="#E3E0D6"/>{% endfor %}{% endfor %}
+    <rect x="312" y="680" width="190" height="26" rx="13" fill="{{ A.soft }}"/>
+  {% elif kind == 'map' %}
+    <rect x="290" y="160" width="380" height="800" fill="#ECE8DD"/>
+    {% for r in range(5) %}<rect x="290" y="{{ 220 + r*150 }}" width="380" height="18" fill="#fff"/>{% endfor %}
+    {% for c in range(3) %}<rect x="{{ 360 + c*120 }}" y="160" width="18" height="800" fill="#fff"/>{% endfor %}
+    <path d="M 369 900 L 369 529 L 489 529 L 489 379 L 609 379 L 609 229" fill="none" stroke="{{ A.main }}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="369" cy="900" r="18" fill="{{ A.main }}" stroke="#fff" stroke-width="6"/>{{ pin(609, 236, '#141413') }}
+  {% elif kind == 'music' %}
+    {% for r in range(3) %}{% for c in range(2) %}<rect x="{{ 320 + c*170 }}" y="{{ 180 + r*190 }}" width="150" height="150" rx="20" fill="{{ [A.main, '#E3E0D6', A.soft, '#C9C5B9', '#E3E0D6', A.main][r*2+c] }}"/>{% endfor %}{% endfor %}
+    <rect x="320" y="790" width="320" height="10" rx="5" fill="#E3E0D6"/><rect x="320" y="790" width="190" height="10" rx="5" fill="{{ A.main }}"/>
+    <circle cx="480" cy="870" r="44" fill="#141413"/><path d="M 466 846 L 500 870 L 466 894 Z" fill="#fff"/>
+  {% elif kind == 'face' %}
+    <ellipse cx="480" cy="500" rx="130" ry="170" fill="none" stroke="#141413" stroke-width="10"/>
+    {% for y in range(350, 660, 34) %}{% for x in range(370, 600, 34) %}{% if ((x-480)/120)**2 + ((y-500)/160)**2 < 1 %}<circle cx="{{x}}" cy="{{y}}" r="6" fill="{{ A.main }}"/>{% endif %}{% endfor %}{% endfor %}
+    {% for c in [(330,330),(630,330),(330,680),(630,680)] %}<path d="M {{c[0]}} {{ c[1] + (40 if c[1] < 500 else -40) }} L {{c[0]}} {{c[1]}} L {{ c[0] + (40 if c[0] < 480 else -40) }} {{c[1]}}" fill="none" stroke="{{ A.main }}" stroke-width="10" stroke-linecap="round"/>{% endfor %}
+    <rect x="360" y="780" width="240" height="70" rx="35" fill="{{ A.main }}"/><path d="M 455 815 l 18 18 l 34 -34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  {% else %}
+    {% for y in [180, 470] %}<rect x="320" y="{{y}}" width="320" height="250" rx="24" fill="{{ A.soft if loop.first else '#E3E0D6' }}"/><circle cx="350" cy="{{ y+280 }}" r="0"/>{% endfor %}
+    <rect x="320" y="760" width="320" height="250" rx="24" fill="{{ A.main }}" opacity=".85"/>
+  {% endif %}
+</svg>
+{% endmacro %}
+
+{% macro scene_network(v) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1100" rx="48" fill="{{ '#1F1F1D' if dark else '#F0EEE6' }}"/>
+  {% set cols = [[230, 450, 670, 890], [160, 340, 520, 700, 880, 1000], [260, 500, 740, 940], [560]] %}
+  {% set xs = [150, 370, 590, 810] %}
+  {% set hot = v.get('path', [1, 2, 1, 0]) %}
+  {% for ci in range(3) %}{% for ya in cols[ci] %}{% for yb in cols[ci+1] %}
+    {% set on = (loop.index0 == hot[ci+1]) and (cols[ci].index(ya) == hot[ci]) %}
+    <line x1="{{ xs[ci] }}" y1="{{ ya-100 }}" x2="{{ xs[ci+1] }}" y2="{{ yb-100 }}" stroke="{{ A.main if on else ('#3A3A37' if dark else '#D9D5C9') }}" stroke-width="{{ 12 if on else 4 }}"/>
+  {% endfor %}{% endfor %}{% endfor %}
+  {% for ci in range(4) %}{% for y in cols[ci] %}
+    <circle cx="{{ xs[ci] }}" cy="{{ y-100 }}" r="{{ 46 if ci == 3 else 34 }}" fill="{{ A.main if loop.index0 == hot[ci] else ('#5E5D59' if dark else '#FFFFFF') }}" stroke="{{ A.main if loop.index0 == hot[ci] else ('#5E5D59' if dark else '#C9C5B9') }}" stroke-width="6"/>
+  {% endfor %}{% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro scene_crowd(v) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1100" rx="48" fill="#F0EEE6"/>
+  {% set hl = v.get('highlight', [3, 9, 14]) %}
+  {% for r in range(4) %}{% for c in range(5) %}{% set i = r*5 + c %}{% set x = 120 + c*180 %}{% set y = 230 + r*240 %}
+    {% if i in hl %}<line x1="480" y1="590" x2="{{x}}" y2="{{ y-30 }}" stroke="{{ A.main }}" stroke-width="6" stroke-dasharray="14 12"/>{% endif %}
+  {% endfor %}{% endfor %}
+  {% for r in range(4) %}{% for c in range(5) %}{% set i = r*5 + c %}{% set x = 120 + c*180 %}{% set y = 230 + r*240 %}
+    {% if not (r in [1,2] and c == 2) %}{{ person(x, y, A.main if i in hl else '#C9C5B9', 1.1) }}{% endif %}
+  {% endfor %}{% endfor %}
+  <circle cx="480" cy="560" r="110" fill="#FAF9F5" stroke="{{ A.main }}" stroke-width="10"/>{{ person(480, 600, '#141413', 1.25) }}
+</svg>
+{% endmacro %}
+
+{% macro scene_chip(v) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1100" rx="48" fill="{{ '#1F1F1D' if dark else '#F0EEE6' }}"/>
+  {% for i in range(9) %}<rect x="{{ 210 + i*62 }}" y="160" width="20" height="90" rx="6" fill="#8A8880"/><rect x="{{ 210 + i*62 }}" y="850" width="20" height="90" rx="6" fill="#8A8880"/>
+    <rect x="110" y="{{ 260 + i*62 }}" width="90" height="20" rx="6" fill="#8A8880"/><rect x="760" y="{{ 260 + i*62 }}" width="90" height="20" rx="6" fill="#8A8880"/>{% endfor %}
+  <rect x="190" y="240" width="580" height="620" rx="40" fill="#141413"/>
+  {% for r in range(8) %}{% for c in range(8) %}<rect x="{{ 232 + c*64 }}" y="{{ 286 + r*68 }}" width="48" height="50" rx="8" fill="{{ A.main if (r*8+c) % 3 != 1 else '#3A3A37' }}" opacity="{{ 1 if (r*8+c) % 3 != 1 else 0.9 }}"/>{% endfor %}{% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro scene_bars(v) %}
+{% set vals = v.get('values', [40, 70, 55, 95]) %}{% set hi = v.get('highlight', vals.index(vals|max)) %}{% set n = vals|length %}{% set w = (760 / n) * 0.62 %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1100" rx="48" fill="{{ '#1F1F1D' if dark else '#F0EEE6' }}"/>
+  {% for val in vals %}{% set x = 100 + loop.index0 * (760 / n) + (760/n - w)/2 %}{% set h = 760 * val / (vals|max) %}
+    <rect x="{{x}}" y="{{ 960 - h }}" width="{{w}}" height="{{h}}" rx="22" fill="{{ A.main if loop.index0 == hi else A.soft }}"/>
+    <text x="{{ x + w/2 }}" y="{{ 940 - h }}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="52" fill="{{ (A.light if dark else A.text) if loop.index0 == hi else ('#A8A59C' if dark else '#5E5D59') }}">{{ v.get('labels', vals)[loop.index0] }}</text>
+  {% endfor %}
+  <rect x="80" y="960" width="800" height="8" rx="4" fill="{{ '#3A3A37' if dark else '#C9C5B9' }}"/>
+</svg>
+{% endmacro %}
+
+{% macro scene_clock(v) %}
+{% set h = v.get('hour', 6) %}{% set m = v.get('minute', 0) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="480" cy="550" r="400" fill="{{ A.soft }}"/>
+  <circle cx="480" cy="550" r="320" fill="#FAF9F5" stroke="#141413" stroke-width="16"/>
+  {% for i in range(12) %}<rect x="474" y="250" width="12" height="{{ 44 if i % 3 == 0 else 26 }}" rx="6" fill="#141413" transform="rotate({{ i*30 }} 480 550)"/>{% endfor %}
+  <rect x="470" y="370" width="20" height="200" rx="10" fill="#141413" transform="rotate({{ (h % 12) * 30 + m * 0.5 }} 480 550)"/>
+  <rect x="474" y="290" width="12" height="280" rx="6" fill="{{ A.main }}" transform="rotate({{ m * 6 }} 480 550)"/>
+  <circle cx="480" cy="550" r="22" fill="{{ A.main }}"/>
+</svg>
+{% endmacro %}
+
+{% macro scene_icon_number(v) %}
+<svg viewBox="0 0 960 1100" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="480" cy="560" r="380" fill="{{ A.soft }}"/><circle cx="480" cy="560" r="260" fill="{{ A.main }}" opacity=".18"/>
+  <circle cx="480" cy="560" r="150" fill="{{ A.main }}"/>
+  <path d="M 410 560 l 50 50 l 100 -100" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{% endmacro %}
+
+<div class="frame">
+  <div class="top">
+    <div class="brand"><i></i>{{ brand }}</div>
+    <div class="progress">{% for n in range(total) %}<span class="{{ 'on' if n < idx else '' }}"></span>{% endfor %}</div>
+  </div>
+  <div class="scene">
+    {% set v = sc %}
+    {% if v.scene == 'city_map' %}{{ scene_city_map(v) }}
+    {% elif v.scene == 'street' %}{{ scene_street(v) }}
+    {% elif v.scene == 'phone' %}{{ scene_phone(v) }}
+    {% elif v.scene == 'network' %}{{ scene_network(v) }}
+    {% elif v.scene == 'crowd' %}{{ scene_crowd(v) }}
+    {% elif v.scene == 'chip' %}{{ scene_chip(v) }}
+    {% elif v.scene == 'bars' %}{{ scene_bars(v) }}
+    {% elif v.scene == 'clock' %}{{ scene_clock(v) }}
+    {% else %}{{ scene_icon_number(v) }}{% endif %}
+  </div>
+  {% if number %}<div class="num"><span>{{ number }}</span></div>{% endif %}
+</div>
+</body>
+</html>

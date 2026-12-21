@@ -63,6 +63,36 @@ def speak(text, out):
     asyncio.run(_tts(text, out))
 
 
+SCENES = {"city_map", "street", "phone", "network", "crowd", "chip", "bars", "clock", "icon_number"}
+
+
+def render_scene_frames(post, workdir):
+    """Words-free frames: an illustrated scene + at most one number per slide."""
+    palette = SETTINGS["palette"]
+    accents = [a for a in (post.get("accents") or SETTINGS["default_accents"]) if a in palette] or ["clay"]
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True)
+    tpl = env.get_template("reel_scene.html.j2")
+    scenes = post["reel"]["scenes"]
+    frames = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel=os.environ.get("PW_CHANNEL") or None)
+        page = browser.new_page(viewport={"width": 1080, "height": 1920})
+        for i, sc in enumerate(scenes, 1):
+            accent = sc.get("accent") if sc.get("accent") in palette else accents[(i - 1) % len(accents)]
+            dark = bool(sc.get("dark", i == 1))
+            colors = dict(bg="#141413", fg="#FAF9F5", track="#3A3A37") if dark else \
+                dict(bg="#FAF9F5", fg="#141413", track="#E3E0D6")
+            page.set_content(tpl.render(sc=sc, number=sc.get("number"), accent=accent, palette=palette, dark=dark,
+                                        idx=i, total=len(scenes), brand=SETTINGS["brand_name"], **colors),
+                             wait_until="networkidle")
+            page.evaluate("document.fonts.ready")
+            out = workdir / f"frame-{i:02d}.png"
+            page.screenshot(path=str(out))
+            frames.append(out)
+        browser.close()
+    return frames
+
+
 def render_frames(post, lines, workdir):
     palette = SETTINGS["palette"]
     accents = [a for a in (post.get("accents") or SETTINGS["default_accents"]) if a in palette] or ["clay"]
@@ -97,7 +127,13 @@ def build(post_id):
         raise SystemExit(f"reel.lines has {len(lines)} lines but there are {len(post['slides'])} slides")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        frames = render_frames(post, lines, work)
+        scenes = (post.get("reel") or {}).get("scenes")
+        if scenes:
+            if len(scenes) != len(lines):
+                raise SystemExit(f"reel.scenes has {len(scenes)} entries but reel.lines has {len(lines)}")
+            frames = render_scene_frames(post, work)
+        else:
+            frames = render_frames(post, lines, work)
         durs, voices = [], []
         for i, line in enumerate(lines, 1):
             v = work / f"voice-{i:02d}.mp3"

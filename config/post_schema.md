@@ -15,7 +15,7 @@ Valid JSON, UTF-8, no comments.
   "accents": ["purple", "green", "amber"],
   "slides": [ ...6 to 8 slide objects, see below... ],
   "reel": {"lines": ["One spoken line per slide", "..."],
-           "on_screen": ["52 minutes. ==How?==", "A ==forecast== for roads", "..."]},
+           "scenes": [{"scene": "city_map", "number": "52 min"}, {"scene": "street", "jam": true}, "..."]},
   "caption": "Full caption text WITHOUT hashtags, lines separated by \n",
   "hashtags": ["#ai", "#machinelearning", "#learnai"],
   "alt_text": "One sentence describing the carousel for screen readers.",
@@ -82,23 +82,36 @@ Use at least 3 different kinds per carousel, and never the same kind on two slid
 | `big_number` | one striking number (sourced or labelled illustrative) | `{"kind":"big_number","value":"30,000","label":"invisible dots on your face"}` |
 | `callout` | the one sentence to remember | `{"kind":"callout","text":"It doesn't understand music. It understands people like you."}` |
 
-## Reel (`reel.lines` + `reel.on_screen`)
-Every post also becomes a vertical Reel. **Less text, more visuals: the voice explains,
-the screen shows.** Each Reel frame is a reel-only version of the slide — just the
-on-screen phrase and the slide's visual, made bigger. No paragraphs, no captions.
+## Reel (`reel.lines` + `reel.scenes`)
+Every post also becomes a vertical Reel. **No words on screen** — only illustrated scenes
+and, at most, one number per frame. The voiceover does all the explaining.
 
-`reel.on_screen` — one phrase per slide (same order):
-- 2–5 words. A label for what the eye sees, never a sentence.
-- Mark the one key word with ==...== for colour.
-- Every slide in a reel should have a strong visual; if a step has none, the
-  on-screen phrase must be striking on its own (e.g. a number).
+`reel.scenes` — one per slide (same order). Pick the scene that shows the everyday
+situation or the mechanism. Optional on every scene: `"number"` (digits + at most one
+short unit, e.g. "52 min", "6 PM", "50%", "1 of 20", "30,000"), `"accent"`, `"dark": true`
+(the first scene is dark by default).
+
+| scene | Shows | Extra options |
+|---|---|---|
+| `city_map` | top-down city map, route from start to pin, traffic colours | `"traffic": false` for a plain route |
+| `street` | buildings, road, cars, people with phones | `"jam": true` for bumper-to-bumper traffic |
+| `phone` | a smartphone screen | `"variant"`: `chat` (messages + keyboard), `map`, `music` (album grid + play), `face` (face scan + tick), `feed` (cards) |
+| `network` | a neural network / connected nodes with one highlighted path | `"path": [1,2,1,0]` (node index per column, columns of 4/6/4/1) |
+| `crowd` | you in the middle, similar people highlighted and linked | `"highlight": [3,9,14]` (indices 0–19) |
+| `chip` | a processor chip with many cores lit | — |
+| `bars` | bar chart with numbers on top | `"values": [70,30,95]`, `"labels": ["8","1","6"]` (numbers only), `"highlight": 2` |
+| `clock` | clock face | `"hour": 6, "minute": 20` |
+| `icon_number` | a big tick/ring — for a final takeaway number | — |
+
+Example: `{"scene": "city_map", "number": "52 min"}`, `{"scene": "phone", "variant": "chat"}`.
+Vary scenes; don't repeat the same scene twice in a row.
 
 `reel.lines` — the voiceover:
-- Exactly one line per slide, in the same order. It explains what the visual shows
-  ("See the bars? Six PM is the worst") rather than repeating on-screen words.
+- Exactly one line per slide, in the same order. It explains what the scene shows
+  ("See those red roads? That's where phones are crawling") — the screen has no words.
 - Spoken English, warm and conversational — how a friend would explain it, not how it's written.
-  Contractions are good. No markdown, no ==marks==, no emoji, no hashtags.
-- 8–22 words per line (about 3–7 seconds). Whole reel ≈ 30–50 seconds.
+  Contractions are good. No markdown, no emoji, no hashtags.
+- 8–22 words per line (about 3–7 seconds). Whole reel ≈ 30–45 seconds.
 - Line 1 is the hook: it must make someone stop scrolling within 2 seconds,
   using the everyday scene ("Google Maps says 52 minutes. But how does it know?").
 - Write numbers the way they're said ("fifty-two minutes", "six PM").

@@ -46,8 +46,8 @@ Never:
 - Captions: hook line, 3–6 short lines of value, a save/share prompt, follow line,
   3–5 relevant hashtags. Max 1,500 characters.
 
-- Reels are visual-first: max 5 words on screen per frame; the voiceover carries the
-  explanation. The voiceover follows every rule above (scope, accuracy, simplicity). Reels are
+- Reels have no words on screen: illustrated scenes plus at most one number per frame;
+  the voiceover carries the explanation. The voiceover follows every rule above (scope, accuracy, simplicity). Reels are
   published with Meta's AI-generated label because the voice is synthetic. Only
   royalty-free music from assets/music/ may be used.
 
