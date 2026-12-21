@@ -73,8 +73,8 @@ def check(post):
             if sc.get("scene") not in allowed:
                 errs.append(f"Reel scene {i}: unknown scene {sc.get('scene')}")
             num = str(sc.get("number") or "")
-            if num and (not re.search(r"\d", num) or len(num.split()) > 2 or len(num) > 12):
-                errs.append(f"Reel scene {i}: 'number' must be a number with at most one short unit (got {num!r})")
+            if num and (not re.search(r"\d", num) or len(num.split()) > 3 or len(num) > 12):
+                errs.append(f"Reel scene {i}: 'number' must be a short number (e.g. 52 min, 1 of 20) (got {num!r})")
             if i > 1 and sc.get("scene") == scenes[i - 2].get("scene") and sc.get("scene") != "phone":
                 errs.append(f"Reel scene {i}: same scene twice in a row")
     tags = post.get("hashtags") or []
