@@ -65,6 +65,12 @@ def check(post):
     scenes, lines = reel.get("scenes") or [], reel.get("lines") or []
     if lines and len(lines) != len(slides):
         errs.append("reel.lines must have one line per slide")
+    total_words = sum(words(l) for l in lines)
+    if total_words > 110:
+        errs.append(f"Reel voiceover is {total_words} words — keep it under 110 (about 40 seconds)")
+    for i, l in enumerate(lines, 1):
+        if words(l) > 18:
+            errs.append(f"Reel line {i} is over 18 words")
     if scenes:
         allowed = {"city_map", "street", "phone", "network", "crowd", "chip", "bars", "clock", "icon_number"}
         if len(scenes) != len(slides):

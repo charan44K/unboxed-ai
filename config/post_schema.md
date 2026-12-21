@@ -111,7 +111,7 @@ Vary scenes; don't repeat the same scene twice in a row.
   ("See those red roads? That's where phones are crawling") — the screen has no words.
 - Spoken English, warm and conversational — how a friend would explain it, not how it's written.
   Contractions are good. No markdown, no emoji, no hashtags.
-- 8–22 words per line (about 3–7 seconds). Whole reel ≈ 30–45 seconds.
+- 6–18 words per line, and under 110 words in total (≈ 35–40 seconds). Shorter beats longer.
 - Line 1 is the hook: it must make someone stop scrolling within 2 seconds,
   using the everyday scene ("Google Maps says 52 minutes. But how does it know?").
 - Write numbers the way they're said ("fifty-two minutes", "six PM").
