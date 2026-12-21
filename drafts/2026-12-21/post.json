@@ -1,0 +1,255 @@
+{
+  "id": "2026-12-21",
+  "status": "draft",
+  "topic": "How payment apps flag a suspicious UPI payment in a blink",
+  "pillar": "how-it-works",
+  "hook_style": "contrarian",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "green",
+    "amber",
+    "purple"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "UPI ==judges== your payment while the spinner spins.",
+      "subtitle": "Nobody reads it. Something else does.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "₹450",
+          "Chai stall",
+          "7:40 PM",
+          "Your phone",
+          "Pay"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "CLUES",
+      "title": "Every payment arrives with ==clues==.",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Amount",
+            "num": "₹450"
+          },
+          {
+            "text": "Time",
+            "num": "7:40 PM"
+          },
+          {
+            "text": "Device",
+            "num": "Yours"
+          },
+          {
+            "text": "Receiver",
+            "num": "Seen before"
+          }
+        ]
+      },
+      "body": "You tap Pay at the chai stall. A clue (a **signal**) is just a fact about that payment: how much, when, from where, to whom.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "YOUR NORMAL",
+      "title": "It knows what ==normal== looks like for you.",
+      "visual": {
+        "kind": "analogy",
+        "left": "Your payment history",
+        "right": "A chai seller who knows your usual order",
+        "left_label": "In the app",
+        "right_label": "In real life"
+      },
+      "body": "Past payments build a picture of you: small amounts, evenings, same phone. Anything far from that picture stands out."
+    },
+    {
+      "type": "step",
+      "kicker": "THE SCORE",
+      "title": "Odd clues add up to a ==risk score==.",
+      "visual": {
+        "kind": "bars",
+        "caption": "Risk score, 0 to 100",
+        "unit": "",
+        "items": [
+          {
+            "label": "₹450 chai, 7:40 PM",
+            "value": 4
+          },
+          {
+            "label": "₹49,000, 3 AM, new phone, stranger",
+            "value": 93,
+            "highlight": true
+          }
+        ]
+      },
+      "body": "A score is one number for \"how strange is this?\" Chai at dinner time scores low. Big amount, odd hour, new device, stranger scores high.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE DECISION",
+      "title": "The score picks the ==next move==.",
+      "visual": {
+        "kind": "points",
+        "groups": [
+          {
+            "label": "Low score",
+            "items": [
+              "Chai ₹450",
+              "Goes through"
+            ]
+          },
+          {
+            "label": "Medium score",
+            "items": [
+              "Extra check",
+              "Asks you to confirm"
+            ]
+          },
+          {
+            "label": "High score",
+            "items": [
+              "₹49,000 at 3 AM",
+              "Held or declined"
+            ]
+          }
+        ]
+      },
+      "body": "Low goes through. Medium may ask for extra confirmation. High can be held or declined. All of it happens fast enough that you barely notice."
+    },
+    {
+      "type": "compare",
+      "kicker": "TWO TOOLS",
+      "title": "Fixed rules and a ==learned== model work together.",
+      "left": {
+        "label": "RULES",
+        "headline": "\"Big amount at 3 AM? Check it.\"",
+        "sub": "Written by people. Catches known tricks."
+      },
+      "right": {
+        "label": "LEARNED MODEL",
+        "headline": "Spots patterns nobody wrote down.",
+        "sub": "Trained on past payments, good and bad."
+      },
+      "body": "Many banks and payment apps combine both. Exact setups differ and are kept private.",
+      "accent": "purple"
+    },
+    {
+      "type": "step",
+      "kicker": "KEY INSIGHT",
+      "title": "It doesn't read your intent. It reads ==how unusual== you look.",
+      "visual": {
+        "kind": "callout",
+        "text": "That's why a genuine but unusual payment can get stopped."
+      },
+      "body": "A real big payment on a new phone looks odd to the score, so a confirm step is not an accusation. It's the system being careful.",
+      "style": "color",
+      "accent": "amber"
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Pay ₹450",
+        "Clues",
+        "Risk score",
+        "Go / check / hold"
+      ],
+      "body": "Next time the spinner spins at the chai stall, a score is being worked out about your payment.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "You tap Pay at the chai stall, and the little spinner starts. But somebody is already judging that payment.",
+      "Nobody's reading it. The payment just arrives with clues: how much, what time, which phone, and who's getting paid.",
+      "Think of the chai seller who knows your usual order. The app has the same memory of how you normally pay.",
+      "Four hundred fifty rupees at dinner time? Perfectly normal. Forty-nine thousand at three AM from a new phone? Very strange.",
+      "The oddness becomes one score. Low goes through, medium may ask you to confirm, and high can get held.",
+      "Some of it is simple rules people wrote. Some is a model that learned patterns from many past payments.",
+      "So it never reads your intention. It just notices when you look unlike you, and that's why real payments sometimes get stopped.",
+      "Next time the spinner spins, a score is being worked out. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "feed",
+        "dark": true
+      },
+      {
+        "scene": "street"
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          10
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          4,
+          93
+        ],
+        "labels": [
+          "450",
+          "49000"
+        ],
+        "highlight": 1
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "phone",
+        "variant": "face"
+      },
+      {
+        "scene": "clock",
+        "hour": 7,
+        "minute": 40
+      }
+    ],
+    "file": "media/2026-12-21/reel.mp4",
+    "duration": 71.4,
+    "status": "draft"
+  },
+  "caption": "Your UPI payment is judged while the spinner spins.\nEach payment arrives with clues: amount, time, device, receiver.\nThe app compares them with your normal habits.\nOdd clues add up to a risk score.\nLow goes through, medium may ask you to confirm, high can be held.\nIt reads how unusual you look, not your intent.\nSave this for the next time a payment gets an extra check, and share it with someone who pays for everything by UPI.\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#upi",
+    "#howitworks",
+    "#learnai",
+    "#techexplained"
+  ],
+  "alt_text": "An eight-slide carousel explaining how payment apps turn clues about a chai-stall UPI payment into a risk score that decides whether it goes through.",
+  "sources": [],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "No real statistics used; all amounts and scores are labelled illustrative.",
+      "Soft wording: 'many banks and payment apps', 'may ask', 'can be held'; implementations vary and are not public.",
+      "Avoided claims about NPCI/UPI internals or exact latency; only said fast enough you barely notice.",
+      "Rules plus ML combination is common practice in payment fraud detection, stated as 'many'.",
+      "Reel numbers are spoken as in slides; scores shown in reel are illustrative."
+    ]
+  }
+}

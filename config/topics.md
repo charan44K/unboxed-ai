@@ -10,7 +10,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [myth-vs-reality] Does ChatGPT remember you? Context windows vs memory
 - [how-it-works] How Spotify / YouTube decide what you'll like next
 - [foundations] Why AI needs GPUs — thousands of tiny calculators at once
-- [how-it-works] How UPI apps flag a suspicious payment in milliseconds
 - [foundations] Embeddings: how AI turns meaning into coordinates
 - [myth-vs-reality] Is ChatGPT searching the internet when it answers?
 - [use-it-better] Why "act as an expert" prompts work — and when they don't
@@ -38,3 +37,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-19 [foundations] How ChatGPT picks the next word (Post 01, posted manually)
 - 2026-12-20 [how-it-works] How Face ID knows it's you (even in the dark)
 - 2026-12-20 [how-it-works] How Google Maps predicts your arrival time (bonus post)
+- 2026-12-21 [how-it-works] How payment apps flag a suspicious UPI payment in a blink
