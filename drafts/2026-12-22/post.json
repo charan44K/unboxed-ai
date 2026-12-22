@@ -237,7 +237,8 @@
       {
         "scene": "street"
       }
-    ]
+    ],
+    "status": "rebuild"
   },
   "caption": "Your chai stall's QR code is scratched. Why does it still scan?\nThe squares store data, typically including who to pay.\nThree corner squares help your camera find and straighten the code.\nSpare check numbers (Reed-Solomon) rebuild damaged parts, up to a limit.\nA code that scans isn't automatically safe, so check the name before paying.\nSource: Denso Wave (qrcode.com) on QR error correction.\nSave this, and share it with someone who scans QR codes every day.\nFollow @unboxedai_ — one black box, opened every day.",
   "hashtags": [

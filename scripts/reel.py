@@ -50,9 +50,12 @@ def fallback_lines(post):
     return lines
 
 
-async def _tts(text, out):
+BACKUP_VOICES = ["en-IN-NeerjaNeural", "en-GB-RyanNeural", "en-US-AndrewNeural"]
+
+
+async def _tts(text, out, voice):
     import edge_tts
-    await edge_tts.Communicate(text, VOICE, rate=RATE).save(str(out))
+    await edge_tts.Communicate(text, voice, rate=RATE).save(str(out))
 
 
 def speak(text, out):
@@ -60,7 +63,17 @@ def speak(text, out):
         secs = max(1.5, len(text.split()) / 2.6)
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{secs:.2f}", str(out)])
         return
-    asyncio.run(_tts(text, out))
+    import time
+    last = None
+    for attempt, voice in enumerate([VOICE, VOICE, VOICE] + BACKUP_VOICES):
+        try:
+            asyncio.run(_tts(text, out, voice))
+            if out.exists() and out.stat().st_size > 1000:
+                return
+        except Exception as e:  # the free voice service drops connections now and then
+            last = e
+        time.sleep(min(30, 4 * (attempt + 1)))
+    raise RuntimeError(f"Voice service failed after retries: {last}")
 
 
 SCENES = {"city_map", "street", "phone", "network", "crowd", "chip", "bars", "clock", "icon_number"}
