@@ -26,7 +26,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [foundations] RAG: giving an AI an open-book exam
 - [how-it-works] How self-driving cars "see" the road
 - [foundations] What an AI "agent" is — a model that can use tools
-- [how-it-works] How QR codes still work when part is torn
 - [how-it-works] How Instagram's feed chooses what you see first
 - [use-it-better] Temperature: why the same question gets different answers
 - [foundations] Why bigger models aren't always better
@@ -38,3 +37,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-20 [how-it-works] How Face ID knows it's you (even in the dark)
 - 2026-12-20 [how-it-works] How Google Maps predicts your arrival time (bonus post)
 - 2026-12-21 [how-it-works] How payment apps flag a suspicious UPI payment in a blink
+- 2026-12-22 [how-it-works] How QR codes still work when part is torn
