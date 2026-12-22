@@ -14,6 +14,26 @@ from common import SETTINGS
 STATE = DATA / "state.json"
 
 
+def dispatch_create(inputs=None):
+    http("POST", f"https://api.github.com/repos/{repo()}/actions/workflows/create.yml/dispatches",
+         data=json.dumps({"ref": os.environ.get("GITHUB_REF_NAME", "master"), "inputs": inputs or {}}).encode(),
+         headers={"Authorization": f"Bearer {env('GITHUB_TOKEN')}",
+                  "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
+
+
+def ensure_today_draft(state):
+    """GitHub sometimes skips scheduled runs. If today's draft doesn't exist by 07:45 IST, start it."""
+    now = now_ist()
+    today = now.strftime("%Y-%m-%d")
+    if now.hour * 60 + now.minute < 7 * 60 + 45 or (DRAFTS / today / "post.json").exists():
+        return
+    if state.get("create_dispatched") == today:
+        return
+    dispatch_create()
+    state["create_dispatched"] = today
+    print("Started today's draft (scheduled run was missed)")
+
+
 def dispatch_revision(post_id):
     http("POST", f"https://api.github.com/repos/{repo()}/actions/workflows/create.yml/dispatches",
          data=json.dumps({"ref": os.environ.get("GITHUB_REF_NAME", "master"),
@@ -111,6 +131,10 @@ def publish_due(state):
 if __name__ == "__main__":
     state = load_json(STATE, {"paused": False})
     handle_comments(state)
+    try:
+        ensure_today_draft(state)
+    except Exception as e:
+        print("could not start today's draft:", e)
     save_json(STATE, state)
     if os.environ.get("IG_ACCESS_TOKEN"):
         publish_due(state)

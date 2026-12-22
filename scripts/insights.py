@@ -58,7 +58,12 @@ def score(row):
 
 
 def run():
-    posts = resolve_missing_ids(read_jsonl(DATA / "posts.jsonl"))
+    posts = read_jsonl(DATA / "posts.jsonl")
+    try:
+        posts = resolve_missing_ids(posts)
+    except Exception as e:  # e.g. API temporarily blocked: keep going with what we have
+        print("could not resolve media ids:", str(e)[:200])
+        posts = [p for p in posts if p.get("media_id")]
     now = now_ist()
     for p in posts:
         age_h = (now - dt.datetime.fromisoformat(p["published_at"])).total_seconds() / 3600
