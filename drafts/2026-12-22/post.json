@@ -1,12 +1,16 @@
 {
   "id": "2026-12-22",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How QR codes still work when part is damaged",
   "pillar": "how-it-works",
   "hook_style": "everyday-mystery",
   "experiment": "none",
   "post_time_ist": "19:30",
-  "accents": ["amber", "blue", "green"],
+  "accents": [
+    "amber",
+    "blue",
+    "green"
+  ],
   "slides": [
     {
       "type": "cover",
@@ -14,21 +18,43 @@
       "kicker": "HOW IT ACTUALLY WORKS",
       "title": "Your chai stall's QR is ==scratched.== It still scans.",
       "subtitle": "Your phone fills gaps it never saw.",
-      "visual": {"kind": "chips", "items": ["Scratch", "Chai stain", "Scan", "₹20 paid"], "highlight_last": true},
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Scratch",
+          "Chai stain",
+          "Scan",
+          "₹20 paid"
+        ],
+        "highlight_last": true
+      },
       "swipe": "Swipe to see how"
     },
     {
       "type": "step",
       "kicker": "WHAT'S INSIDE",
       "title": "Those squares are just ==written data==.",
-      "visual": {"kind": "flow", "items": ["Dark and light squares", "0s and 1s", "Shop's UPI ID and name"]},
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Dark and light squares",
+          "0s and 1s",
+          "Shop's UPI ID and name"
+        ]
+      },
       "body": "The tiny squares store bits: 0s and 1s. On your chai stall's sticker, they typically spell out who to pay."
     },
     {
       "type": "step",
       "kicker": "FIND IT",
       "title": "Three corner squares say ==\"here I am\"==.",
-      "visual": {"kind": "analogy", "left": "Three big corner squares", "right": "Landmarks that show which way to hold a map", "left_label": "On the sticker", "right_label": "In real life"},
+      "visual": {
+        "kind": "analogy",
+        "left": "Three big corner squares",
+        "right": "Landmarks that show which way to hold a map",
+        "left_label": "On the sticker",
+        "right_label": "In real life"
+      },
       "body": "Your camera looks for them to locate the code and work out its angle. So you can scan it tilted or upside down.",
       "footnote": "Badly damaged corner squares can still stop a scan."
     },
@@ -36,7 +62,28 @@
       "type": "step",
       "kicker": "THE BACKUP",
       "title": "The code carries ==spare maths==.",
-      "visual": {"kind": "chips_numbered", "items": [{"text": "data", "num": "4"}, {"text": "data", "num": "7"}, {"text": "data", "num": "2"}, {"text": "total", "num": "13", "highlight": true}]},
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "data",
+            "num": "4"
+          },
+          {
+            "text": "data",
+            "num": "7"
+          },
+          {
+            "text": "data",
+            "num": "2"
+          },
+          {
+            "text": "total",
+            "num": "13",
+            "highlight": true
+          }
+        ]
+      },
       "body": "Extra check numbers are calculated from the data when the code is made. Toy version: save 4, 7 and 2, plus their total.",
       "footnote": "Simplified toy example. Numbers illustrative."
     },
@@ -44,7 +91,19 @@
       "type": "step",
       "kicker": "THE REPAIR",
       "title": "Chai hides a number. ==Work it back.==",
-      "visual": {"kind": "lines", "items": [{"before": "4 + ? + 2 =", "new": "13"}, {"before": "13 − 4 − 2 =", "new": "7"}]},
+      "visual": {
+        "kind": "lines",
+        "items": [
+          {
+            "before": "4 + ? + 2 =",
+            "new": "13"
+          },
+          {
+            "before": "13 − 4 − 2 =",
+            "new": "7"
+          }
+        ]
+      },
       "body": "QR codes use a much stronger method, **Reed-Solomon** error correction. It can even work out which pieces are wrong, within limits.",
       "footnote": "Numbers illustrative.",
       "style": "color",
@@ -54,7 +113,30 @@
       "type": "step",
       "kicker": "THE LIMIT",
       "title": "The backup can only repair ==so much==.",
-      "visual": {"kind": "bars", "caption": "Damage it can repair, by level (approx.)", "unit": "%", "items": [{"label": "Low", "value": 7}, {"label": "Medium", "value": 15}, {"label": "Quartile", "value": 25}, {"label": "High", "value": 30, "highlight": true}]},
+      "visual": {
+        "kind": "bars",
+        "caption": "Damage it can repair, by level (approx.)",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Low",
+            "value": 7
+          },
+          {
+            "label": "Medium",
+            "value": 15
+          },
+          {
+            "label": "Quartile",
+            "value": 25
+          },
+          {
+            "label": "High",
+            "value": 30,
+            "highlight": true
+          }
+        ]
+      },
       "body": "Whoever makes the code picks a level. More backup survives more damage, but takes more space. Past the limit, scanning fails.",
       "footnote": "Share of codewords (8-bit chunks), not of sticker area. Source: Denso Wave."
     },
@@ -62,14 +144,27 @@
       "type": "compare",
       "kicker": "SO WHAT?",
       "title": "A code that scans isn't ==automatically safe==.",
-      "left": {"label": "ERROR CORRECTION", "headline": "Repairs damage.", "sub": "Scratches, stains, small tears."},
-      "right": {"label": "YOU", "headline": "Check who you're paying.", "sub": "A sticker can be swapped."},
+      "left": {
+        "label": "ERROR CORRECTION",
+        "headline": "Repairs damage.",
+        "sub": "Scratches, stains, small tears."
+      },
+      "right": {
+        "label": "YOU",
+        "headline": "Check who you're paying.",
+        "sub": "A sticker can be swapped."
+      },
       "body": "Before paying for your chai, check that the name your app shows matches the stall or its owner."
     },
     {
       "type": "recap",
       "title": "Now you know.",
-      "flow": ["Find corners", "Read squares", "Repair damage", "Pay ₹20"],
+      "flow": [
+        "Find corners",
+        "Read squares",
+        "Repair damage",
+        "Pay ₹20"
+      ],
       "body": "That scratched chai-stall sticker still scans because it carries spare maths to rebuild what's hidden.",
       "cta": "One black box, opened every day."
     }
@@ -86,22 +181,81 @@
       "Spare maths rebuilds what's hidden. Follow unboxed AI for one black box a day."
     ],
     "scenes": [
-      {"scene": "street", "number": "₹20", "dark": true},
-      {"scene": "chip"},
-      {"scene": "city_map", "traffic": false},
-      {"scene": "bars", "values": [4, 7, 2, 13], "labels": ["4", "7", "2", "13"], "highlight": 3},
-      {"scene": "icon_number", "number": "7"},
-      {"scene": "bars", "values": [7, 15, 25, 30], "labels": ["7", "15", "25", "30"], "highlight": 3, "number": "30%"},
-      {"scene": "phone", "variant": "feed"},
-      {"scene": "street"}
+      {
+        "scene": "street",
+        "number": "₹20",
+        "dark": true
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "city_map",
+        "traffic": false
+      },
+      {
+        "scene": "bars",
+        "values": [
+          4,
+          7,
+          2,
+          13
+        ],
+        "labels": [
+          "4",
+          "7",
+          "2",
+          "13"
+        ],
+        "highlight": 3
+      },
+      {
+        "scene": "icon_number",
+        "number": "7"
+      },
+      {
+        "scene": "bars",
+        "values": [
+          7,
+          15,
+          25,
+          30
+        ],
+        "labels": [
+          "7",
+          "15",
+          "25",
+          "30"
+        ],
+        "highlight": 3,
+        "number": "30%"
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "street"
+      }
     ]
   },
   "caption": "Your chai stall's QR code is scratched. Why does it still scan?\nThe squares store data, typically including who to pay.\nThree corner squares help your camera find and straighten the code.\nSpare check numbers (Reed-Solomon) rebuild damaged parts, up to a limit.\nA code that scans isn't automatically safe, so check the name before paying.\nSource: Denso Wave (qrcode.com) on QR error correction.\nSave this, and share it with someone who scans QR codes every day.\nFollow @unboxedai_ — one black box, opened every day.",
-  "hashtags": ["#qrcode", "#howitworks", "#learnai", "#techexplained"],
+  "hashtags": [
+    "#qrcode",
+    "#howitworks",
+    "#learnai",
+    "#techexplained"
+  ],
   "alt_text": "An eight-slide carousel explaining how a scratched QR code at a chai stall can still be scanned, using corner squares and error correction.",
   "sources": [
-    {"claim": "QR codes use Reed-Solomon error correction; levels restore roughly 7%, 15%, 25% and 30% of codewords; higher levels need a larger code.", "source": "Denso Wave, https://www.qrcode.com/en/about/error_correction.html"},
-    {"claim": "UPI payment links and QRs carry the payee address (pa) and payee name (pn).", "source": "NPCI UPI Linking Specification v1.6 (copy), https://www.labnol.org/files/linking.pdf"}
+    {
+      "claim": "QR codes use Reed-Solomon error correction; levels restore roughly 7%, 15%, 25% and 30% of codewords; higher levels need a larger code.",
+      "source": "Denso Wave, https://www.qrcode.com/en/about/error_correction.html"
+    },
+    {
+      "claim": "UPI payment links and QRs carry the payee address (pa) and payee name (pn).",
+      "source": "NPCI UPI Linking Specification v1.6 (copy), https://www.labnol.org/files/linking.pdf"
+    }
   ],
   "fact_check": {
     "passed": true,
@@ -118,5 +272,6 @@
     "Insights are unavailable (token lacks permission) and no likes or comments are recorded, so no format or pillar is proven yet; kept the default 8 slides.",
     "Recent reels ran about 63–71s against a 35–40s target, so this voiceover is cut to under 90 words.",
     "Kept one everyday scene and a plain 'scratched but still scans' mystery hook."
-  ]
+  ],
+  "issue": 8
 }
