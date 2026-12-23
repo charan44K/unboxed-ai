@@ -1,0 +1,273 @@
+{
+  "id": "2026-12-23",
+  "status": "draft",
+  "topic": "Embeddings: how a search for 'something crunchy' can find bhel puri",
+  "pillar": "foundations",
+  "hook_style": "everyday-mystery",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "amber",
+    "green",
+    "purple"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Search “something crunchy”. How does it find ==bhel puri?==",
+      "subtitle": "Neither word is in its name.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "something crunchy",
+          "?",
+          "Bhel puri"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE PROBLEM",
+      "title": "Matching words ==isn't enough.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "Words shared with “something crunchy”",
+        "unit": "",
+        "items": [
+          {
+            "label": "Bhel puri",
+            "value": 0
+          },
+          {
+            "label": "Masala papad",
+            "value": 0
+          },
+          {
+            "label": "Crunchy corn",
+            "value": 1,
+            "highlight": true
+          }
+        ]
+      },
+      "body": "It's 6 PM and you want a snack. A plain keyword search looks for your words, so it can miss bhel puri."
+    },
+    {
+      "type": "step",
+      "kicker": "THE BIG IDEA",
+      "title": "Every dish gets an ==address.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "Dishes that are alike get nearby numbers",
+        "right": "Chaat stalls sitting together in one market lane",
+        "left_label": "In the app",
+        "right_label": "In real life"
+      },
+      "body": "In meaning search, each dish becomes a list of numbers called an **embedding**. Think of it as a location."
+    },
+    {
+      "type": "step",
+      "kicker": "A TOY VERSION",
+      "title": "Try it with just ==two numbers.==",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Bhel puri",
+            "num": "8 , 2",
+            "highlight": true
+          },
+          {
+            "text": "Masala papad",
+            "num": "9 , 1",
+            "highlight": true
+          },
+          {
+            "text": "Gulab jamun",
+            "num": "1 , 9"
+          }
+        ]
+      },
+      "body": "Pretend the first number means crunch, the second sweetness. Real embeddings use hundreds or more, usually without neat labels.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "WHO PICKS THE NUMBERS?",
+      "title": "A model ==learns== them from examples.",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Show pairs",
+            "text": "“Crunchy snack” goes with a bhel puri description"
+          },
+          {
+            "title": "Nudge the numbers",
+            "text": "Matching pairs move closer, mismatched ones apart"
+          },
+          {
+            "title": "Repeat",
+            "text": "Over huge numbers of examples"
+          }
+        ]
+      },
+      "body": "A **model** is a program that learns patterns. This is one common way to train it."
+    },
+    {
+      "type": "step",
+      "kicker": "THE ANSWER",
+      "title": "Your search gets an ==address too.==",
+      "visual": {
+        "kind": "points",
+        "groups": [
+          {
+            "label": "Near your search",
+            "items": [
+              "Bhel puri",
+              "Masala papad",
+              "Sev puri"
+            ]
+          },
+          {
+            "label": "Far from it",
+            "items": [
+              "Gulab jamun",
+              "Rasmalai",
+              "Lassi"
+            ]
+          }
+        ]
+      },
+      "body": "“Something crunchy” becomes numbers too. The app fetches the dishes __closest__ to them. No shared word needed.",
+      "footnote": "Example results; apps differ",
+      "style": "color",
+      "accent": "purple"
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "Search can go ==beyond exact words.==",
+      "left": {
+        "label": "KEYWORD SEARCH",
+        "headline": "Matches your words.",
+        "sub": "Great for exact names, like “paneer roll”."
+      },
+      "right": {
+        "label": "MEANING SEARCH",
+        "headline": "Matches similar ideas.",
+        "sub": "Helpful when you can't name the dish."
+      },
+      "body": "Many systems mix both. Closest isn't always right: “not spicy” can still pull up spicy food."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "“Something crunchy”",
+        "Numbers",
+        "Nearest dishes",
+        "Bhel puri"
+      ],
+      "body": "Your 6 PM craving can find bhel puri because similar meanings get nearby numbers.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "You type something crunchy. How can a food app find bhel puri?",
+      "Neither word is in its name, so matching words can fail.",
+      "Instead, picture every dish having an address, like stalls on a map.",
+      "That address is a list of numbers, called an embedding.",
+      "A model learns them, pulling things that go together closer.",
+      "Your words get numbers too, and the nearest dishes show up.",
+      "Nearest isn't always right, so many apps match words too.",
+      "Similar meanings sit close together. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "feed",
+        "number": "6 PM",
+        "dark": true
+      },
+      {
+        "scene": "phone",
+        "variant": "chat",
+        "number": "0"
+      },
+      {
+        "scene": "city_map",
+        "traffic": false
+      },
+      {
+        "scene": "bars",
+        "values": [
+          8,
+          2
+        ],
+        "labels": [
+          "8",
+          "2"
+        ],
+        "highlight": 0
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          3,
+          9,
+          14
+        ]
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-23/reel.mp4",
+    "duration": 43.2,
+    "status": "draft"
+  },
+  "caption": "You search “something crunchy”. How could an app find bhel puri?\nPlain keyword search looks for matching words.\nMeaning search turns dishes and your query into lists of numbers called embeddings.\nA model learns those numbers so that related things usually land close together.\nThe app then fetches the nearest matches, often alongside keyword results.\nSave this for your next snack search, and share it with a hungry friend 🍲\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#embeddings",
+    "#ai",
+    "#machinelearning",
+    "#learnai",
+    "#techexplained"
+  ],
+  "alt_text": "An eight-slide carousel explaining embeddings through a food app search for 'something crunchy' that surfaces bhel puri.",
+  "sources": [],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "No statistics or product claims; no real app is named and results are labelled as examples.",
+      "Keyword search limitation worded as 'can miss': real keyword systems also use synonyms, tags and descriptions.",
+      "Two-number crunch/sweetness version is labelled illustrative; real embeddings have hundreds of dimensions or more, usually not individually interpretable.",
+      "Training described as one common (contrastive) approach, not the only one; closeness is 'usually', since it depends on the training data.",
+      "Negation ('not spicy') worded as 'can', a known weak spot of embedding search.",
+      "Hybrid keyword plus embedding search worded as 'many systems'."
+    ]
+  },
+  "learning_applied": [
+    "Insights can't be read and no likes or comments are recorded, so no pillar or hook is proven; moved to foundations (weight 30) after four how-it-works posts.",
+    "Recent reels ran about 63–71s against a 35–40s target, so this voiceover is held to about 85 words.",
+    "Hook uses a concrete food-app search with a puzzle the viewer can picture at once."
+  ]
+}
