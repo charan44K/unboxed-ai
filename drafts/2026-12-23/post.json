@@ -1,6 +1,6 @@
 {
   "id": "2026-12-23",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "Embeddings: how a search for 'something crunchy' can find bhel puri",
   "pillar": "foundations",
   "hook_style": "everyday-mystery",
@@ -269,5 +269,6 @@
     "Insights can't be read and no likes or comments are recorded, so no pillar or hook is proven; moved to foundations (weight 30) after four how-it-works posts.",
     "Recent reels ran about 63–71s against a 35–40s target, so this voiceover is held to about 85 words.",
     "Hook uses a concrete food-app search with a puzzle the viewer can picture at once."
-  ]
+  ],
+  "issue": 9
 }
