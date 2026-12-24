@@ -1,6 +1,6 @@
 {
   "id": "2026-12-24",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "Does your chatbot remember you? Context window vs memory",
   "pillar": "myth-vs-reality",
   "hook_style": "question",
@@ -257,5 +257,6 @@
   "learning_applied": [
     "No reach, save or share data yet, so no format is proven; picked myth-vs-reality (weight 15), not used by any logged topic, with a question hook.",
     "Recent reels ran about 63–71s against a 35–40s target, so this voiceover is kept to about 85 words."
-  ]
+  ],
+  "issue": 10
 }
