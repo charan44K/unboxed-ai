@@ -7,7 +7,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 ## Backlog
 - [foundations] What a neural network really is — a stack of tiny "how much?" dials
 - [foundations] What "training" an AI actually means — learning from mistakes, billions of times
-- [myth-vs-reality] Does ChatGPT remember you? Context windows vs memory
 - [how-it-works] How Spotify / YouTube decide what you'll like next
 - [foundations] Why AI needs GPUs — thousands of tiny calculators at once
 - [myth-vs-reality] Is ChatGPT searching the internet when it answers?
@@ -38,3 +37,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-21 [how-it-works] How payment apps flag a suspicious UPI payment in a blink
 - 2026-12-22 [how-it-works] How QR codes still work when part is torn
 - 2026-12-23 [foundations] Embeddings: how AI turns meaning into coordinates
+- 2026-12-24 [myth-vs-reality] Does your chatbot remember you? Context window vs memory

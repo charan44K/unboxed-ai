@@ -1,0 +1,261 @@
+{
+  "id": "2026-12-24",
+  "status": "draft",
+  "topic": "Does your chatbot remember you? Context window vs memory",
+  "pillar": "myth-vs-reality",
+  "hook_style": "question",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "blue",
+    "amber",
+    "purple"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "MYTH VS REALITY",
+      "title": "Your chatbot knows you're vegetarian. ==Does it remember?==",
+      "subtitle": "The model itself may be starting from zero.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "I'm veg",
+          "Dinner ideas?",
+          "Paneer tikka"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "WHAT YOU SEE",
+      "title": "It feels like ==it remembers.==",
+      "visual": {
+        "kind": "lines",
+        "items": [
+          {
+            "before": "You:",
+            "new": "I'm vegetarian."
+          },
+          {
+            "before": "You, later:",
+            "new": "Suggest dinner."
+          },
+          {
+            "before": "Bot:",
+            "new": "Try paneer tikka."
+          }
+        ]
+      },
+      "body": "You're planning tonight's dinner in one chat. You don't repeat “vegetarian”, yet the reply fits."
+    },
+    {
+      "type": "step",
+      "kicker": "WHAT HAPPENS",
+      "title": "The chat so far ==goes along.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "“I'm vegetarian”",
+          "+ “Suggest dinner”",
+          "Model reads both",
+          "Paneer tikka"
+        ]
+      },
+      "body": "The **model**, the program writing replies, typically doesn't learn from your message on the spot. Earlier messages are supplied again.",
+      "style": "color",
+      "accent": "purple"
+    },
+    {
+      "type": "step",
+      "kicker": "THE ANALOGY",
+      "title": "A waiter with ==no memory.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "The chat history sent with your new message",
+        "right": "An order pad the waiter rereads before every reply",
+        "left_label": "In the chat app",
+        "right_label": "At a restaurant"
+      },
+      "body": "“Vegetarian” is on the pad, so dinner stays vegetarian. Hand over a blank pad, and that detail is gone."
+    },
+    {
+      "type": "step",
+      "kicker": "THE LIMIT",
+      "title": "The pad has ==limited space.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "Space used in one very long dinner chat",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Older messages",
+            "value": 70
+          },
+          {
+            "label": "New message",
+            "value": 10
+          },
+          {
+            "label": "Room to reply",
+            "value": 20,
+            "highlight": true
+          }
+        ]
+      },
+      "body": "This space is the **context window**. In very long chats, apps may trim or summarise old messages, so details can slip.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THEN THERE'S “MEMORY”",
+      "title": "Some apps keep ==saved notes.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Save",
+            "text": "The app notes: “is vegetarian”"
+          },
+          {
+            "title": "New chat",
+            "text": "You ask for dinner ideas"
+          },
+          {
+            "title": "Add",
+            "text": "The note goes in with your question"
+          }
+        ]
+      },
+      "body": "That's how a brand-new chat can know. Apps with this feature usually let you view, delete or switch it off."
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "Two kinds of =='remembering'.==",
+      "left": {
+        "label": "CHAT HISTORY",
+        "headline": "This conversation.",
+        "sub": "Earlier dinner messages, reused for the next reply."
+      },
+      "right": {
+        "label": "APP MEMORY",
+        "headline": "Across chats.",
+        "sub": "Stored details like “vegetarian”. Not in every app."
+      },
+      "body": "Deleting a chat may not delete a saved memory. Check both."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "“I'm vegetarian”",
+        "Saved as text",
+        "Given to the model",
+        "Veg dinner"
+      ],
+      "body": "Your chatbot's “memory” is mostly the app handing the model information to read.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "You said you're vegetarian once. Does your chatbot actually remember that?",
+      "Later you ask for dinner, and it suggests paneer. Feels personal.",
+      "But your earlier messages usually get sent along with the new one.",
+      "Like a forgetful waiter rereading the order pad every time.",
+      "That pad has limited space, so very old details can slip.",
+      "Some apps also save notes, and add them to new chats.",
+      "You can usually check and delete those notes in settings.",
+      "It's mostly the app reminding the model. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "chat",
+        "dark": true
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "network",
+        "path": [
+          0,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "scene": "phone",
+        "variant": "chat"
+      },
+      {
+        "scene": "bars",
+        "values": [
+          70,
+          10,
+          20
+        ],
+        "labels": [
+          "70",
+          "10",
+          "20"
+        ],
+        "highlight": 2
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "phone",
+        "variant": "chat"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-24/reel.mp4",
+    "duration": 44.4,
+    "status": "draft"
+  },
+  "caption": "You told your chatbot you're vegetarian. Does it actually remember?\nWithin a chat, your earlier messages are usually supplied to the model along with each new one.\nThe model can only read so much at once, so very long chats can lose details.\nSome apps also save “memories” and add them to new chats.\nYou can usually check, delete or switch these off in settings.\nSources: OpenAI's conversation state guide and ChatGPT memory help page.\nSave this and share it with someone who chats with AI daily 🍽️\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#ai",
+    "#chatbots",
+    "#learnai",
+    "#techexplained"
+  ],
+  "alt_text": "An eight-slide carousel explaining chatbot memory through a dinner chat where the bot knows you are vegetarian.",
+  "sources": [
+    {
+      "claim": "Each model request is independent, so multi-turn chat needs earlier messages supplied again; the context window caps the tokens in one request.",
+      "source": "OpenAI API docs, Conversation state, https://developers.openai.com/api/docs/guides/conversation-state"
+    },
+    {
+      "claim": "ChatGPT has saved memories stored separately from chat history; users can delete them or turn memory off; deleting a chat doesn't delete a saved memory.",
+      "source": "OpenAI Help Center, Memory in ChatGPT, https://help.openai.com/en/articles/8590148-memory-in-chatgpt"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Statelessness and context window checked against OpenAI's conversation-state guide. Some APIs store history server-side but still feed it to the model, so wording is 'supplied', not 'your phone resends'.",
+      "'Typically doesn't learn on the spot' is about the model itself. Providers may use chats for later training depending on settings; no claim is made about that.",
+      "Long-chat behaviour softened to 'may trim or summarise' and 'details can slip'.",
+      "Memory features vary by app, plan and region: worded as 'some apps' and 'usually'. No product is named on slides.",
+      "Saved notes are one mechanism; some apps also draw on past chats, so the recap says 'mostly'.",
+      "Context window percentages are illustrative and labelled. The waiter is an analogy."
+    ]
+  },
+  "learning_applied": [
+    "No reach, save or share data yet, so no format is proven; picked myth-vs-reality (weight 15), not used by any logged topic, with a question hook.",
+    "Recent reels ran about 63–71s against a 35–40s target, so this voiceover is kept to about 85 words."
+  ]
+}
