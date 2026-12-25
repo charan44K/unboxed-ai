@@ -19,7 +19,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [how-it-works] How spam filters decide what's junk
 - [use-it-better] Why giving examples in your prompt helps so much
 - [foundations] What "fine-tuning" means — teaching a generalist a specialty
-- [how-it-works] How your phone keyboard predicts your next word
 - [myth-vs-reality] Why AI sounds confident even when it's wrong (hallucinations, part 2)
 - [foundations] RAG: giving an AI an open-book exam
 - [how-it-works] How self-driving cars "see" the road
@@ -38,3 +37,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-22 [how-it-works] How QR codes still work when part is torn
 - 2026-12-23 [foundations] Embeddings: how AI turns meaning into coordinates
 - 2026-12-24 [myth-vs-reality] Does your chatbot remember you? Context window vs memory
+- 2026-12-25 [how-it-works] How your phone keyboard predicts your next word

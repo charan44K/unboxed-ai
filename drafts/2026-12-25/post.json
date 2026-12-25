@@ -1,0 +1,266 @@
+{
+  "id": "2026-12-25",
+  "status": "draft",
+  "topic": "How your phone keyboard predicts your next word",
+  "pillar": "how-it-works",
+  "hook_style": "everyday-mystery",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "green",
+    "clay",
+    "amber"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "You typed “Merry”. Your keyboard ==saw it coming.==",
+      "subtitle": "It's making a very quick guess.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Merry",
+          "Christmas?"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE MOMENT",
+      "title": "Three guesses ==appear.==",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Christmas",
+          "and",
+          "Xmas"
+        ],
+        "highlight": [
+          0
+        ]
+      },
+      "body": "You're wishing the family group on WhatsApp. Above the keys, your keyboard offers what might come next."
+    },
+    {
+      "type": "step",
+      "kicker": "READ THE CONTEXT",
+      "title": "It reads ==the words before.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "“Merry”",
+          "Language model",
+          "Score words",
+          "Top three"
+        ]
+      },
+      "body": "Many keyboards use a small **language model**: a program that learned, from lots of examples, which words tend to follow others."
+    },
+    {
+      "type": "step",
+      "kicker": "SCORE THE GUESSES",
+      "title": "Likely words get ==higher scores.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "What comes after “Merry”?",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Christmas",
+            "value": 86,
+            "highlight": true
+          },
+          {
+            "label": "and",
+            "value": 5
+          },
+          {
+            "label": "Xmas",
+            "value": 4
+          }
+        ]
+      },
+      "body": "The top few become your suggestions. You still decide which one to tap.",
+      "footnote": "Numbers illustrative",
+      "accent": "amber",
+      "style": "color"
+    },
+    {
+      "type": "step",
+      "kicker": "THE ANALOGY",
+      "title": "Like a friend ==finishing your sentence.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "Keyboard sees “Merry” and suggests “Christmas”",
+        "right": "A friend hears “Happy birthday to…” and says “you”",
+        "left_label": "On your phone",
+        "right_label": "In real life"
+      },
+      "body": "Both have met the pattern many times before. But a likely guess can still be wrong."
+    },
+    {
+      "type": "step",
+      "kicker": "WHEN YOU TYPE",
+      "title": "Each letter ==narrows the guess.==",
+      "visual": {
+        "kind": "lines",
+        "items": [
+          {
+            "before": "Merry",
+            "new": "C"
+          },
+          {
+            "before": "Merry C",
+            "new": "h"
+          },
+          {
+            "before": "Merry Ch",
+            "new": "ristmas"
+          }
+        ]
+      },
+      "body": "Your letters are clues too. Keyboards typically weigh them together with the earlier words."
+    },
+    {
+      "type": "step",
+      "kicker": "WHY IT FEELS PERSONAL",
+      "title": "It can learn ==your words.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "You type",
+            "text": "A cousin's nickname, often"
+          },
+          {
+            "title": "It saves",
+            "text": "The keyboard remembers the word"
+          },
+          {
+            "title": "It suggests",
+            "text": "The nickname can show up next time"
+          }
+        ]
+      },
+      "body": "Many keyboards do this. In Gboard, you can delete learned words from its privacy settings.",
+      "accent": "clay"
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "“Merry”",
+        "Score next words",
+        "Show the top few",
+        "You choose"
+      ],
+      "body": "That “Christmas” suggestion is a guess about what usually comes next, not mind reading.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "You type “Merry”, and your keyboard already says “Christmas”. How?",
+      "You're wishing the family group, and suggestions pop up.",
+      "Often, a small language model reads the words you just typed.",
+      "It scores possible next words, and shows you the likeliest few.",
+      "Like a friend finishing your sentence because they've heard it before.",
+      "Type a few letters, and the guesses narrow down.",
+      "It can also learn your words, like a cousin's nickname.",
+      "It's a smart guess, not mind reading. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "chat",
+        "dark": true
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          86,
+          5,
+          4
+        ],
+        "labels": [
+          "86",
+          "5",
+          "4"
+        ],
+        "highlight": 0
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          2,
+          6,
+          11
+        ]
+      },
+      {
+        "scene": "phone",
+        "variant": "chat"
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-25/reel.mp4",
+    "duration": 42.3,
+    "status": "draft"
+  },
+  "caption": "You type “Merry” and your keyboard offers “Christmas”. How did it know?\nMany keyboards use a small language model to read the words you just typed.\nIt scores possible next words and shows the likeliest few.\nThe letters you type narrow the guess.\nIt can also learn words you use, like a nickname.\nSources: Google researchers (Hard et al., 2018) and Gboard Help.\nSave this and share it with your family group's fastest typer 🎄\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#ai",
+    "#languagemodels",
+    "#learnai",
+    "#techexplained"
+  ],
+  "alt_text": "An eight-slide carousel explaining how a phone keyboard suggests “Christmas” after you type “Merry” on WhatsApp.",
+  "sources": [
+    {
+      "claim": "A smartphone keyboard (Gboard) uses a neural language model to predict the next word.",
+      "source": "Hard et al. (Google), Federated Learning for Mobile Keyboard Prediction, 2018, https://arxiv.org/abs/1811.03604"
+    },
+    {
+      "claim": "Gboard can learn from your typing and learn new words; on-device learned data can be deleted from its privacy settings.",
+      "source": "Gboard Help, Learn how Gboard gets better, https://support.google.com/gboard/answer/12373137"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Neural next-word prediction checked against Google's 2018 Gboard paper. Worded as 'many keyboards' and 'often', since designs differ and some use simpler word statistics.",
+      "Deleting learned data checked against Gboard Help; the settings path is named only for Gboard and can vary by version.",
+      "No claim that typing data never leaves the phone or that all learning is on-device.",
+      "Scores are illustrative and labelled; the three shown need not add up to 100%.",
+      "Combining typed letters with earlier words is a simplification of keyboard decoding, so it is worded with 'typically'.",
+      "The friend finishing a sentence is an analogy; the keyboard learns patterns and does not understand meaning the way a person does."
+    ]
+  },
+  "learning_applied": [
+    "Insights are unreadable and the few likes and comments show no signal, so no format is proven; chose the heaviest pillar (how-it-works) with an everyday-mystery hook, not an experiment.",
+    "Earlier reels ran about 63–71s against a 35–40s target, so this voiceover stays under 90 words.",
+    "Built on a same-day scene (Christmas wishes on WhatsApp) to give readers a reason to share."
+  ]
+}
