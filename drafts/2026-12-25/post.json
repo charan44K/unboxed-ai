@@ -1,6 +1,6 @@
 {
   "id": "2026-12-25",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How your phone keyboard predicts your next word",
   "pillar": "how-it-works",
   "hook_style": "everyday-mystery",
@@ -262,5 +262,6 @@
     "Insights are unreadable and the few likes and comments show no signal, so no format is proven; chose the heaviest pillar (how-it-works) with an everyday-mystery hook, not an experiment.",
     "Earlier reels ran about 63–71s against a 35–40s target, so this voiceover stays under 90 words.",
     "Built on a same-day scene (Christmas wishes on WhatsApp) to give readers a reason to share."
-  ]
+  ],
+  "issue": 11
 }
