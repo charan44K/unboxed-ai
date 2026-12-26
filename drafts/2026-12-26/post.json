@@ -1,0 +1,286 @@
+{
+  "id": "2026-12-26",
+  "status": "draft",
+  "topic": "Temperature: why the same New Year wish request gets different answers",
+  "pillar": "use-it-better",
+  "hook_style": "everyday-mystery",
+  "experiment": "pillar=use-it-better",
+  "post_time_ist": "19:30",
+  "accents": [
+    "blue",
+    "pink",
+    "purple"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Tap regenerate. Your New Year wish ==changes.==",
+      "subtitle": "Your request didn't change a letter.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "…full of joy",
+          "…full of health",
+          "…full of chaos?"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see why"
+    },
+    {
+      "type": "step",
+      "kicker": "THE MOMENT",
+      "title": "One request, ==two wishes.==",
+      "visual": {
+        "kind": "lines",
+        "items": [
+          {
+            "before": "A year full of",
+            "new": "joy"
+          },
+          {
+            "before": "A year full of",
+            "new": "health"
+          }
+        ]
+      },
+      "body": "You ask a chatbot for a family group wish. You tap Regenerate, and it takes a different turn."
+    },
+    {
+      "type": "step",
+      "kicker": "HOW IT WRITES",
+      "title": "It builds the reply ==piece by piece.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Your request",
+          "Score next pieces",
+          "Pick one",
+          "Repeat"
+        ]
+      },
+      "body": "Each piece is a **token**: a word or part of a word. To keep it simple, we'll call them words."
+    },
+    {
+      "type": "step",
+      "kicker": "THE PICK",
+      "title": "The top word ==doesn't always win.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "“A year full of …”",
+        "unit": "%",
+        "items": [
+          {
+            "label": "joy",
+            "value": 60,
+            "highlight": true
+          },
+          {
+            "label": "health",
+            "value": 28
+          },
+          {
+            "label": "chaos",
+            "value": 12
+          }
+        ]
+      },
+      "body": "Many chatbots __draw__ the next word at random, weighted by these scores. So a less likely word sometimes gets picked.",
+      "footnote": "Numbers illustrative; only three words shown",
+      "accent": "amber",
+      "style": "color"
+    },
+    {
+      "type": "step",
+      "kicker": "THE ANALOGY",
+      "title": "Like a ==weighted lucky draw.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "“joy” is likelier, so it gets more chances",
+        "right": "Someone holding more coupons at the New Year party draw",
+        "left_label": "In the chatbot",
+        "right_label": "In your society"
+      },
+      "body": "Better odds, no guarantee. And once a different word is picked, the rest of the wish can change too."
+    },
+    {
+      "type": "step",
+      "kicker": "THE DIAL",
+      "title": "**Temperature** sets how ==adventurous== it gets.",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Low",
+            "num": "3%"
+          },
+          {
+            "text": "Medium",
+            "num": "12%"
+          },
+          {
+            "text": "High",
+            "num": "21%",
+            "highlight": true
+          }
+        ]
+      },
+      "body": "It's a setting that reshapes the odds. Here's the chance of “chaos”: low plays safer, high takes more risks.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "USE IT BETTER",
+      "title": "No dial? ==Steer with words.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Want variety",
+            "text": "Ask for five different wishes"
+          },
+          {
+            "title": "Want control",
+            "text": "Give the tone, length and an example"
+          },
+          {
+            "title": "Want facts",
+            "text": "Check them. A new answer isn't proof"
+          }
+        ]
+      },
+      "body": "Many chat apps don't show this dial. Your instructions still change which words are likely."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Your request",
+        "Word odds",
+        "Weighted draw",
+        "Your wish"
+      ],
+      "body": "A new New Year wish is often just a new draw. Want more control? Ask more clearly.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "You tap regenerate, and your New Year wish changes. Why?",
+      "Same request for the family group, but a different wish.",
+      "A chatbot builds its reply one small piece at a time.",
+      "At each step, some words are likelier than others.",
+      "It often runs a lucky draw, where likelier words get more chances.",
+      "A setting called temperature decides how adventurous that draw gets.",
+      "No dial in your app? Just say what tone you want.",
+      "New wish, often a new draw. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "chat",
+        "dark": true
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          3,
+          9,
+          14
+        ]
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          60,
+          28,
+          12
+        ],
+        "labels": [
+          "60",
+          "28",
+          "12"
+        ],
+        "highlight": 0
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          1,
+          7,
+          16
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          3,
+          12,
+          21
+        ],
+        "labels": [
+          "3",
+          "12",
+          "21"
+        ],
+        "highlight": 2
+      },
+      {
+        "scene": "phone",
+        "variant": "chat"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-26/reel.mp4",
+    "duration": 42.9,
+    "status": "draft"
+  },
+  "caption": "Tap regenerate and your New Year wish changes. Why?\nA chatbot builds its reply one small piece at a time.\nMany draw each piece at random, with likelier ones getting better odds.\nA setting called temperature makes that draw safer or more adventurous.\nNo dial in your app? Say the tone and length you want.\nSources: Hugging Face and Mistral AI documentation.\nSave this before you write your New Year wishes, and share it with your family group's chief wisher 🎉\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#ai",
+    "#chatbots",
+    "#learnai",
+    "#prompting",
+    "#techexplained"
+  ],
+  "alt_text": "An eight-slide carousel explaining why a chatbot writes a different New Year wish when you tap regenerate, using weighted random picks and temperature.",
+  "sources": [
+    {
+      "claim": "Language models can pick the next token by random sampling from a probability distribution, not only by taking the most likely one.",
+      "source": "Hugging Face Transformers documentation, Generation strategies, https://huggingface.co/docs/transformers/generation_strategies"
+    },
+    {
+      "claim": "Temperature is a sampling setting: lower values give more predictable output, higher values more varied output.",
+      "source": "Mistral AI documentation, Sampling temperature, https://docs.mistral.ai/resources/cookbooks/concept-deep-dive-sampling-temperature"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Random sampling versus greedy picking checked against Hugging Face documentation; worded as 'many chatbots' and 'often' because not every system samples.",
+      "Temperature behaviour checked against Mistral documentation. No claim that temperature zero always gives identical answers.",
+      "The illustrative odds follow standard temperature scaling: from 60/28/12 at medium, halving the temperature gives about 3% for 'chaos' and doubling it gives about 21%.",
+      "Sampling is not presented as the only reason answers differ ('often just a new draw'); apps can also change context or models.",
+      "Tokens are simplified to words, and the slide says so. The lucky draw is an analogy.",
+      "'Many chat apps don't show this dial' is deliberately not a claim about any named product."
+    ]
+  },
+  "learning_applied": [
+    "Insights can't be read and likes and comments show no signal, so no format is proven; tested the untried use-it-better pillar as the one variable.",
+    "Earlier reels ran about 63–71s against a 35–40s target, so this voiceover stays under 90 words.",
+    "Tied the scene to New Year wishes, days away, to give readers a reason to save and share."
+  ]
+}
