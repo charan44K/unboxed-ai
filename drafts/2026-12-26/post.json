@@ -1,6 +1,6 @@
 {
   "id": "2026-12-26",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "Temperature: why the same New Year wish request gets different answers",
   "pillar": "use-it-better",
   "hook_style": "everyday-mystery",
@@ -282,5 +282,6 @@
     "Insights can't be read and likes and comments show no signal, so no format is proven; tested the untried use-it-better pillar as the one variable.",
     "Earlier reels ran about 63–71s against a 35–40s target, so this voiceover stays under 90 words.",
     "Tied the scene to New Year wishes, days away, to give readers a reason to save and share."
-  ]
+  ],
+  "issue": 12
 }
