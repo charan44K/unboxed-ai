@@ -1,0 +1,255 @@
+{
+  "id": "2026-12-27",
+  "status": "draft",
+  "topic": "How authenticator app login codes work without internet",
+  "pillar": "how-it-works",
+  "hook_style": "everyday-mystery",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "green",
+    "blue",
+    "amber"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Your phone is offline. The login code ==still works.==",
+      "subtitle": "Nobody texted it to you.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Flight mode",
+          "482 913",
+          "Accepted?"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "compare",
+      "kicker": "TWO KINDS OF CODE",
+      "title": "Some codes are sent. Others are ==made.==",
+      "left": {
+        "label": "SMS OTP",
+        "headline": "The service sends it.",
+        "sub": "Your phone must receive a message."
+      },
+      "right": {
+        "label": "AUTHENTICATOR APP",
+        "headline": "Your phone makes it.",
+        "sub": "No message needed."
+      },
+      "body": "You're logging into email on your laptop. Your phone is in flight mode, yet its authenticator app shows 482 913.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE FIRST DAY",
+      "title": "One scan shares a ==secret.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Email site",
+          "QR code",
+          "Your app"
+        ]
+      },
+      "body": "Setting up, you scanned a QR code. It gave your app a **secret key**: a long random code. The email service keeps it too."
+    },
+    {
+      "type": "step",
+      "kicker": "THE ANALOGY",
+      "title": "Like two cooks, ==one recipe.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "Same secret + same time = same code",
+        "right": "Same secret recipe + same day's ingredient = same dish",
+        "left_label": "Phone and email site",
+        "right_label": "Two cooks, apart"
+      },
+      "body": "The cooks never need to call each other. Each already has what's needed to get the same result."
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "Secret + time = ==your code.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Secret key",
+          "+ Time slot",
+          "Scramble",
+          "6 digits"
+        ]
+      },
+      "body": "Your phone counts time in blocks, usually 30 seconds. A __one-way__ scramble, impractical to reverse, turns secret and block into digits.",
+      "accent": "amber",
+      "style": "color"
+    },
+    {
+      "type": "step",
+      "kicker": "THE CHECK",
+      "title": "The site does the ==same sum.==",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Your phone",
+            "num": "482 913"
+          },
+          {
+            "text": "Email site",
+            "num": "482 913",
+            "highlight": true
+          }
+        ]
+      },
+      "body": "You type your code. The site works out its own and compares. Both clocks must roughly agree; small delays are often allowed.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "WHY IT MATTERS",
+      "title": "The code soon goes ==stale.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "7:42:00",
+            "text": "Your app shows 482 913"
+          },
+          {
+            "title": "7:42:30",
+            "text": "A new code: 105 276"
+          },
+          {
+            "title": "Later",
+            "text": "The old code stops working"
+          }
+        ]
+      },
+      "body": "But a fake login page can use your code immediately. Check the web address before typing it.",
+      "footnote": "Numbers illustrative; some delay is often allowed"
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Shared secret",
+        "Current time",
+        "Same sum",
+        "Match"
+      ],
+      "body": "Your offline phone and the email site each work out the code. SMS codes are different: they're sent.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "Your phone's in flight mode. So how is this login code working?",
+      "Nobody texted it. Your authenticator app made it right on your phone.",
+      "When you set it up, that QR code gave your phone a secret.",
+      "The email site has that secret too, like two cooks sharing one recipe.",
+      "Your phone mixes the secret with the time, and out come six digits.",
+      "The site does the same sum. If they match, the code passes.",
+      "The code soon changes, but never type it into a suspicious page.",
+      "Same secret, same time, same code. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "feed",
+        "number": "482913",
+        "dark": true
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          3,
+          14
+        ]
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "number": "482913"
+      },
+      {
+        "scene": "icon_number",
+        "number": "482913"
+      },
+      {
+        "scene": "clock",
+        "hour": 7,
+        "minute": 42,
+        "number": "30 sec"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-27/reel.mp4",
+    "duration": 46.9,
+    "status": "draft"
+  },
+  "caption": "Your phone is offline, yet the login code still works. How?\nAt setup, the QR code gives your app a secret that the service also keeps.\nBoth mix that secret with the current time, usually in 30-second blocks.\nIf the two codes match, that check passes. No text message needed.\nSMS codes are different: the service sends those to you.\nSources: IETF RFC 6238 and 4226, Google Account Help, CISA.\nSave this for your next login, and share it with someone who thinks every code comes by SMS 🔐\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#cybersecurity",
+    "#howitworks",
+    "#techexplained",
+    "#2fa",
+    "#learntech"
+  ],
+  "alt_text": "An eight-slide carousel explaining how an authenticator app on an offline phone makes a login code that an email site can check, using a shared secret and the current time.",
+  "sources": [
+    {
+      "claim": "Time-based one-time passwords are computed from a shared secret and the current time, with a recommended 30-second time step; a verifier may allow limited delay and must not accept a used code again.",
+      "source": "IETF RFC 6238, https://www.rfc-editor.org/rfc/rfc6238"
+    },
+    {
+      "claim": "The code is derived with a keyed hash (HMAC) and truncated to a short number, commonly 6 digits.",
+      "source": "IETF RFC 4226, https://www.rfc-editor.org/rfc/rfc4226"
+    },
+    {
+      "claim": "Google Authenticator can generate codes without an internet connection or mobile service.",
+      "source": "Google Account Help, https://support.google.com/accounts/answer/1066447"
+    },
+    {
+      "claim": "App-based one-time codes can be phished.",
+      "source": "CISA, Implementing Phishing-Resistant MFA, https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Algorithm, 30-second default, delay window and single-use rule checked against RFC 6238; HMAC truncation and digit length against RFC 4226.",
+      "Offline generation checked against Google Account Help (via a search summary of that page).",
+      "Claims are limited to authenticator app codes; SMS OTP is explicitly separated.",
+      "Did not claim the code expires exactly at 30 seconds, since sites often accept a neighbouring time block; 'usually' used for the 30-second step.",
+      "Phishing risk checked against CISA guidance (via a search summary): a fake page can relay a code in real time.",
+      "'Secret key' and 'one-way' are explained in plain words. 'Scramble' stands for HMAC plus truncation. The cooking comparison is an analogy.",
+      "The codes and clock times are made up and labelled illustrative."
+    ]
+  },
+  "learning_applied": [
+    "Insights can't be read and likes and comments show no signal, so stayed with the highest-weighted pillar (how-it-works) and ran no experiment.",
+    "Earlier reels ran about 63–71s against a 35–40s target, so this voiceover is kept to about 100 words.",
+    "Anchored on a login moment with one practical safety tip, to give readers a reason to save and share."
+  ]
+}

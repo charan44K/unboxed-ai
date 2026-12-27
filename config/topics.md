@@ -25,8 +25,8 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [foundations] What an AI "agent" is — a model that can use tools
 - [how-it-works] How Instagram's feed chooses what you see first
 - [foundations] Why bigger models aren't always better
-- [how-it-works] How OTP and two-factor login keep accounts safe
 - [myth-vs-reality] Can AI detect AI-written text? Why it's so hard
+- [how-it-works] How passkeys log you in without a password
 
 ## Used
 - 2026-12-19 [foundations] How ChatGPT picks the next word (Post 01, posted manually)
@@ -38,3 +38,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-24 [myth-vs-reality] Does your chatbot remember you? Context window vs memory
 - 2026-12-25 [how-it-works] How your phone keyboard predicts your next word
 - 2026-12-26 [use-it-better] Temperature: why the same question gets different answers
+- 2026-12-27 [how-it-works] How OTP and two-factor login keep accounts safe (authenticator app codes)
