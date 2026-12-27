@@ -5,11 +5,16 @@ The daily agent picks from here (respecting strategy weights), moves the topic t
 questions from comments. Keep every topic inside config/guardrails.md.
 
 ## Backlog
-- [foundations] What a neural network really is — a stack of tiny "how much?" dials
-- [foundations] What "training" an AI actually means — learning from mistakes, billions of times
 - [how-it-works] How Spotify / YouTube decide what you'll like next
-- [foundations] Why AI needs GPUs — thousands of tiny calculators at once
+- [foundations] What a neural network really is — a stack of tiny "how much?" dials
 - [myth-vs-reality] Is ChatGPT searching the internet when it answers?
+- [how-it-works] How your photo app finds "dog" when you never labelled a picture
+- [foundations] What "training" an AI actually means — learning from mistakes, billions of times
+- [how-it-works] How noise-cancelling earphones hush the bus ride
+- [foundations] Why AI needs GPUs — thousands of tiny calculators at once
+- [how-it-works] How your phone finds you inside a mall, where GPS is weak
+- [how-it-works] What the padlock in your browser protects on café Wi-Fi — and what it doesn't
+- [how-it-works] Why a video call turns blurry instead of stopping on a weak network
 - [use-it-better] Why "act as an expert" prompts work — and when they don't
 - [foundations] What a "parameter" is, and why models brag about billions
 - [how-it-works] How image generators turn noise into a picture

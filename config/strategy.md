@@ -40,6 +40,19 @@ non-engineers in tech companies. Mostly India, English-speaking.
 - Slides: 7–8
 
 ## LEARNED (updated weekly — newest first)
+- 2026-12-27 (W52 review):
+  - No performance verdict yet. The token can't read Insights, so reach, saves, shares and
+    follows are unknown (not zero) and no post has a score.
+  - The 4 logged posts show 0 likes and 0 comments at their latest reading. This can't rank
+    pillars, hooks, slide counts or times; all 4 are how-it-works.
+  - Weights and defaults (19:30 IST, 7–8 slides) stay unchanged: there is no evidence to move them.
+  - Earlier experiments (Face ID `pillar=how-it-works`, new visual style) are unresolved.
+  - Until scores exist, treat "best-scoring pillar + hook" as how-it-works + contrarian.
+    This is a working control, not a winner.
+  - Next week's experiments (separate carousels, both 8 slides at 19:30 IST; compare with a
+    how-it-works + contrarian carousel):
+    1. `hook_style=question` (pillar stays how-it-works).
+    2. `pillar=foundations` (hook stays contrarian).
 - 2026-12-20: Owner asked for more visual, colourful slides and a stronger scroll-stopping
   cover. Template now supports 6 accent colours, dark/colour covers, analogy, timeline and
   callout visuals. Post 02 (Face ID, first automated post) used the older plain style.
