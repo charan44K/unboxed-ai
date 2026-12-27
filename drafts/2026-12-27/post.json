@@ -1,6 +1,6 @@
 {
   "id": "2026-12-27",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How authenticator app login codes work without internet",
   "pillar": "how-it-works",
   "hook_style": "everyday-mystery",
@@ -251,5 +251,6 @@
     "Insights can't be read and likes and comments show no signal, so stayed with the highest-weighted pillar (how-it-works) and ran no experiment.",
     "Earlier reels ran about 63–71s against a 35–40s target, so this voiceover is kept to about 100 words.",
     "Anchored on a login moment with one practical safety tip, to give readers a reason to save and share."
-  ]
+  ],
+  "issue": 13
 }
