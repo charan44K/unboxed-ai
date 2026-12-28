@@ -1,6 +1,6 @@
 {
   "id": "2026-12-28",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "Why a video call turns blurry instead of stopping on a weak network",
   "pillar": "how-it-works",
   "hook_style": "question",
@@ -259,5 +259,6 @@
     "Insights still can't be read, so ran the W52 planned experiment: only the hook style changes (question vs the how-it-works + contrarian control).",
     "The last reel ran 46.9s at about 100 words, so this voiceover is cut to under 90 words.",
     "Used an everyday train call with one practical tip, to give people a reason to save and share."
-  ]
+  ],
+  "issue": 15
 }
