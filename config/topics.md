@@ -14,7 +14,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [foundations] Why AI needs GPUs — thousands of tiny calculators at once
 - [how-it-works] How your phone finds you inside a mall, where GPS is weak
 - [how-it-works] What the padlock in your browser protects on café Wi-Fi — and what it doesn't
-- [how-it-works] Why a video call turns blurry instead of stopping on a weak network
 - [use-it-better] Why "act as an expert" prompts work — and when they don't
 - [foundations] What a "parameter" is, and why models brag about billions
 - [how-it-works] How image generators turn noise into a picture
@@ -44,3 +43,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-25 [how-it-works] How your phone keyboard predicts your next word
 - 2026-12-26 [use-it-better] Temperature: why the same question gets different answers
 - 2026-12-27 [how-it-works] How OTP and two-factor login keep accounts safe (authenticator app codes)
+- 2026-12-28 [how-it-works] Why a video call turns blurry instead of stopping on a weak network

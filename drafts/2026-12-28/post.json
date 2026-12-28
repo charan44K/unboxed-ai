@@ -1,0 +1,263 @@
+{
+  "id": "2026-12-28",
+  "status": "draft",
+  "topic": "Why a video call turns blurry instead of stopping on a weak network",
+  "pillar": "how-it-works",
+  "hook_style": "question",
+  "experiment": "hook_style=question",
+  "post_time_ist": "19:30",
+  "accents": [
+    "blue",
+    "purple",
+    "amber"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Why does your video call ==blur instead of stopping?==",
+      "subtitle": "Your app is making a trade.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "On a train",
+          "Weak signal",
+          "Blurry Amma?"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE JOURNEY",
+      "title": "First, your video is ==squeezed.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Camera",
+          "Squeeze",
+          "Network",
+          "Amma's screen"
+        ]
+      },
+      "body": "You call Amma from a train. A **codec**, software that compresses video, shrinks it, largely by sending what changed between pictures."
+    },
+    {
+      "type": "step",
+      "kicker": "THE WEAK PATCH",
+      "title": "Then the ==road gets narrow.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "A weak signal carries less data each second",
+        "right": "A narrow lane lets fewer vehicles through each minute",
+        "left_label": "On your call",
+        "right_label": "On the road"
+      },
+      "body": "Keep sending the same amount and it queues up or gets lost. A live chat can't wait long."
+    },
+    {
+      "type": "step",
+      "kicker": "HOW IT KNOWS",
+      "title": "The app watches for ==warning signs.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Send",
+            "text": "Video leaves in packets, small chunks of data"
+          },
+          {
+            "title": "Report",
+            "text": "The receiving side reports arrivals and losses"
+          },
+          {
+            "title": "Adjust",
+            "text": "Growing delays or losses? Send less"
+          }
+        ]
+      },
+      "body": "Nobody presses a button. During your call, this check keeps repeating."
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "Less data means ==less detail.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "Data sent each second (kilobits)",
+        "unit": " kb",
+        "items": [
+          {
+            "label": "Good signal",
+            "value": 1500
+          },
+          {
+            "label": "Weak patch",
+            "value": 300,
+            "highlight": true
+          },
+          {
+            "label": "Voice alone",
+            "value": 30
+          }
+        ]
+      },
+      "body": "The codec drops fine detail. The app may also shrink the picture or show fewer pictures each second.",
+      "footnote": "Numbers illustrative",
+      "accent": "amber",
+      "style": "color"
+    },
+    {
+      "type": "step",
+      "kicker": "THE PRIORITY",
+      "title": "Many apps ==protect your voice.==",
+      "visual": {
+        "kind": "callout",
+        "text": "A blurry face is annoying. A missing sentence breaks the conversation."
+      },
+      "body": "Voice needs far less data than video. If things get very bad, some apps turn video off and keep audio.",
+      "footnote": "A very weak signal can still freeze or drop a call"
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "Watching and talking need ==different tricks.==",
+      "left": {
+        "label": "A MOVIE APP",
+        "headline": "Loads ahead.",
+        "sub": "It can store video before you watch it."
+      },
+      "right": {
+        "label": "A VIDEO CALL",
+        "headline": "Stays live.",
+        "sub": "It has very little time to store up."
+      },
+      "body": "Voice breaking up on your next call? Try turning your video off."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Weak patch",
+        "App notices",
+        "Sends less",
+        "Blurry Amma"
+      ],
+      "body": "On that train, your call trades picture detail to keep you and Amma talking.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "Why does Amma's face go blurry when you call from a train?",
+      "Your phone squeezes the video before sending it.",
+      "Then the signal weakens, like a road narrowing to one lane.",
+      "Delays and missing data tell the app the network's struggling.",
+      "So it sends less: softer detail, a smaller picture, or choppier movement.",
+      "Voice needs far less data, so many apps protect it first.",
+      "A movie can load ahead. A live call can't wait long.",
+      "Blurry beats silent. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "face",
+        "dark": true
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "street",
+        "jam": true
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          95,
+          40,
+          15
+        ],
+        "highlight": 1
+      },
+      {
+        "scene": "phone",
+        "variant": "chat"
+      },
+      {
+        "scene": "clock",
+        "hour": 7,
+        "minute": 30
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-28/reel.mp4",
+    "duration": 41.8,
+    "status": "draft"
+  },
+  "caption": "Why does your video call turn blurry instead of just stopping?\nYour app keeps checking how much the network can carry.\nWhen packets are delayed or lost, it sends less data.\nThat can mean less detail, a smaller picture or choppier movement.\nMany apps try to protect voice first, though a very weak signal can still drop the call.\nSources: IETF congestion control draft and RFC 6716, W3C, MDN, Vonage and Google Meet docs.\nSave this for your next patchy call, and share it with your train-call buddy 📞\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#howitworks",
+    "#techexplained",
+    "#videocall",
+    "#networking",
+    "#learntech"
+  ],
+  "alt_text": "An eight-slide carousel explaining how a video call on a weak train network sends less data, lowering picture quality to keep the conversation going.",
+  "sources": [
+    {
+      "claim": "Real-time media congestion control estimates available bandwidth from delay and packet-loss feedback and lowers the target sending rate.",
+      "source": "IETF Internet-Draft, A Google Congestion Control Algorithm for Real-Time Communication, https://datatracker.ietf.org/doc/html/draft-ietf-rmcat-gcc-02"
+    },
+    {
+      "claim": "Video compression largely records differences between frames; stronger compression generally loses more detail.",
+      "source": "MDN, Web video codec guide, https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+    },
+    {
+      "claim": "Under constraints, a sender can lower resolution, frame rate, or both.",
+      "source": "W3C, MediaStreamTrack Content Hints, https://www.w3.org/TR/mst-content-hint/"
+    },
+    {
+      "claim": "Speech can be encoded at tens of kilobits per second or less.",
+      "source": "IETF RFC 6716 (Opus), https://www.rfc-editor.org/rfc/rfc6716"
+    },
+    {
+      "claim": "Some video calling systems disable video to preserve audio quality on poor networks.",
+      "source": "Vonage Video API docs, Audio fallback, https://developer.vonage.com/en/video/guides/publisher-audio-fallback"
+    },
+    {
+      "claim": "Turning off video is suggested when network performance is poor.",
+      "source": "Google Meet Help, https://support.google.com/meet/answer/10620583"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Delay and loss feedback checked against the IETF GCC draft. It is a draft, not a finished standard, and apps differ, so the slides do not name an algorithm or claim all apps use it.",
+      "'Receiving side' covers both a direct peer and a relay server.",
+      "Frame-difference compression and detail loss checked against MDN; resolution and frame-rate trade-offs against the W3C spec, worded as 'may' and 'or'.",
+      "Audio protection is limited to 'many' or 'some' apps; video-off fallback checked against Vonage docs. Google Meet docs support only the manual advice to turn video off, not automatic behaviour.",
+      "Stated that calls can still freeze or drop, so the cover does not promise they never stop.",
+      "The bitrates and reel bar heights are illustrative; the slide is labelled. Voice figure is consistent with Opus speech ranges in RFC 6716.",
+      "Movie streaming versus live call comparison is a general buffering distinction, worded without product claims."
+    ]
+  },
+  "learning_applied": [
+    "Insights still can't be read, so ran the W52 planned experiment: only the hook style changes (question vs the how-it-works + contrarian control).",
+    "The last reel ran 46.9s at about 100 words, so this voiceover is cut to under 90 words.",
+    "Used an everyday train call with one practical tip, to give people a reason to save and share."
+  ]
+}
