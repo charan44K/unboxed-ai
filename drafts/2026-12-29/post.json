@@ -1,0 +1,243 @@
+{
+  "id": "2026-12-29",
+  "status": "draft",
+  "topic": "RAG: how a support bot answers about an order it was never trained on",
+  "pillar": "foundations",
+  "hook_style": "contrarian",
+  "experiment": "pillar=foundations",
+  "post_time_ist": "19:30",
+  "accents": [
+    "clay",
+    "blue",
+    "green"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "AI, UNBOXED",
+      "title": "That food-app bot ==never memorised== your order.",
+      "subtitle": "So how can it say where your biryani is?",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Where's my biryani?",
+          "???",
+          "8 min away"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "swipe": "Swipe to see how",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE GAP",
+      "title": "The AI model ==wasn't trained== on tonight.",
+      "visual": {
+        "kind": "analogy",
+        "left": "A model trained before you placed tonight's order",
+        "right": "A new help-desk hire who hasn't seen your bill",
+        "left_label": "In the chat",
+        "right_label": "At the counter"
+      },
+      "body": "A **language model** is AI that writes text. It learns from examples during **training**, which happened before tonight's dinner.",
+      "footnote": "A typical design; apps differ"
+    },
+    {
+      "type": "step",
+      "kicker": "LOOK FIRST",
+      "title": "So the app ==looks things up.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Your question",
+          "Look up",
+          "AI model",
+          "Reply"
+        ]
+      },
+      "body": "You type “Where's my biryani?” Before the model writes, the app fetches facts. This fetching is called **retrieval**."
+    },
+    {
+      "type": "step",
+      "kicker": "WHAT IT FETCHES",
+      "title": "It grabs only ==what's useful.==",
+      "visual": {
+        "kind": "points",
+        "groups": [
+          {
+            "label": "Your order",
+            "items": [
+              "Biryani",
+              "Picked up",
+              "8 min away"
+            ]
+          },
+          {
+            "label": "Help pages",
+            "items": [
+              "Late delivery",
+              "Refunds"
+            ]
+          }
+        ]
+      },
+      "body": "Order details come from the app's records. A search finds help pages that match your question.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "Facts get ==slipped into the prompt.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Instruction",
+            "text": "Answer using these facts"
+          },
+          {
+            "title": "Fetched facts",
+            "text": "Biryani picked up, 8 minutes away"
+          },
+          {
+            "title": "Your message",
+            "text": "Where's my biryani?"
+          }
+        ]
+      },
+      "body": "The **prompt** is the text the model reads before replying. You typed only the last part.",
+      "footnote": "Simplified. Numbers illustrative",
+      "accent": "purple",
+      "style": "color"
+    },
+    {
+      "type": "step",
+      "kicker": "THE ANSWER",
+      "title": "Then it ==writes the reply.==",
+      "visual": {
+        "kind": "callout",
+        "text": "“Your biryani has been picked up. It's about 8 minutes away.”"
+      },
+      "body": "The model turns those facts into a friendly sentence. It didn't need retraining to learn about your order.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "An ==open book== beats guessing.",
+      "left": {
+        "label": "MODEL ALONE",
+        "headline": "Lacks tonight's facts.",
+        "sub": "It may say so, or guess."
+      },
+      "right": {
+        "label": "WITH LOOK-UP",
+        "headline": "Reads, then answers.",
+        "sub": "Only as good as what it reads."
+      },
+      "body": "This is **RAG**, retrieval-augmented generation. Stale facts or model slips can still cause wrong answers."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Your question",
+        "Facts fetched",
+        "Added to prompt",
+        "Reply written"
+      ],
+      "body": "When a bot tracks your biryani this way, it's reading fresh notes before it answers.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "That food app bot never memorised your biryani order.",
+      "Its AI model was trained before you even got hungry.",
+      "So when you ask, the app first looks things up.",
+      "It fetches your order status and any help pages that match.",
+      "Then it quietly slips those facts in beside your question.",
+      "The model reads them and writes, about eight minutes away.",
+      "It's an open book answer. Wrong notes can still mean wrong replies.",
+      "Look up first, then write. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "chat",
+        "dark": true
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "clock",
+        "hour": 9,
+        "minute": 0,
+        "number": "9 PM"
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "chip",
+        "accent": "purple"
+      },
+      {
+        "scene": "street",
+        "number": "8 min"
+      },
+      {
+        "scene": "phone",
+        "variant": "chat"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-29/reel.mp4",
+    "duration": 41.5,
+    "status": "draft"
+  },
+  "caption": "That food-app bot never memorised your order. So how can it answer?\nIts AI model was trained before you placed it.\nSo the app first fetches your order details and matching help pages.\nThose facts go into the prompt, and the model writes a reply from them.\nThis is RAG, retrieval-augmented generation. It helps, but it can still be wrong.\nApps differ, and this is one typical design. Term from Lewis et al., 2020.\nSave this for your next late dinner, and share it with your ordering buddy 🍛\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#ai",
+    "#rag",
+    "#learnai",
+    "#techexplained",
+    "#howitworks"
+  ],
+  "alt_text": "An eight-slide carousel showing how a food app's support bot looks up your order and help pages, adds them to the AI model's prompt and then writes a reply.",
+  "sources": [
+    {
+      "claim": "Retrieval-augmented generation combines a pre-trained language model with information retrieved at the time of the question; the term comes from this 2020 paper.",
+      "source": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, https://arxiv.org/abs/2005.11401"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "RAG definition and name checked against the Lewis et al. abstract. The paper searches a Wikipedia index; fetching order records plus help pages is the broader, common use of the term.",
+      "No claim about how any named food app works; the slide and caption say this is a typical design and apps differ.",
+      "'Never memorised' rests on the order not existing when the model was trained; the slides do not claim the app stores nothing.",
+      "RAG is not presented as error-proof: stale or wrong facts and model mistakes are stated on the compare slide, in the reel and in the caption.",
+      "The prompt layout is labelled simplified; the 8 minutes is labelled illustrative on slides. The reel's 9 PM and 8 min are scene details in a made-up example."
+    ]
+  },
+  "learning_applied": [
+    "Insights still can't be read, so ran the second W52 experiment: pillar changes to foundations; the hook stays contrarian.",
+    "Earlier reels ran up to 71s, so the voiceover is kept under 90 words.",
+    "Used a late-dinner chat that many readers know, with a save and share prompt tied to it."
+  ]
+}

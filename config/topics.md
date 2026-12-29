@@ -24,7 +24,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [use-it-better] Why giving examples in your prompt helps so much
 - [foundations] What "fine-tuning" means — teaching a generalist a specialty
 - [myth-vs-reality] Why AI sounds confident even when it's wrong (hallucinations, part 2)
-- [foundations] RAG: giving an AI an open-book exam
 - [how-it-works] How self-driving cars "see" the road
 - [foundations] What an AI "agent" is — a model that can use tools
 - [how-it-works] How Instagram's feed chooses what you see first
@@ -44,3 +43,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-26 [use-it-better] Temperature: why the same question gets different answers
 - 2026-12-27 [how-it-works] How OTP and two-factor login keep accounts safe (authenticator app codes)
 - 2026-12-28 [how-it-works] Why a video call turns blurry instead of stopping on a weak network
+- 2026-12-29 [foundations] RAG: giving an AI an open-book exam
