@@ -1,6 +1,6 @@
 {
   "id": "2026-12-29",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "RAG: how a support bot answers about an order it was never trained on",
   "pillar": "foundations",
   "hook_style": "contrarian",
@@ -239,5 +239,6 @@
     "Insights still can't be read, so ran the second W52 experiment: pillar changes to foundations; the hook stays contrarian.",
     "Earlier reels ran up to 71s, so the voiceover is kept under 90 words.",
     "Used a late-dinner chat that many readers know, with a save and share prompt tied to it."
-  ]
+  ],
+  "issue": 16
 }
