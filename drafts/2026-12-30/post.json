@@ -1,0 +1,273 @@
+{
+  "id": "2026-12-30",
+  "status": "draft",
+  "topic": "How noise-cancelling earphones hush the bus ride",
+  "pillar": "how-it-works",
+  "hook_style": "contrarian",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "blue",
+    "green",
+    "amber"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Your earphones fight bus noise ==with more sound.==",
+      "subtitle": "Tap noise cancelling. What starts playing?",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Bus rumble",
+          "+ ???",
+          "Much quieter"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE NOISE",
+      "title": "Sound is a tiny ==push and pull.==",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Push",
+            "num": "+1"
+          },
+          {
+            "text": "Pull",
+            "num": "-1"
+          },
+          {
+            "text": "Push",
+            "num": "+1"
+          },
+          {
+            "text": "Pull",
+            "num": "-1"
+          }
+        ]
+      },
+      "body": "On the bus home, the engine sets the air shaking. Your ear feels small rises and dips in pressure, again and again.",
+      "footnote": "Simplified. Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE LISTENER",
+      "title": "A microphone ==hears the bus.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Engine drone",
+          "Outer mic",
+          "Tiny chip",
+          "Speaker"
+        ]
+      },
+      "body": "In many earphones, a mic on the outside picks up the rumble. A tiny chip works out a reply, extremely fast."
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "Then it plays ==the opposite.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "The bus pushes the air, so your earphone pulls about as much",
+        "right": "Two evenly matched teams pull, and the rope barely moves",
+        "left_label": "In your ear",
+        "right_label": "In tug of war"
+      },
+      "body": "This reply is called **anti-noise**. The two sounds largely cancel out, which is known as **destructive interference**.",
+      "accent": "purple",
+      "style": "color"
+    },
+    {
+      "type": "step",
+      "kicker": "DOUBLE CHECK",
+      "title": "Many add a ==second listener.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Hear",
+            "text": "Outer mic catches the bus"
+          },
+          {
+            "title": "Answer",
+            "text": "Speaker plays anti-noise"
+          },
+          {
+            "title": "Check",
+            "text": "Inner mic hears what's left"
+          }
+        ]
+      },
+      "body": "A mic facing your ear catches noise that slipped through, so the chip can correct its reply."
+    },
+    {
+      "type": "step",
+      "kicker": "THE LIMIT",
+      "title": "Voices and horns ==get through more.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "How much gets cancelled",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Engine drone",
+            "value": 80,
+            "highlight": true
+          },
+          {
+            "label": "Conductor",
+            "value": 35
+          },
+          {
+            "label": "Sudden horn",
+            "value": 15
+          }
+        ]
+      },
+      "body": "Low, steady rumbles are the easiest to cancel. Changing or sharp sounds are much harder.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "Your earphones can use ==two tricks.==",
+      "left": {
+        "label": "THE SEAL",
+        "headline": "Blocks sound.",
+        "sub": "Helps most with higher pitches."
+      },
+      "right": {
+        "label": "NOISE CANCELLING",
+        "headline": "Answers sound.",
+        "sub": "Works best on low rumble."
+      },
+      "body": "Using ear tips? Check the fit. Walking near traffic? Transparency mode, if you have it, lets outside sound in."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Bus rumbles",
+        "Mic listens",
+        "Anti-noise plays",
+        "Quieter ride"
+      ],
+      "body": "On your ride home, much of the calm comes from sound cancelling sound.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "Your earphones fight bus noise by making more sound.",
+      "That engine rumble is just air pushing and pulling at your ear.",
+      "In many earphones, a tiny outside mic hears it.",
+      "Then they play the opposite. When the bus pushes, they pull.",
+      "Many also listen inside, to catch what slipped through.",
+      "Engine drone fades well. Voices and horns get through more.",
+      "A snug ear tip helps too, by blocking higher sounds.",
+      "Sound can cancel sound. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "music",
+        "dark": true
+      },
+      {
+        "scene": "street",
+        "jam": true
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "bars",
+        "values": [
+          70,
+          70,
+          5
+        ],
+        "highlight": 2,
+        "accent": "purple"
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          80,
+          35,
+          15
+        ],
+        "highlight": 0
+      },
+      {
+        "scene": "phone",
+        "variant": "music"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-30/reel.mp4",
+    "duration": 41.8,
+    "status": "draft"
+  },
+  "caption": "Your noise-cancelling earphones fight bus noise with more sound.\nA mic picks up the rumble around you.\nA tiny chip plays an opposite wave, called anti-noise, and the two largely cancel.\nMany earphones use an inner mic to check what's left.\nLow, steady drone is easiest. Voices and sudden horns get through more.\nSources: Wikipedia (Active noise control, Noise-cancelling headphones) and Sonos.\nSave this for your next commute, and share it with your earphone buddy 🎧\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#howitworks",
+    "#techexplained",
+    "#noisecancelling",
+    "#learntech"
+  ],
+  "alt_text": "An eight-slide carousel showing how noise-cancelling earphones use microphones and an opposite sound wave to quieten a bus ride.",
+  "sources": [
+    {
+      "claim": "Active noise control emits a sound wave of the same amplitude and inverted phase, and is best suited to low frequencies; passive treatments are more effective at higher frequencies.",
+      "source": "Wikipedia, Active noise control, https://en.wikipedia.org/wiki/Active_noise_control"
+    },
+    {
+      "claim": "Headphones may use outer microphones, inner microphones or both; cancellation is less effective on short or sharp sounds such as voices; transparency modes let outside sound in.",
+      "source": "Wikipedia, Noise-cancelling headphones, https://en.wikipedia.org/wiki/Noise-cancelling_headphones"
+    },
+    {
+      "claim": "Low, steady sounds like engine drone are cancelled well, sudden sounds like horns are harder, and a physical seal muffles mainly higher frequencies.",
+      "source": "Sonos, How Do Noise-Canceling Headphones Work?, https://www.sonos.com/en-us/blog/how-does-noise-canceling-work"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Inverted-phase mechanism, low-frequency strength and passive isolation checked against Wikipedia and Sonos.",
+      "Outer and inner microphones are worded as 'many', because designs differ (feedforward, feedback or hybrid).",
+      "Cancellation is described as 'largely' cancelling and 'quieter', never as silence.",
+      "The push/pull values, percentages and reel bar heights are invented to show the idea; the slides are labelled illustrative.",
+      "Voices are described as getting through more, not as unaffected.",
+      "No claim about any specific earphone model. Ear tips and transparency mode are worded as features only some devices have."
+    ]
+  },
+  "learning_applied": [
+    "Insights still can't be read, so there is no performance signal; ran the how-it-works + contrarian control that the W52 experiments are compared against.",
+    "Kept the voiceover under 90 words, since earlier reels ran up to 71s.",
+    "Built the post on a commute many readers know, with a save and share prompt tied to it."
+  ]
+}
