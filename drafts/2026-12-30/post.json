@@ -1,6 +1,6 @@
 {
   "id": "2026-12-30",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How noise-cancelling earphones hush the bus ride",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -269,5 +269,6 @@
     "Insights still can't be read, so there is no performance signal; ran the how-it-works + contrarian control that the W52 experiments are compared against.",
     "Kept the voiceover under 90 words, since earlier reels ran up to 71s.",
     "Built the post on a commute many readers know, with a save and share prompt tied to it."
-  ]
+  ],
+  "issue": 17
 }
