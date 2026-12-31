@@ -1,6 +1,6 @@
 {
   "id": "2026-12-31",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How your photo app finds \"dog\" when you never labelled a picture",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -271,5 +271,6 @@
     "Insights still can't be read, so there is no performance signal; with both W52 experiments already run, used the how-it-works + contrarian control.",
     "Kept the voiceover under 100 words, since earlier reels ran up to 71s.",
     "Used one timely New Year's Eve scene and a pet, with a save and share prompt tied to it."
-  ]
+  ],
+  "issue": 18
 }
