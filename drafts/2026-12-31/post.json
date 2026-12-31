@@ -1,0 +1,275 @@
+{
+  "id": "2026-12-31",
+  "status": "draft",
+  "topic": "How your photo app finds \"dog\" when you never labelled a picture",
+  "pillar": "how-it-works",
+  "hook_style": "contrarian",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "pink",
+    "amber",
+    "purple"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "You never tagged your dog. ==Search still finds him.==",
+      "subtitle": "New Year's Eve, one word typed. What did your phone read?",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Type “dog”",
+          "???",
+          "Laddoo, found"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE PHOTO",
+      "title": "A photo is ==a grid of numbers.==",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Ear",
+            "num": "182"
+          },
+          {
+            "text": "Nose",
+            "num": "35"
+          },
+          {
+            "text": "Wall",
+            "num": "221"
+          },
+          {
+            "text": "Collar",
+            "num": "96"
+          }
+        ]
+      },
+      "body": "You're picking Laddoo's best photos of 2026. Your phone stores each tiny dot, called a **pixel**, as numbers for its colour.",
+      "footnote": "Simplified to one number per dot. Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE LESSON",
+      "title": "Someone else's ==examples taught it.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "A model studies many pictures labelled or captioned “dog”",
+        "right": "A toddler hears “dog” at many dogs, then spots a new one",
+        "left_label": "In training",
+        "right_label": "At home"
+      },
+      "body": "A **model** is a program that learns patterns. In **training**, it adjusts itself until its guesses improve. Laddoo can be brand new to it."
+    },
+    {
+      "type": "step",
+      "kicker": "THE LAYERS",
+      "title": "From edges ==to a whole dog.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Edges",
+            "text": "Outline of Laddoo's ear"
+          },
+          {
+            "title": "Textures",
+            "text": "Fur, not sofa cloth"
+          },
+          {
+            "title": "Parts",
+            "text": "Nose, eyes, paws"
+          },
+          {
+            "title": "Whole",
+            "text": "Looks like a dog"
+          }
+        ]
+      },
+      "body": "A **neural network** works in layers, each building on the one before. Nobody types in a rule for “dog”.",
+      "footnote": "Simplified. Real layers are less tidy"
+    },
+    {
+      "type": "step",
+      "kicker": "THE GUESS",
+      "title": "It gives a score, ==not a promise.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "Laddoo in a party hat",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Dog",
+            "value": 94,
+            "highlight": true
+          },
+          {
+            "label": "Cat",
+            "value": 4
+          },
+          {
+            "label": "Soft toy",
+            "value": 2
+          }
+        ]
+      },
+      "body": "The model estimates how well the picture matches different ideas. A high score means “probably a dog”.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "The looking happens ==before you search.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "New photo",
+          "Model reads it",
+          "Notes saved",
+          "You type “dog”"
+        ]
+      },
+      "body": "Usually ahead of time, the app saves notes on each photo: tags, or numbers describing it. Your search checks those notes.",
+      "accent": "purple",
+      "style": "color"
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "It matches patterns, ==so it slips.==",
+      "left": {
+        "label": "YOU",
+        "headline": "Know it's Laddoo.",
+        "sub": "Years of walks and cuddles."
+      },
+      "right": {
+        "label": "THE MODEL",
+        "headline": "Spots dog-like patterns.",
+        "sub": "Learned from examples."
+      },
+      "body": "A fluffy toy might sneak into results. Some apps do this work on your phone, others on their servers."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Examples teach",
+        "Layers read",
+        "Notes saved",
+        "Laddoo found"
+      ],
+      "body": "Your New Year's Eve search works because the app likely looked at your photos earlier.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "You never tagged your dog. So how did your phone find him?",
+      "To a computer, that party photo is a huge grid of numbers.",
+      "A model learned from piles of pictures that already had labels or captions.",
+      "Layer by layer, it goes from edges, to fur, to a whole dog.",
+      "Then it scores its guess. Here, dog is very likely.",
+      "This usually happens earlier, and notes get saved for your search.",
+      "It's matching patterns, so a fluffy toy can sneak in.",
+      "Your search just checks those notes. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "feed",
+        "dark": true
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          94,
+          4,
+          2
+        ],
+        "highlight": 0
+      },
+      {
+        "scene": "clock",
+        "hour": 2,
+        "minute": 0,
+        "accent": "purple"
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2026-12-31/reel.mp4",
+    "duration": 44.7,
+    "status": "draft"
+  },
+  "caption": "You never tagged your dog, yet typing “dog” can find him.\nTo a computer, a photo is a grid of numbers.\nA model learns patterns from many labelled or captioned pictures.\nLayers build from edges and textures up to whole objects.\nThe app usually saves tags or number summaries before you search.\nIt can still slip, because it is matching patterns.\nSources: Google Research, Apple Machine Learning Research, Zeiler and Fergus.\nSave this for your year-end photo hunt, and send it to a proud pet parent 🐶\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#howitworks",
+    "#machinelearning",
+    "#computervision",
+    "#learnai"
+  ],
+  "alt_text": "An eight-slide carousel showing how a photo app finds pictures of a dog called Laddoo using a neural network, without any manual tags.",
+  "sources": [
+    {
+      "claim": "Photo search can find objects in personal photos without manual labelling, using a convolutional neural network trained on labelled web images that produces searchable tags.",
+      "source": "Google Research, Improving Photo Search: A Step Across the Semantic Gap (2013), https://research.google/blog/improving-photo-search-a-step-across-the-semantic-gap/"
+    },
+    {
+      "claim": "Some photo apps run scene analysis entirely on the device; models can be trained on images with natural-language descriptions and produce tags and embeddings used for search.",
+      "source": "Apple Machine Learning Research, A Multi-Task Neural Architecture for On-Device Scene Analysis, https://machinelearning.apple.com/research/on-device-scene-analysis"
+    },
+    {
+      "claim": "In an image network, earlier layers respond to edges, corners and textures, and later layers to more class-specific patterns and whole objects.",
+      "source": "Zeiler and Fergus, Visualizing and Understanding Convolutional Networks, https://arxiv.org/abs/1311.2901"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Search without manual tags, web-trained network and searchable tags checked against the Google Research post (2013). It is an older system, so no specifics of today's Google Photos are claimed.",
+      "On-device analysis, image-and-text training and embeddings checked against Apple's research page. Slides say some apps use the phone and others their servers.",
+      "Layer progression checked against the Zeiler and Fergus paper and labelled simplified, since real layers are less clean and newer apps may use other architectures.",
+      "Timing is worded as 'usually ahead of time', not as a fixed schedule. The clock in the reel is only an illustration of earlier background work.",
+      "Pixel values and confidence scores are invented and labelled illustrative. Colour pixels normally hold several numbers, noted as simplified.",
+      "The soft-toy mistake is worded as 'might' and 'can'.",
+      "Laddoo is a fictional dog; no real person or product is shown."
+    ]
+  },
+  "learning_applied": [
+    "Insights still can't be read, so there is no performance signal; with both W52 experiments already run, used the how-it-works + contrarian control.",
+    "Kept the voiceover under 100 words, since earlier reels ran up to 71s.",
+    "Used one timely New Year's Eve scene and a pet, with a save and share prompt tied to it."
+  ]
+}

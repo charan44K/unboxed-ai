@@ -8,7 +8,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [how-it-works] How Spotify / YouTube decide what you'll like next
 - [foundations] What a neural network really is — a stack of tiny "how much?" dials
 - [myth-vs-reality] Is ChatGPT searching the internet when it answers?
-- [how-it-works] How your photo app finds "dog" when you never labelled a picture
 - [foundations] What "training" an AI actually means — learning from mistakes, billions of times
 - [foundations] Why AI needs GPUs — thousands of tiny calculators at once
 - [how-it-works] How your phone finds you inside a mall, where GPS is weak
@@ -29,6 +28,7 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [foundations] Why bigger models aren't always better
 - [myth-vs-reality] Can AI detect AI-written text? Why it's so hard
 - [how-it-works] How passkeys log you in without a password
+- [how-it-works] How your phone's night mode brightens a dark party photo
 
 ## Used
 - 2026-12-19 [foundations] How ChatGPT picks the next word (Post 01, posted manually)
@@ -44,3 +44,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-28 [how-it-works] Why a video call turns blurry instead of stopping on a weak network
 - 2026-12-29 [foundations] RAG: giving an AI an open-book exam
 - 2026-12-30 [how-it-works] How noise-cancelling earphones hush the bus ride
+- 2026-12-31 [how-it-works] How your photo app finds "dog" when you never labelled a picture
