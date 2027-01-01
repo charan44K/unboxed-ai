@@ -1,0 +1,273 @@
+{
+  "id": "2027-01-01",
+  "status": "draft",
+  "topic": "How your phone's night mode brightens a dark party photo",
+  "pillar": "how-it-works",
+  "hook_style": "contrarian",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "blue",
+    "amber",
+    "purple"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Your night photo ==isn't just one photo.==",
+      "subtitle": "So what was your phone doing while you held still?",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Dim shot",
+          "Dim shot",
+          "Dim shot",
+          "Bright photo"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE PROBLEM",
+      "title": "A dark room gives ==too little light.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "Light reaching the camera",
+        "items": [
+          {
+            "label": "Sunny terrace",
+            "value": 100
+          },
+          {
+            "label": "Party at midnight",
+            "value": 3,
+            "highlight": true
+          }
+        ]
+      },
+      "body": "At last night's New Year party, little light reached your camera. The result can look dark and grainy. That speckled grain is called **noise**.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE CATCH",
+      "title": "Waiting longer ==risks a blur.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "A longer exposure, the time the camera collects light",
+        "right": "A bucket left longer in drizzle collects more water",
+        "left_label": "In your camera",
+        "right_label": "On your terrace"
+      },
+      "body": "More light means a cleaner picture. But your hand shakes and your friends keep dancing."
+    },
+    {
+      "type": "step",
+      "kicker": "THE TRICK",
+      "title": "So it takes ==several shorter shots.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Check motion",
+          "Pick timing",
+          "Shoot a burst"
+        ]
+      },
+      "body": "The phone checks for movement, then picks how long each shot lasts. A quick series of shots is called a **burst**."
+    },
+    {
+      "type": "step",
+      "kicker": "LINE THEM UP",
+      "title": "Then it ==nudges them into place.==",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Pick a base",
+            "text": "One shot to match against"
+          },
+          {
+            "title": "Align",
+            "text": "Shift pieces so faces overlap"
+          },
+          {
+            "title": "Reject",
+            "text": "Drop pieces that don't match"
+          }
+        ]
+      },
+      "body": "Your hands moved between shots, so the software matches them up piece by piece."
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "Averaging makes ==the grain fade.==",
+      "accent": "amber",
+      "style": "color",
+      "visual": {
+        "kind": "chips_numbered",
+        "items": [
+          {
+            "text": "Shot 1",
+            "num": "46"
+          },
+          {
+            "text": "Shot 2",
+            "num": "55"
+          },
+          {
+            "text": "Shot 3",
+            "num": "49"
+          },
+          {
+            "text": "Average",
+            "num": "50",
+            "highlight": true
+          }
+        ]
+      },
+      "body": "Take one spot on the wall. Its brightness jumps randomly between shots. Average them and the jumps partly cancel.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "Your stillness ==still helps.==",
+      "left": {
+        "label": "STILL FRIENDS",
+        "headline": "Shots match well.",
+        "sub": "More to combine."
+      },
+      "right": {
+        "label": "DANCING FRIENDS",
+        "headline": "Shots disagree.",
+        "sub": "Blur or ghost shapes can appear."
+      },
+      "body": "Finally, software adjusts brightness and colour. Exact steps differ between phones."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Short shots",
+        "Line up",
+        "Average",
+        "Brighten"
+      ],
+      "body": "Your party photo is many quick looks, combined. So hold still a moment.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "Your midnight party photo? It isn't just one photo.",
+      "In a dim room, little light gets in, so pictures turn grainy.",
+      "Wait longer for light, and dancing friends turn into a blur.",
+      "So night mode takes a quick series of shorter shots.",
+      "It lines them up, and drops bits that don't match.",
+      "Then it averages them, so random grain partly cancels out.",
+      "It brightens the result, but holding still really helps.",
+      "Many quick looks, one photo. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "face",
+        "dark": true
+      },
+      {
+        "scene": "bars",
+        "values": [
+          100,
+          3
+        ],
+        "labels": [
+          "1",
+          "2"
+        ],
+        "highlight": 1
+      },
+      {
+        "scene": "clock",
+        "hour": 12,
+        "minute": 0
+      },
+      {
+        "scene": "phone",
+        "variant": "feed"
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          3,
+          9,
+          14
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          46,
+          55,
+          49,
+          50
+        ],
+        "labels": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "highlight": 3,
+        "accent": "amber"
+      },
+      {
+        "scene": "phone",
+        "variant": "face"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2027-01-01/reel.mp4",
+    "duration": 41.9,
+    "status": "draft"
+  },
+  "caption": "Your night photo isn't just one photo.\nIn dim light, a single quick shot can look grainy.\nWaiting longer collects more light, but invites blur.\nSo night mode takes a burst of shots and lines them up.\nMerging them lets random grain partly cancel out.\nExact steps differ between phones. Source: Google Research on Night Sight.\nSave this for your next party, and send it to your group photographer 📸\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#howitworks",
+    "#nightmode",
+    "#smartphonecamera",
+    "#learnai"
+  ],
+  "alt_text": "An eight-slide carousel showing how phone night mode takes several short shots of a dim New Year party, lines them up and averages them to reduce grain.",
+  "sources": [
+    {
+      "claim": "Night Sight measures scene motion to choose exposure time, captures a burst of frames, aligns them, rejects pieces that can't be aligned and merges them to reduce noise.",
+      "source": "Google Research, Night Sight: Seeing in the Dark on Pixel Phones (2018), https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/"
+    },
+    {
+      "claim": "Longer exposures give cleaner images but risk blur from hand shake and moving subjects; colour and tone are adjusted afterwards.",
+      "source": "Google Research, Night Sight: Seeing in the Dark on Pixel Phones (2018), https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Checked burst capture, motion metering, alignment, rejection of unmatched pieces, the noise and blur trade-off, white balance and tone mapping against Google's Night Sight post.",
+      "The post describes Pixel phones, so the slides say exact steps differ between phones and claim nothing specific about other brands.",
+      "Random noise is said to 'partly' cancel, since averaging reduces it but does not remove it.",
+      "Moving people are worded as 'can' cause blur or ghost shapes.",
+      "Light levels and pixel values are invented and labelled illustrative. The clock in the reel only suggests midnight."
+    ]
+  },
+  "learning_applied": [
+    "Insights still can't be read, so there is no performance signal; used the how-it-works + contrarian control with 8 slides at 19:30.",
+    "Kept the voiceover under 90 words, since earlier reels ran up to 71s.",
+    "Used a timely morning-after New Year's party scene with a save and share prompt tied to it."
+  ]
+}
