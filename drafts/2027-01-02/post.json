@@ -1,6 +1,6 @@
 {
   "id": "2027-01-02",
-  "status": "draft",
+  "status": "awaiting_approval",
   "topic": "How your phone finds you inside a mall, where GPS is weak",
   "pillar": "how-it-works",
   "hook_style": "contrarian",
@@ -274,5 +274,6 @@
     "Insights still can't be read, so there is no performance signal; kept the how-it-works + contrarian control with 8 slides at 19:30, since both W52 experiments have already run.",
     "Kept the voiceover under 90 words, since the logged reels ran 63 to 71s.",
     "Used a Saturday mall meet-up scene with a practical takeaway and a send-to-a-friend prompt."
-  ]
+  ],
+  "issue": 20
 }
