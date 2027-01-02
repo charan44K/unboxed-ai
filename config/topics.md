@@ -10,7 +10,6 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - [myth-vs-reality] Is ChatGPT searching the internet when it answers?
 - [foundations] What "training" an AI actually means — learning from mistakes, billions of times
 - [foundations] Why AI needs GPUs — thousands of tiny calculators at once
-- [how-it-works] How your phone finds you inside a mall, where GPS is weak
 - [how-it-works] What the padlock in your browser protects on café Wi-Fi — and what it doesn't
 - [use-it-better] Why "act as an expert" prompts work — and when they don't
 - [foundations] What a "parameter" is, and why models brag about billions
@@ -45,3 +44,4 @@ questions from comments. Keep every topic inside config/guardrails.md.
 - 2026-12-30 [how-it-works] How noise-cancelling earphones hush the bus ride
 - 2026-12-31 [how-it-works] How your photo app finds "dog" when you never labelled a picture
 - 2027-01-01 [how-it-works] How your phone's night mode brightens a dark party photo
+- 2027-01-02 [how-it-works] How your phone finds you inside a mall, where GPS is weak

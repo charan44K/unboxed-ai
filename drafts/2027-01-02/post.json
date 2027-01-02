@@ -1,0 +1,278 @@
+{
+  "id": "2027-01-02",
+  "status": "draft",
+  "topic": "How your phone finds you inside a mall, where GPS is weak",
+  "pillar": "how-it-works",
+  "hook_style": "contrarian",
+  "experiment": "none",
+  "post_time_ist": "19:30",
+  "accents": [
+    "blue",
+    "green",
+    "pink"
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "style": "dark",
+      "kicker": "HOW IT ACTUALLY WORKS",
+      "title": "Wi-Fi you ==never joined== can help locate you.",
+      "subtitle": "Even deep inside a mall, where GPS struggles.",
+      "visual": {
+        "kind": "chips",
+        "items": [
+          "Café Wi-Fi",
+          "Shoe shop Wi-Fi",
+          "Cinema Wi-Fi",
+          "You?"
+        ],
+        "highlight_last": true
+      },
+      "swipe": "Swipe to see how"
+    },
+    {
+      "type": "step",
+      "kicker": "THE PROBLEM",
+      "title": "Inside the mall, ==GPS gets shaky.==",
+      "visual": {
+        "kind": "flow",
+        "items": [
+          "Satellites",
+          "Roof and floors",
+          "Weak signal",
+          "Drifting dot"
+        ]
+      },
+      "body": "You're meeting Priya on Saturday. **GPS** finds you using satellite signals, but buildings can block or bounce them."
+    },
+    {
+      "type": "step",
+      "kicker": "LISTEN AROUND",
+      "title": "So your phone ==listens for routers.==",
+      "visual": {
+        "kind": "analogy",
+        "left": "Routers announcing their ID codes",
+        "right": "Stall owners calling out their stall names",
+        "left_label": "Around your phone",
+        "right_label": "At a busy mela"
+      },
+      "body": "A **router** is the box that makes Wi-Fi. Your phone can notice nearby ones without joining them or knowing any password."
+    },
+    {
+      "type": "step",
+      "kicker": "HOW CLOSE?",
+      "title": "Louder usually ==means closer.==",
+      "visual": {
+        "kind": "bars",
+        "caption": "Signal strength your phone hears",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Café",
+            "value": 80,
+            "highlight": true
+          },
+          {
+            "label": "Shoe shop",
+            "value": 45
+          },
+          {
+            "label": "Cinema",
+            "value": 15
+          }
+        ]
+      },
+      "body": "A strong café signal suggests you're near the café. It's only a clue, since walls and people weaken signals.",
+      "footnote": "Numbers illustrative"
+    },
+    {
+      "type": "step",
+      "kicker": "THE KEY IDEA",
+      "title": "A shared map ==knows those routers.==",
+      "accent": "pink",
+      "style": "color",
+      "visual": {
+        "kind": "timeline",
+        "items": [
+          {
+            "title": "Earlier",
+            "text": "Phones that know their location report routers nearby"
+          },
+          {
+            "title": "Stored",
+            "text": "A database estimates where each router sits"
+          },
+          {
+            "title": "Today",
+            "text": "The routers you hear are matched against it"
+          }
+        ]
+      },
+      "body": "Companies like Apple and Google build these maps using many phones. This is called **crowdsourcing**."
+    },
+    {
+      "type": "step",
+      "kicker": "FILL THE GAPS",
+      "title": "Other clues ==steady the dot.==",
+      "visual": {
+        "kind": "points",
+        "groups": [
+          {
+            "label": "Radio signals",
+            "items": [
+              "Wi-Fi",
+              "Mobile towers",
+              "GPS, if heard"
+            ]
+          },
+          {
+            "label": "Phone sensors",
+            "items": [
+              "Motion",
+              "Turning",
+              "Air pressure"
+            ]
+          }
+        ]
+      },
+      "body": "Motion sensors can help track your walk. Air pressure, on phones that measure it, can help estimate your floor."
+    },
+    {
+      "type": "compare",
+      "kicker": "WHY IT MATTERS",
+      "title": "The blue circle shows ==its doubt.==",
+      "left": {
+        "label": "SMALL CIRCLE",
+        "headline": "More precise.",
+        "sub": "Priya can head to your dot."
+      },
+      "right": {
+        "label": "BIG CIRCLE",
+        "headline": "Less precise.",
+        "sub": "You could be a few shops away."
+      },
+      "body": "Big circle at the mall? Send Priya a landmark too, like “outside the cinema”."
+    },
+    {
+      "type": "recap",
+      "title": "Now you know.",
+      "flow": [
+        "Hear routers",
+        "Check the map",
+        "Add other clues",
+        "Blue dot"
+      ],
+      "body": "Indoors, your blue dot is a smart estimate made from many clues.",
+      "cta": "One black box, opened every day."
+    }
+  ],
+  "reel": {
+    "lines": [
+      "Wi-Fi you never joined can help your phone find you.",
+      "Inside a mall, roofs and walls block satellite signals, so GPS struggles.",
+      "So your phone listens for nearby Wi-Fi routers. No password needed.",
+      "A stronger signal usually means that router is closer.",
+      "Then those routers are checked against a map built using many phones.",
+      "Motion sensors and other clues help steady your dot.",
+      "Big blue circle? Your phone's less sure, so send a landmark.",
+      "Your dot is a smart estimate. Follow unboxed AI for one black box a day."
+    ],
+    "scenes": [
+      {
+        "scene": "phone",
+        "variant": "map",
+        "dark": true
+      },
+      {
+        "scene": "street"
+      },
+      {
+        "scene": "crowd",
+        "highlight": [
+          3,
+          9,
+          14
+        ]
+      },
+      {
+        "scene": "bars",
+        "values": [
+          80,
+          45,
+          15
+        ],
+        "labels": [
+          "1",
+          "2",
+          "3"
+        ],
+        "highlight": 0
+      },
+      {
+        "scene": "network",
+        "path": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "accent": "pink"
+      },
+      {
+        "scene": "chip"
+      },
+      {
+        "scene": "phone",
+        "variant": "map"
+      },
+      {
+        "scene": "icon_number"
+      }
+    ],
+    "file": "media/2027-01-02/reel.mp4",
+    "duration": 45.2,
+    "status": "draft"
+  },
+  "caption": "Wi-Fi you never joined can help your phone locate you.\nIndoors, satellite signals get blocked or bounced.\nSo your phone notices nearby routers and how strong they sound.\nA crowdsourced map suggests where those routers are.\nMobile signals and motion sensors add more clues.\nSources: Apple Support, Google's Android Help and developer docs, GPS.gov.\nSave this for your next mall meet-up, and send it to the friend who's always “near the food court” 📍\nFollow @unboxedai_ — one black box, opened every day.",
+  "hashtags": [
+    "#howitworks",
+    "#wifi",
+    "#gps",
+    "#learntech"
+  ],
+  "alt_text": "An eight-slide carousel showing how a phone inside a mall uses nearby Wi-Fi routers, a crowdsourced map and sensors to estimate where you are.",
+  "sources": [
+    {
+      "claim": "Location Services uses cellular, Wi-Fi, GPS and Bluetooth; Wi-Fi or cellular is used when obstructions block satellites; devices contribute to a crowdsourced database of Wi-Fi hotspot locations; a smaller blue circle means greater precision.",
+      "source": "Apple Support, About privacy and Location Services, https://support.apple.com/en-us/102515"
+    },
+    {
+      "claim": "Android's Location Accuracy uses Wi-Fi access points, cell towers, GPS and sensors such as the accelerometer, gyroscope and barometer, including for floor level, with crowdsourced signal locations; this matters indoors where GPS is weak.",
+      "source": "Google Android Help, How Location Accuracy improves location, https://support.google.com/android/answer/15157297"
+    },
+    {
+      "claim": "Phone GPS accuracy worsens near buildings, and signal blockage or indoor use degrades positioning.",
+      "source": "GPS.gov, GPS Accuracy, https://archive.gps.gov/systems/gps/performance/accuracy/"
+    },
+    {
+      "claim": "A phone can scan for visible Wi-Fi access points without joining them.",
+      "source": "Android Developers, Wi-Fi scanning overview, https://developer.android.com/develop/connectivity/wifi/wifi-scan"
+    }
+  ],
+  "fact_check": {
+    "passed": true,
+    "notes": [
+      "Checked the signal sources, crowdsourced router database, sensor and floor-level use and blue-circle meaning against Apple Support and Google Android Help.",
+      "Checked indoor and building blockage against GPS.gov material as returned by search; the current-site page returned 404, so the archived URL is cited.",
+      "Signal strength is worded as a clue that 'usually' indicates closeness, since walls and bodies weaken signals. This is general radio behaviour rather than a claim from the listed sources.",
+      "Air pressure is limited to phones that measure it, and floor detection is worded as an estimate.",
+      "The router map lookup may happen on the phone or on a server, so the wording does not say which.",
+      "Signal percentages are invented and labelled illustrative; the reel bars repeat the same illustration."
+    ]
+  },
+  "learning_applied": [
+    "Insights still can't be read, so there is no performance signal; kept the how-it-works + contrarian control with 8 slides at 19:30, since both W52 experiments have already run.",
+    "Kept the voiceover under 90 words, since the logged reels ran 63 to 71s.",
+    "Used a Saturday mall meet-up scene with a practical takeaway and a send-to-a-friend prompt."
+  ]
+}
